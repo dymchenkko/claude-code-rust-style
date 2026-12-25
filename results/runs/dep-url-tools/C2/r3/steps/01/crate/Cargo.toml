@@ -1,0 +1,17 @@
+[package]
+name = "urltools"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+url = "2.5.9"
+
+[lints.rust]
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+unsafe_code = "forbid"
+unused_qualifications = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "warn"

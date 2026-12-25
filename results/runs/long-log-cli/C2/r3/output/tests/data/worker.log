@@ -1,0 +1,4 @@
+2026-11-21T11:00:00Z TRACE worker.queue: polling
+2026-11-21T11:00:01Z warn worker.queue: lowercase level is malformed
+2026-11-21T11:00:02Z ERROR worker.job: job 17 failed
+2026-11-21T11:00:03Z INFO httpd: unrelated target sharing a prefix

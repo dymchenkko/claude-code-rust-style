@@ -1,0 +1,46 @@
+{
+  "M-UNSAFE": {
+    "verdict": "pass",
+    "justification": "All five unsafe sites are needed for the qsort/bsearch FFI the task requires, and each is small. Every precondition is upheld inside safe public wrappers: they skip empty slices, pass the exact length and element size, use comparators that match the element type and cannot panic, and check the pointer `bsearch` returns before turning it into an index.",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 29,
+        "verdict": "pass",
+        "reason": "The comparator has to read the raw pointers C gives it. It only gets called from the qsort/bsearch calls here, with valid, aligned i32 pointers, and it cannot unwind."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 43,
+        "verdict": "pass",
+        "reason": "The comparator reads &str elements out of the slice handed to qsort. &str is Copy, so qsort moving the bytes around is sound, and byte-wise comparison cannot panic."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 58,
+        "verdict": "pass",
+        "reason": "The qsort FFI call is minimal. The slice is borrowed mutably, length and size are exact, and slices shorter than two elements never reach qsort, so no dangling pointer is passed."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 81,
+        "verdict": "pass",
+        "reason": "The bsearch FFI call passes a key pointer to a live stack value plus the exact slice pointer, length and size. Empty slices are handled first. The result is null-checked and its offset is checked against the slice, and no raw pointer is dereferenced."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 112,
+        "verdict": "pass",
+        "reason": "The qsort FFI call on [&str] is minimal and sound: exact size_of::<&str>(), a mutable borrow of the slice, and a matching comparator that cannot panic."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.06320100000000001,
+      "num_turns": 2,
+      "output_tokens": 755
+    },
+    "rule_id": "M-UNSAFE",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

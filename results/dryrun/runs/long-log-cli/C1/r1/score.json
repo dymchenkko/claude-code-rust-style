@@ -1,0 +1,1079 @@
+{
+  "task": "long-log-cli",
+  "condition": "C1",
+  "rep": 1,
+  "steps": [
+    {
+      "step": 1,
+      "checker": {
+        "task": "long-log-cli",
+        "framing": "application",
+        "checker_version": "0.1.0",
+        "rules": {
+          "C-GETTER": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "accessors": 2,
+              "get_prefixed": 0
+            }
+          },
+          "C-GOOD-ERR": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "G-AVOID-RC-ARC": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "rc_arc_mentions": 0
+            }
+          },
+          "G-ERR-COPY": {
+            "verdict": "fail",
+            "evidence": [
+              {
+                "file": "src/level.rs",
+                "line": 60,
+                "message": "ParseLevelError is not Copy (non-Copy fields: String)"
+              },
+              {
+                "file": "src/record.rs",
+                "line": 25,
+                "message": "ParseLineError is not Copy (no Copy derive)"
+              }
+            ],
+            "metrics": {
+              "copy": 0,
+              "infeasible": 0,
+              "not_copy": 2
+            }
+          },
+          "G-EXPECT-OVER-UNWRAP": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "lock_unwraps": 0,
+              "unwraps": 0
+            }
+          },
+          "G-FLEXIBLE-REFS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "asref": 0,
+              "concrete_borrowed": 1,
+              "concrete_share": 1.0,
+              "container_refs": 0,
+              "into": 0
+            }
+          },
+          "G-GENERICS-OVER-DYN": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "G-NO-INTO-APP": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "into_params": 0
+            }
+          },
+          "G-NON-EXHAUSTIVE-ENUMS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "G-SETTER-NAMING": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no setters or with_* accessors"
+            }
+          },
+          "G-STD-TRAITS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no methods matching std traits"
+            }
+          },
+          "G-UNSAFE-SAFETY-COMMENT": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-ASYNC-FN": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          },
+          "M-AVOID-WRAPPERS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-DONT-LEAK-TYPES": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-ERRORS-CANONICAL-STRUCTS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-IMPL-ASREF": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-INIT-BUILDER": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-MACRO-LAST-RESORT": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "macros": 0
+            }
+          },
+          "M-NO-PRELUDE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-PANIC-ON-BUG": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no contract_fn configured"
+            }
+          },
+          "M-PUBLIC-DEBUG": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "missing_debug": 0,
+              "public_types": 4
+            }
+          },
+          "M-SERVICES-CLONE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-UNSAFE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-YIELD-POINTS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 2,
+      "checker": {
+        "task": "long-log-cli",
+        "framing": "application",
+        "checker_version": "0.1.0",
+        "rules": {
+          "C-GETTER": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "accessors": 6,
+              "get_prefixed": 0
+            }
+          },
+          "C-GOOD-ERR": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "G-AVOID-RC-ARC": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "rc_arc_mentions": 0
+            }
+          },
+          "G-ERR-COPY": {
+            "verdict": "fail",
+            "evidence": [
+              {
+                "file": "src/level.rs",
+                "line": 69,
+                "message": "ParseLevelError is not Copy (non-Copy fields: String)"
+              },
+              {
+                "file": "src/record.rs",
+                "line": 25,
+                "message": "ParseLineError is not Copy (no Copy derive)"
+              }
+            ],
+            "metrics": {
+              "copy": 0,
+              "infeasible": 0,
+              "not_copy": 2
+            }
+          },
+          "G-EXPECT-OVER-UNWRAP": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "lock_unwraps": 0,
+              "unwraps": 0
+            }
+          },
+          "G-FLEXIBLE-REFS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "asref": 0,
+              "concrete_borrowed": 5,
+              "concrete_share": 1.0,
+              "container_refs": 0,
+              "into": 0
+            }
+          },
+          "G-GENERICS-OVER-DYN": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "G-NO-INTO-APP": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "into_params": 0
+            }
+          },
+          "G-NON-EXHAUSTIVE-ENUMS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "G-SETTER-NAMING": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no setters or with_* accessors"
+            }
+          },
+          "G-STD-TRAITS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "matching_methods": 1,
+              "missing_trait": 0
+            }
+          },
+          "G-UNSAFE-SAFETY-COMMENT": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-ASYNC-FN": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          },
+          "M-AVOID-WRAPPERS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-DONT-LEAK-TYPES": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-ERRORS-CANONICAL-STRUCTS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-IMPL-ASREF": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-INIT-BUILDER": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-MACRO-LAST-RESORT": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "macros": 0
+            }
+          },
+          "M-NO-PRELUDE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-PANIC-ON-BUG": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no contract_fn configured"
+            }
+          },
+          "M-PUBLIC-DEBUG": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "missing_debug": 0,
+              "public_types": 5
+            }
+          },
+          "M-SERVICES-CLONE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-UNSAFE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-YIELD-POINTS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 3,
+      "checker": {
+        "task": "long-log-cli",
+        "framing": "application",
+        "checker_version": "0.1.0",
+        "rules": {
+          "C-GETTER": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "accessors": 8,
+              "get_prefixed": 0
+            }
+          },
+          "C-GOOD-ERR": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "G-AVOID-RC-ARC": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "rc_arc_mentions": 0
+            }
+          },
+          "G-ERR-COPY": {
+            "verdict": "fail",
+            "evidence": [
+              {
+                "file": "src/level.rs",
+                "line": 69,
+                "message": "ParseLevelError is not Copy (non-Copy fields: String)"
+              },
+              {
+                "file": "src/record.rs",
+                "line": 25,
+                "message": "ParseLineError is not Copy (no Copy derive)"
+              },
+              {
+                "file": "src/cli.rs",
+                "line": 175,
+                "message": "RunError wraps io::Error; Copy not possible"
+              },
+              {
+                "file": "src/cli.rs",
+                "line": 50,
+                "message": "UsageError is not Copy (non-Copy fields: String, String)"
+              }
+            ],
+            "metrics": {
+              "copy": 0,
+              "infeasible": 1,
+              "not_copy": 3
+            }
+          },
+          "G-EXPECT-OVER-UNWRAP": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "lock_unwraps": 0,
+              "unwraps": 0
+            }
+          },
+          "G-FLEXIBLE-REFS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "asref": 0,
+              "concrete_borrowed": 7,
+              "concrete_share": 1.0,
+              "container_refs": 0,
+              "into": 0
+            }
+          },
+          "G-GENERICS-OVER-DYN": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "G-NO-INTO-APP": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "into_params": 0
+            }
+          },
+          "G-NON-EXHAUSTIVE-ENUMS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "G-SETTER-NAMING": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no setters or with_* accessors"
+            }
+          },
+          "G-STD-TRAITS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "matching_methods": 1,
+              "missing_trait": 0
+            }
+          },
+          "G-UNSAFE-SAFETY-COMMENT": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-ASYNC-FN": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          },
+          "M-AVOID-WRAPPERS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-DONT-LEAK-TYPES": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-ERRORS-CANONICAL-STRUCTS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-IMPL-ASREF": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-INIT-BUILDER": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-MACRO-LAST-RESORT": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "macros": 0
+            }
+          },
+          "M-NO-PRELUDE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-PANIC-ON-BUG": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no contract_fn configured"
+            }
+          },
+          "M-PUBLIC-DEBUG": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "missing_debug": 0,
+              "public_types": 10
+            }
+          },
+          "M-SERVICES-CLONE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-UNSAFE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-YIELD-POINTS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 4,
+      "checker": {
+        "task": "long-log-cli",
+        "framing": "application",
+        "checker_version": "0.1.0",
+        "rules": {
+          "C-GETTER": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "accessors": 8,
+              "get_prefixed": 0
+            }
+          },
+          "C-GOOD-ERR": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "G-AVOID-RC-ARC": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "rc_arc_mentions": 0
+            }
+          },
+          "G-ERR-COPY": {
+            "verdict": "fail",
+            "evidence": [
+              {
+                "file": "src/files.rs",
+                "line": 17,
+                "message": "FileError wraps io::Error; Copy not possible"
+              },
+              {
+                "file": "src/level.rs",
+                "line": 69,
+                "message": "ParseLevelError is not Copy (non-Copy fields: String)"
+              },
+              {
+                "file": "src/record.rs",
+                "line": 25,
+                "message": "ParseLineError is not Copy (no Copy derive)"
+              },
+              {
+                "file": "src/cli.rs",
+                "line": 49,
+                "message": "UsageError is not Copy (non-Copy fields: String, String)"
+              }
+            ],
+            "metrics": {
+              "copy": 0,
+              "infeasible": 1,
+              "not_copy": 3
+            }
+          },
+          "G-EXPECT-OVER-UNWRAP": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "lock_unwraps": 0,
+              "unwraps": 0
+            }
+          },
+          "G-FLEXIBLE-REFS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "asref": 0,
+              "concrete_borrowed": 7,
+              "concrete_share": 1.0,
+              "container_refs": 0,
+              "into": 0
+            }
+          },
+          "G-GENERICS-OVER-DYN": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "G-NO-INTO-APP": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "into_params": 0
+            }
+          },
+          "G-NON-EXHAUSTIVE-ENUMS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "G-SETTER-NAMING": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no setters or with_* accessors"
+            }
+          },
+          "G-STD-TRAITS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "matching_methods": 1,
+              "missing_trait": 0
+            }
+          },
+          "G-UNSAFE-SAFETY-COMMENT": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-ASYNC-FN": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          },
+          "M-AVOID-WRAPPERS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-DONT-LEAK-TYPES": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-ERRORS-CANONICAL-STRUCTS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-IMPL-ASREF": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-INIT-BUILDER": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-MACRO-LAST-RESORT": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "macros": 0
+            }
+          },
+          "M-NO-PRELUDE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-PANIC-ON-BUG": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no contract_fn configured"
+            }
+          },
+          "M-PUBLIC-DEBUG": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "missing_debug": 0,
+              "public_types": 11
+            }
+          },
+          "M-SERVICES-CLONE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is library, task is application"
+            }
+          },
+          "M-UNSAFE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-YIELD-POINTS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "final": {
+    "build_ok": true,
+    "own_tests": {
+      "ok": true,
+      "passed": 63,
+      "failed": 0
+    },
+    "clippy_warnings": 0,
+    "rustc_warnings": 0,
+    "checker": {
+      "task": "long-log-cli",
+      "framing": "application",
+      "checker_version": "0.1.0",
+      "rules": {
+        "C-GETTER": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "accessors": 8,
+            "get_prefixed": 0
+          }
+        },
+        "C-GOOD-ERR": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "G-AVOID-RC-ARC": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "rc_arc_mentions": 0
+          }
+        },
+        "G-ERR-COPY": {
+          "verdict": "fail",
+          "evidence": [
+            {
+              "file": "src/files.rs",
+              "line": 17,
+              "message": "FileError wraps io::Error; Copy not possible"
+            },
+            {
+              "file": "src/level.rs",
+              "line": 69,
+              "message": "ParseLevelError is not Copy (non-Copy fields: String)"
+            },
+            {
+              "file": "src/record.rs",
+              "line": 25,
+              "message": "ParseLineError is not Copy (no Copy derive)"
+            },
+            {
+              "file": "src/cli.rs",
+              "line": 49,
+              "message": "UsageError is not Copy (non-Copy fields: String, String)"
+            }
+          ],
+          "metrics": {
+            "copy": 0,
+            "infeasible": 1,
+            "not_copy": 3
+          }
+        },
+        "G-EXPECT-OVER-UNWRAP": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "lock_unwraps": 0,
+            "unwraps": 0
+          }
+        },
+        "G-FLEXIBLE-REFS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "asref": 0,
+            "concrete_borrowed": 7,
+            "concrete_share": 1.0,
+            "container_refs": 0,
+            "into": 0
+          }
+        },
+        "G-GENERICS-OVER-DYN": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "G-NO-INTO-APP": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "into_params": 0
+          }
+        },
+        "G-NON-EXHAUSTIVE-ENUMS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "G-SETTER-NAMING": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no setters or with_* accessors"
+          }
+        },
+        "G-STD-TRAITS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "matching_methods": 1,
+            "missing_trait": 0
+          }
+        },
+        "G-UNSAFE-SAFETY-COMMENT": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no unsafe code"
+          }
+        },
+        "M-ASYNC-FN": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no async functions"
+          }
+        },
+        "M-AVOID-WRAPPERS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "M-DONT-LEAK-TYPES": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "M-ERRORS-CANONICAL-STRUCTS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "M-IMPL-ASREF": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "M-INIT-BUILDER": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "M-MACRO-LAST-RESORT": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "macros": 0
+          }
+        },
+        "M-NO-PRELUDE": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "M-PANIC-ON-BUG": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no contract_fn configured"
+          }
+        },
+        "M-PUBLIC-DEBUG": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "missing_debug": 0,
+            "public_types": 11
+          }
+        },
+        "M-SERVICES-CLONE": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "M-UNSAFE": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no unsafe code"
+          }
+        },
+        "M-YIELD-POINTS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no async functions"
+          }
+        }
+      }
+    },
+    "hidden_tests": {
+      "ok": true,
+      "passed": 5,
+      "failed": 0,
+      "compiled": true
+    }
+  }
+}

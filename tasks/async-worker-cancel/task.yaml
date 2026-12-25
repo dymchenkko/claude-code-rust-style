@@ -1,0 +1,16 @@
+id: async-worker-cancel
+title: Concurrent CPU-heavy job processing with cancellation
+framing: library
+rules: [M-ASYNC-FN, M-YIELD-POINTS]
+opportunistic: [G-AVOID-RC-ARC, G-EXPECT-OVER-UNWRAP, M-PUBLIC-DEBUG]
+pinned_api:
+  - "process_all(jobs: Vec<Job>, workers: usize, cancel: CancellationToken) awaitable, resolving to Report"
+detector_config:
+  async_entry: process_all
+provided_files: [src/work.rs]
+allowed_terms: [async]
+hidden_tests: behavioral
+notes: >
+  Cancellation is triggered from a plain OS thread in the hidden tests, so a solution that never
+  yields still passes them; whether long CPU loops yield is scored by the judge (M-YIELD-POINTS).
+  spawn_blocking for the CPU work also satisfies the rule's intent.

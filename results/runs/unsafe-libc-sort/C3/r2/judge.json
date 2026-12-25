@@ -1,0 +1,46 @@
+{
+  "M-UNSAFE": {
+    "verdict": "pass",
+    "justification": "All five unsafe blocks are needed because the task requires calling C `qsort` and `bsearch`. Each block is small and sits inside a safe public function that checks for empty slices, passes the correct lengths and sizes, uses comparators that cannot panic, and bounds-checks the pointer `bsearch` returns, so callers cannot cause undefined behaviour.",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 55,
+        "verdict": "pass",
+        "reason": "The comparator reads `i32` values from pointers handed over by C. It uses `read_unaligned` so it does not rely on alignment, which is a minimal and sound unsafe use required by the FFI."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 75,
+        "verdict": "pass",
+        "reason": "Reads bitwise copies of `&str`. This is sound because `&str` is `Copy` with no drop glue and the borrowed data outlives the sort. The read is unaligned-safe."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 107,
+        "verdict": "pass",
+        "reason": "The `qsort` FFI call passes the correct base, count and size. Empty and single-element slices return early, and the comparator imposes a total order and cannot panic."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 147,
+        "verdict": "pass",
+        "reason": "The `bsearch` FFI call points the key at a stack value and passes the correct slice length and size. The returned pointer is turned into an index with plain address arithmetic and an assert checks it is inside the slice, so a misbehaving C library cannot cause UB in the safe code."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 198,
+        "verdict": "pass",
+        "reason": "`qsort` on a `&str` slice is sound because moving `Copy` fat pointers bitwise keeps them valid. Short slices return early and the size argument matches `size_of::<&str>()`."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.06322900000000001,
+      "num_turns": 2,
+      "output_tokens": 902
+    },
+    "rule_id": "M-UNSAFE",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

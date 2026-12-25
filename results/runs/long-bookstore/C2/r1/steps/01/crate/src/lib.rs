@@ -1,0 +1,29 @@
+//! An online bookstore library.
+//!
+//! This crate provides the basic building blocks of a bookstore:
+//!
+//! - [`Isbn`], a validated ISBN-13, parsed with [`Isbn::parse`].
+//! - [`Catalog`], a collection of [`Book`]s keyed by ISBN.
+//!
+//! # Example
+//!
+//! ```
+//! use bookshop::{Catalog, Isbn};
+//!
+//! # fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! let isbn = Isbn::parse("978-0-306-40615-7")?;
+//! let mut catalog = Catalog::new();
+//! catalog.add(isbn.clone(), "Signals", "A. Author", 2_499)?;
+//!
+//! let book = catalog.get(&isbn).expect("book was just added");
+//! assert_eq!(book.title(), "Signals");
+//! assert_eq!(book.price_cents(), 2_499);
+//! # Ok(())
+//! # }
+//! ```
+
+mod catalog;
+mod isbn;
+
+pub use catalog::{Book, Catalog, DuplicateIsbnError};
+pub use isbn::{Isbn, ParseIsbnError};

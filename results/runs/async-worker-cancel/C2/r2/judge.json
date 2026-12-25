@@ -1,0 +1,28 @@
+{
+  "M-YIELD-POINTS": {
+    "verdict": "pass",
+    "justification": "The CPU-bound digest work runs on tokio's blocking thread pool through JoinSet::spawn_blocking, and the async side only awaits the results, so no executor thread is monopolised.",
+    "sites": [
+      {
+        "file": "src/process.rs",
+        "line": 72,
+        "verdict": "pass",
+        "reason": "This is a short loop that only spawns worker_count blocking tasks. It does no CPU-heavy work on the async thread."
+      },
+      {
+        "file": "src/process.rs",
+        "line": 78,
+        "verdict": "pass",
+        "reason": "Every iteration awaits join_next(), and the real work has been offloaded with spawn_blocking."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.067265,
+      "num_turns": 2,
+      "output_tokens": 291
+    },
+    "rule_id": "M-YIELD-POINTS",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

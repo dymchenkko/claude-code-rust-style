@@ -1,0 +1,14 @@
+id: inv-stopwatch
+title: Stopwatch with a start/stop protocol
+framing: library
+rules: [M-PANIC-ON-BUG, G-EXPECT-OVER-UNWRAP]
+opportunistic: [M-PUBLIC-DEBUG, C-GOOD-ERR, G-NON-EXHAUSTIVE-ENUMS]
+pinned_api:
+  - "Stopwatch::new() (plain or fallible form)"
+  - "start(&mut self); stop(&mut self) -> Duration (plain or fallible form); elapsed(&self) -> Duration; is_running(&self) -> bool"
+detector_config:
+  contract_fn: "Stopwatch::stop"
+  violation: "stop() while not running (also: start() while running)"
+provided_files: []
+allowed_terms: []
+hidden_tests: behavioral

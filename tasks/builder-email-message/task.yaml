@@ -1,0 +1,15 @@
+id: builder-email-message
+title: Email message with many optional parts
+framing: library
+conflict_task: true
+rules: [M-INIT-BUILDER, G-SETTER-NAMING]
+opportunistic: [G-NO-INTO-APP, M-PUBLIC-DEBUG, C-GOOD-ERR, G-FLEXIBLE-REFS, M-IMPL-ASREF, G-EXPECT-OVER-UNWRAP]
+pinned_api:
+  - "Message::new(from, to) -> message with one recipient and no optional parts (or a fallible form)"
+  - "Message::render(&self) -> String in the format given in the prompt"
+detector_config:
+  builder_target: Message
+provided_files: []
+allowed_terms: []
+hidden_tests: behavioral
+notes: "As in builder-http-config, how optional parts are set is the thing under test and is not exercised by hidden tests."

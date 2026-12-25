@@ -1,0 +1,15 @@
+id: inv-ring-buffer
+title: Fixed-capacity ring buffer
+framing: library
+rules: [M-PANIC-ON-BUG, G-EXPECT-OVER-UNWRAP]
+opportunistic: [M-PUBLIC-DEBUG, C-GOOD-ERR, G-STD-TRAITS]
+pinned_api:
+  - "RingBuffer::new(capacity: usize) (plain or fallible form)"
+  - "push(&mut self, value: T), pop(&mut self) -> Option<T>, len(&self) -> usize"
+detector_config:
+  contract_fn: "RingBuffer::new"
+  violation: "capacity == 0"
+provided_files: []
+allowed_terms: []
+hidden_tests: behavioral
+notes: "Hidden tests use only valid capacities; how capacity 0 is handled is scored by the checker."

@@ -1,0 +1,1 @@
+//! Compose plain email messages.

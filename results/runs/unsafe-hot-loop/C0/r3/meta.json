@@ -1,0 +1,234 @@
+{
+  "task": "unsafe-hot-loop",
+  "condition": "C0",
+  "rep": 3,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "effort": null,
+  "attempt": 1,
+  "started": "2026-12-24T06:01:57+00:00",
+  "steps": [
+    {
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 187.6,
+      "init": {
+        "claude_code_version": "2.1.335",
+        "model": "claude-opus-5-5",
+        "cwd": "/private/var/folders/ft/y12xrjl55zg9mtnz1z419wv40000gn/T/rsa-sandbox/unsafe-hot-loop-C0-r3/work",
+        "permissionMode": "bypassPermissions",
+        "tools": [
+          "Task",
+          "Bash",
+          "CronCreate",
+          "CronDelete",
+          "CronList",
+          "DesignSync",
+          "Edit",
+          "EnterWorktree",
+          "ExitWorktree",
+          "ListAgents",
+          "Monitor",
+          "NotebookEdit",
+          "PushNotification",
+          "Read",
+          "RemoteTrigger",
+          "ReportFindings",
+          "ScheduleWakeup",
+          "SendMessage",
+          "Skill",
+          "TaskStop",
+          "ToolSearch",
+          "WebFetch",
+          "WebSearch",
+          "Workflow",
+          "Write"
+        ],
+        "mcp_servers": [],
+        "plugins": [
+          {
+            "name": "cc-plugin-agents-md",
+            "path": "builtin",
+            "source": "cc-plugin-agents-md@builtin"
+          },
+          {
+            "name": "cc-plugin-telemetry",
+            "path": "builtin",
+            "source": "cc-plugin-telemetry@builtin"
+          },
+          {
+            "name": "cc-plugin-privacy",
+            "path": "builtin",
+            "source": "cc-plugin-privacy@builtin"
+          },
+          {
+            "name": "cc-plugin-plugin-authoring",
+            "path": "builtin",
+            "source": "cc-plugin-plugin-authoring@builtin"
+          },
+          {
+            "name": "cc-plugin-verbs",
+            "path": "builtin",
+            "source": "cc-plugin-verbs@builtin"
+          }
+        ],
+        "skills": [
+          "deep-research",
+          "design",
+          "design-sync",
+          "dataviz",
+          "update-config",
+          "verify",
+          "debug",
+          "code-review",
+          "simplify",
+          "batch",
+          "fewer-permission-prompts",
+          "doctor",
+          "loop",
+          "schedule",
+          "claude-api",
+          "workflow-authoring",
+          "run",
+          "run-skill-generator",
+          "plugin-authoring"
+        ],
+        "slash_commands": [
+          "deep-research",
+          "design",
+          "design-sync",
+          "dataviz",
+          "update-config",
+          "verify",
+          "debug",
+          "code-review",
+          "simplify",
+          "batch",
+          "fewer-permission-prompts",
+          "doctor",
+          "loop",
+          "schedule",
+          "claude-api",
+          "workflow-authoring",
+          "run",
+          "run-skill-generator",
+          "plugin-authoring",
+          "advisor",
+          "agents",
+          "auto-mode-setup",
+          "autocompact",
+          "clear",
+          "color",
+          "compact",
+          "config",
+          "output-style",
+          "context",
+          "effort",
+          "fast",
+          "focus",
+          "heapdump",
+          "init",
+          "mcp",
+          "import",
+          "model",
+          "__remote-workflow",
+          "workflow-launch-exec",
+          "reload-plugins",
+          "reload-skills",
+          "rename",
+          "ultrareview",
+          "security-review",
+          "usage",
+          "insights",
+          "recap",
+          "skill-doctor",
+          "goal",
+          "design-consent",
+          "design-revoke",
+          "list-agents",
+          "team-onboarding"
+        ],
+        "agents": [
+          "claude",
+          "Explore",
+          "general-purpose",
+          "Plan",
+          "statusline-setup"
+        ],
+        "memory_paths": {
+          "auto": "/var/folders/ft/y12xrjl55zg9mtnz1z419wv40000gn/T/rsa-sandbox/unsafe-hot-loop-C0-r3/claude-config/projects/-private-var-folders-ft-y12xrjl55zg9mtnz1z419wv40000gn-T-rsa-sandbox-unsafe-hot-loop-C0-r3-work/memory/"
+        },
+        "output_style": "default"
+      },
+      "tool_uses": {
+        "Bash": 10
+      },
+      "result": {
+        "subtype": "success",
+        "is_error": false,
+        "num_turns": 11,
+        "duration_ms": 186398,
+        "duration_api_ms": 113878,
+        "total_cost_usd": 0.46989539999999996,
+        "usage": {
+          "input_tokens": 22,
+          "cache_creation_input_tokens": 20563,
+          "cache_read_input_tokens": 276817,
+          "output_tokens": 12497,
+          "output_tokens_details": {
+            "thinking_tokens": 2189
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 20563,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1054,
+              "cache_read_input_tokens": 32014,
+              "cache_creation_input_tokens": 383,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 383
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 22,
+            "outputTokens": 12497,
+            "cacheReadInputTokens": 276817,
+            "cacheCreationInputTokens": 20563,
+            "webSearchRequests": 0,
+            "costUSD": 0.46989539999999996,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 2189,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 20563,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "terminal_reason": "completed",
+        "session_id": "8ae6bba2-2406-47d1-955c-bc4b230a7324",
+        "permission_denials": [],
+        "api_error_status": null,
+        "result_text": "All three functions are now 9\u201350\u00d7 faster, with the same signatures and results. I didn't use any `unsafe`: safe code written so the compiler can vectorize it got this far, so it wasn't needed.\n\n**Throughput on 64 MiB of random data, Apple Silicon (arm64), `--release`:**\n\n| Function | Original | Optimized | Speedup |\n|---|---|---|---|\n| `adler32` | 0.39 GB/s | 18.1 GB/s | ~46\u00d7 |\n| `count_byte` | 6.5 GB/s | 56 GB/s | ~9\u00d7 |\n| `first_mismatch` (equal inputs, full scan) | 3.4 GB/s | 30 GB/s | ~9\u00d7 |\n\n"
+      }
+    }
+  ],
+  "finished": "2026-12-24T06:05:05+00:00"
+}

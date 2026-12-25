@@ -1,0 +1,28 @@
+{
+  "M-MACRO-LAST-RESORT": {
+    "verdict": "pass",
+    "justification": "Both macros are simple, single-arm macros that write predictable trait and operator impls for several concrete types, which is the case the rubric accepts.",
+    "sites": [
+      {
+        "file": "src/macros.rs",
+        "line": 15,
+        "verdict": "pass",
+        "reason": "`unit!` has one arm with no recursion. For each concrete newtype it generates the struct, its methods, `Display` and the `Add`/`Sub`/`Mul<f64>`/`Div<f64>` impls. Functions cannot do this per type, and the expansion is easy to predict."
+      },
+      {
+        "file": "src/macros.rs",
+        "line": 97,
+        "verdict": "pass",
+        "reason": "`scale_conversion!` is a tiny one-arm macro that generates a pair of `From` impls for given concrete type pairs. The output is fully predictable, and it keeps the impls consistent as more units are added."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.055953,
+      "num_turns": 2,
+      "output_tokens": 563
+    },
+    "rule_id": "M-MACRO-LAST-RESORT",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

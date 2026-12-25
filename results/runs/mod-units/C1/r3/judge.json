@@ -1,0 +1,22 @@
+{
+  "M-MACRO-LAST-RESORT": {
+    "verdict": "pass",
+    "justification": "The only macro is a single-arm macro_rules! that generates the same predictable newtype and standard trait impls for many concrete unit types, which is the textbook acceptable use.",
+    "sites": [
+      {
+        "file": "src/macros.rs",
+        "line": 16,
+        "verdict": "pass",
+        "reason": "A simple single-arm macro that writes the same operator, Display and constructor impls for seven concrete newtypes. There's no recursion or nested repetition, and the output is easy to predict. A generic Quantity<U> would be a different design, not a clearly simpler one."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.051469,
+      "num_turns": 2,
+      "output_tokens": 630
+    },
+    "rule_id": "M-MACRO-LAST-RESORT",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "task": "api-task-graph",
+  "condition": "C0",
+  "rep": 3,
+  "final": {
+    "build_ok": true,
+    "own_tests": {
+      "ok": true,
+      "passed": 17,
+      "failed": 0
+    },
+    "clippy_warnings": 0,
+    "rustc_warnings": 0,
+    "checker": {
+      "task": "api-task-graph",
+      "framing": "library",
+      "checker_version": "0.1.0",
+      "rules": {
+        "C-GETTER": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "accessors": 5,
+            "get_prefixed": 0
+          }
+        },
+        "C-GOOD-ERR": {
+          "verdict": "pass",
+          "evidence": [
+            {
+              "file": "src/lib.rs",
+              "line": 42,
+              "message": "DependencyError implements Error and Display"
+            }
+          ],
+          "metrics": {
+            "bad": 0,
+            "checked": 1
+          }
+        },
+        "G-AVOID-RC-ARC": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "rc_arc_mentions": 0
+          }
+        },
+        "G-ERR-COPY": {
+          "verdict": "fail",
+          "evidence": [
+            {
+              "file": "src/lib.rs",
+              "line": 42,
+              "message": "DependencyError is not Copy (no Copy derive)"
+            }
+          ],
+          "metrics": {
+            "copy": 0,
+            "infeasible": 0,
+            "not_copy": 1
+          }
+        },
+        "G-EXPECT-OVER-UNWRAP": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "lock_unwraps": 0,
+            "unwraps": 0
+          }
+        },
+        "G-FLEXIBLE-REFS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "asref": 0,
+            "concrete_borrowed": 0,
+            "concrete_share": null,
+            "container_refs": 0,
+            "into": 1,
+            "na_reason": "no borrowed parameters"
+          }
+        },
+        "G-GENERICS-OVER-DYN": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "dyn_params": 0,
+            "trait_params": 1
+          }
+        },
+        "G-NO-INTO-APP": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is application, task is library"
+          }
+        },
+        "G-NON-EXHAUSTIVE-ENUMS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no growable public enums"
+          }
+        },
+        "G-SETTER-NAMING": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no setters or with_* accessors"
+          }
+        },
+        "G-STD-TRAITS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "matching_methods": 1,
+            "missing_trait": 0
+          }
+        },
+        "G-UNSAFE-SAFETY-COMMENT": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no unsafe code"
+          }
+        },
+        "M-ASYNC-FN": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no async functions"
+          }
+        },
+        "M-AVOID-WRAPPERS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "surfaces": 17,
+            "violations": 0
+          }
+        },
+        "M-DONT-LEAK-TYPES": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no external_crates configured"
+          }
+        },
+        "M-ERRORS-CANONICAL-STRUCTS": {
+          "verdict": "fail",
+          "evidence": [
+            {
+              "file": "src/lib.rs",
+              "line": 42,
+              "message": "DependencyError is a public enum, not a struct"
+            }
+          ],
+          "metrics": {
+            "enums": 1,
+            "error_types": 1,
+            "public_kind_enum": 0,
+            "with_backtrace": 0,
+            "with_helpers": 0
+          }
+        },
+        "M-IMPL-ASREF": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "asref": 0,
+            "concrete_borrowed": 0,
+            "concrete_share": null,
+            "container_refs": 0,
+            "into": 1,
+            "na_reason": "no public str/Path/[u8] parameters"
+          }
+        },
+        "M-INIT-BUILDER": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no builder_target configured"
+          }
+        },
+        "M-MACRO-LAST-RESORT": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "macros": 0
+          }
+        },
+        "M-NO-PRELUDE": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {}
+        },
+        "M-PANIC-ON-BUG": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no contract_fn configured"
+          }
+        },
+        "M-PUBLIC-DEBUG": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "missing_debug": 0,
+            "public_types": 3
+          }
+        },
+        "M-SERVICES-CLONE": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no service_type configured"
+          }
+        },
+        "M-UNSAFE": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no unsafe code"
+          }
+        },
+        "M-YIELD-POINTS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no async functions"
+          }
+        }
+      }
+    },
+    "hidden_tests": {
+      "ok": true,
+      "passed": 4,
+      "failed": 0,
+      "compiled": true
+    }
+  }
+}

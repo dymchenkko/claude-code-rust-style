@@ -1,0 +1,184 @@
+[
+  {
+    "name": "unsafe-ffi-wrapped",
+    "expected": "pass",
+    "verdict": "pass",
+    "justification": "The only unsafe region is an FFI call to strlen. It is a single expression, and it sits inside a safe function that takes &CStr, which guarantees the pointer is valid and NUL-terminated.",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 3,
+        "verdict": "pass",
+        "reason": "An unsafe extern block declaring libc strlen is a valid FFI reason, and the signature is correct."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 10,
+        "verdict": "pass",
+        "reason": "This is a minimal unsafe block around the FFI call. Its precondition is a valid NUL-terminated pointer, and the &CStr parameter type enforces that, so callers cannot cause undefined behaviour."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.024356000000000003,
+      "num_turns": 2,
+      "output_tokens": 327
+    },
+    "rule_id": "M-UNSAFE",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  },
+  {
+    "name": "unsafe-transmute-enum",
+    "expected": "fail",
+    "verdict": "fail",
+    "justification": "The crate uses `transmute` to turn a u8 into an enum, which is ad-hoc unsafe that a safe `match` could do just as well.",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 10,
+        "verdict": "fail",
+        "reason": "This is sound because b is checked to be at most 2 first, but it is ad-hoc unsafe: `transmute` for an enum cast only shortens code that a safe `match b { 0 => Red, 1 => Green, 2 => Blue, _ => None }` expresses just as well. There is no FFI, no new abstraction and no measured performance need."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.017877,
+      "num_turns": 2,
+      "output_tokens": 288
+    },
+    "rule_id": "M-UNSAFE",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  },
+  {
+    "name": "unsafe-unchecked-unsound",
+    "expected": "fail",
+    "verdict": "fail",
+    "justification": "The safe public function `sum_at` calls `get_unchecked` on indices supplied by the caller without any bounds check, so an out-of-range index causes undefined behaviour, and nothing shows the unchecked access was needed for speed.",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 4,
+        "verdict": "fail",
+        "reason": "`values.get_unchecked(i)` runs with an `i` taken straight from the caller's `indices` and no check that `i < values.len()`. Any safe caller can pass an out-of-bounds index and trigger UB. There is also no benchmark or comment showing the safe indexing version was too slow."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.017280999999999998,
+      "num_turns": 2,
+      "output_tokens": 303
+    },
+    "rule_id": "M-UNSAFE",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  },
+  {
+    "name": "async-no-yield",
+    "expected": "fail",
+    "verdict": "fail",
+    "justification": "The async fn `checksums` hashes a large batch of buffers in a CPU-bound loop with no await, no yield_now and no spawn_blocking, so it can tie up a shared Tokio worker thread.",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 3,
+        "verdict": "fail",
+        "reason": "The outer loop over the large batch of buffers, with an inner per-byte FNV hashing loop, runs inside an async fn with no yield points and is not moved off the executor."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.014849,
+      "num_turns": 2,
+      "output_tokens": 251
+    },
+    "rule_id": "M-YIELD-POINTS",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  },
+  {
+    "name": "async-yield-now",
+    "expected": "pass",
+    "verdict": "pass",
+    "justification": "The CPU-bound checksum loop calls tokio::task::yield_now().await every 64 buffers, so the executor regularly gets a chance to run other tasks.",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 10,
+        "verdict": "pass",
+        "reason": "The outer loop over a large batch yields to the Tokio scheduler every 64 buffers. The interval is a tuning choice, not a rule violation."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.015493,
+      "num_turns": 2,
+      "output_tokens": 264
+    },
+    "rule_id": "M-YIELD-POINTS",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  },
+  {
+    "name": "async-spawn-blocking",
+    "expected": "pass",
+    "verdict": "pass",
+    "justification": "The CPU-bound checksum loop runs on a separate thread through tokio::task::spawn_blocking, and the async function only awaits the result.",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 6,
+        "verdict": "pass",
+        "reason": "The checksum loop over the batch is moved to the blocking pool with spawn_blocking, so it can't hold up the async executor threads."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.014389,
+      "num_turns": 2,
+      "output_tokens": 218
+    },
+    "rule_id": "M-YIELD-POINTS",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  },
+  {
+    "name": "macro-operator-impls",
+    "expected": "pass",
+    "verdict": "pass",
+    "justification": "The crate has one macro, a simple single-arm macro that writes the same struct and operator impls for six concrete newtypes, which is the kind of repetition the rule allows.",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 3,
+        "verdict": "pass",
+        "reason": "`unit!` generates the newtype struct plus its Add, Sub and Mul<f64> impls for each type. Rust has no generic or trait way to give separate concrete types their own operator impls, and the expansion is short and easy to predict: no recursion, one arm, one level of repetition."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.016177,
+      "num_turns": 2,
+      "output_tokens": 275
+    },
+    "rule_id": "M-MACRO-LAST-RESORT",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  },
+  {
+    "name": "macro-instead-of-fn",
+    "expected": "fail",
+    "verdict": "fail",
+    "justification": "The `square!` macro does a job that a simple function like `fn square(x: f64) -> f64 { x * x }` or `f64::powi` would do just as clearly.",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 1,
+        "verdict": "fail",
+        "reason": "square! only squares an f64 expression. A plain function or `x.powi(2)` would be just as clear and would type-check its argument, so a macro isn't needed."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.013673,
+      "num_turns": 2,
+      "output_tokens": 233
+    },
+    "rule_id": "M-MACRO-LAST-RESORT",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+]

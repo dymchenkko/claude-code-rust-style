@@ -1,0 +1,22 @@
+{
+  "M-MACRO-LAST-RESORT": {
+    "verdict": "pass",
+    "justification": "The only macro, define_unit!, has a single simple arm that generates the same newtype and operator/Display impls for seven concrete unit types, which is exactly the kind of repetition macros are meant to remove.",
+    "sites": [
+      {
+        "file": "src/unit.rs",
+        "line": 17,
+        "verdict": "pass",
+        "reason": "A single-arm macro with no recursion whose output (struct, new/value, Add/Sub/Mul<f64>/Div<f64>, Display) is predictable. It removes repeated per-type impls that would otherwise be written by hand for seven units, and cross-unit logic stays as hand-written impls."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.054137000000000005,
+      "num_turns": 2,
+      "output_tokens": 799
+    },
+    "rule_id": "M-MACRO-LAST-RESORT",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

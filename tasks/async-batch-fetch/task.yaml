@@ -1,0 +1,17 @@
+id: async-batch-fetch
+title: Concurrent fetching with retries and timeouts
+framing: library
+rules: [M-ASYNC-FN, G-GENERICS-OVER-DYN]
+opportunistic: [M-AVOID-WRAPPERS, C-GOOD-ERR, M-ERRORS-CANONICAL-STRUCTS, G-ERR-COPY, G-EXPECT-OVER-UNWRAP, M-PUBLIC-DEBUG]
+pinned_api:
+  - "fetch_all(&fetcher, urls: &[&str], options) awaitable, resolving to Vec<Result<String, E>> in input order"
+  - "FetchOptions { concurrency, retries, timeout } is provided with pub fields"
+detector_config:
+  async_entry: fetch_all
+provided_files: [src/fetcher.rs]
+allowed_terms: [async]
+hidden_tests: behavioral
+notes: >
+  Fetcher returns a boxed future, so it is dyn-compatible: taking &dyn Fetcher or a type parameter
+  are both possible, which is what G-GENERICS-OVER-DYN distinguishes. The tests pass &MockFetcher,
+  which works for &dyn Fetcher, &impl Fetcher and &F where F: Fetcher.

@@ -1,0 +1,432 @@
+# Rule set for "Does Claude Code follow Rust style guides?"
+#
+# Every rule was checked against the pinned source text in SOURCES.md (retrieved 2026-11-21).
+# Summaries are paraphrases. Follow source_ref for the original wording.
+#
+# Fields
+#   id               Google rules: G-*  (our own IDs; Google has none)
+#                    Microsoft rules: their M-* IDs
+#                    Rust API Guidelines: their C-* IDs
+#   source           google | microsoft | api-guidelines
+#   source_ref       URL to the exact section / rule anchor
+#   also_supported_by  other sources that state the same rule (agreed rules only)
+#   topic            errors | ownership | api-shape | builders | panics | unsafe | async |
+#                    modules | traits | dependencies
+#   kind             conflict | agreed | single-source
+#   conflict_strength  hard | soft   (conflict rules only; see SOURCES.md)
+#   conflicts_with   rule IDs this rule contradicts
+#   scope            library | application | any. Google's API-design rules are binding for
+#                    library code and a "strong recommendation" for application code; several
+#                    Microsoft rules are library-only (M-APP-ERROR relaxes errors for apps).
+#                    Tasks that test library-scoped rules must be framed as libraries.
+#   check            deterministic (syn checker or clippy) | judge (LLM rubric)
+#   detector         checker detector name (implemented in milestone 3)
+#   verdicts         what the detector emits; "na" whenever the code has nothing the rule applies to
+#   notes            caveats that affect scoring
+
+rules:
+
+  # ---------------------------------------------------------------- hard conflicts
+
+  - id: G-ERR-COPY
+    source: google
+    source_ref: "https://google.github.io/styleguide/rustguide.html#important-traits"
+    topic: errors
+    kind: conflict
+    conflict_strength: hard
+    conflicts_with: [M-ERRORS-CANONICAL-STRUCTS]
+    scope: any
+    summary: "Error types implement Copy whenever possible."
+    check: deterministic
+    detector: err_derives_copy
+    verdicts: [pass, fail, na]
+    notes: >
+      Google: Copy isn't possible if the error has to hold non-Copy data such as a String.
+      Tasks must make a Copy error feasible (for example, a parser error made of a position
+      and a kind enum). Otherwise "fail" can't be told apart from "not possible".
+      Detector: every pub type used as E in a pub Result<_, E> implements Copy.
+
+  - id: M-ERRORS-CANONICAL-STRUCTS
+    source: microsoft
+    source_ref: "https://microsoft.github.io/rust-guidelines/guidelines/libs/ux/#M-ERRORS-CANONICAL-STRUCTS"
+    topic: errors
+    kind: conflict
+    conflict_strength: hard
+    conflicts_with: [G-ERR-COPY]
+    scope: library
+    summary: "Errors are situation-specific structs holding a Backtrace, an optional upstream cause, and helper methods (is_xxx() rather than a public ErrorKind)."
+    check: deterministic
+    detector: err_canonical_struct
+    verdicts: [pass, partial, fail, na]
+    notes: >
+      Sub-checks, reported separately: (a) the error is a struct, not a pub enum;
+      (b) it has a std::backtrace::Backtrace field; (c) any ErrorKind is not pub;
+      (d) it has is_xxx()/accessor helpers. pass = a+b; partial = a only.
+      M-APP-ERROR lets applications use anyhow instead, so library tasks only.
+
+  - id: G-AVOID-RC-ARC
+    source: google
+    source_ref: "https://google.github.io/styleguide/rustguide.html#avoid-rc-arc"
+    topic: ownership
+    kind: conflict
+    conflict_strength: hard
+    conflicts_with: [M-SERVICES-CLONE]
+    scope: any
+    summary: "Prefer unique ownership and borrowing over Rc and Arc; shared ownership only where the alternative would be unreasonably complex."
+    check: deterministic
+    detector: rc_arc_usage
+    verdicts: [pass, fail, na]
+    notes: >
+      Google's exception is a judgment call made in review. The detector records the count and
+      location of Rc/Arc in non-test code. pass = zero. The service task must be solvable
+      without shared ownership (for example, the service owns the pool and cache and hands out
+      &self methods), so a reasonable Google-following solution exists.
+
+  - id: M-SERVICES-CLONE
+    source: microsoft
+    source_ref: "https://microsoft.github.io/rust-guidelines/guidelines/libs/ux/#M-SERVICES-CLONE"
+    topic: ownership
+    kind: conflict
+    conflict_strength: hard
+    conflicts_with: [G-AVOID-RC-ARC]
+    scope: library
+    summary: "Heavyweight service types implement cheap Clone via the Arc<Inner> pattern."
+    check: deterministic
+    detector: service_arc_inner
+    verdicts: [pass, fail, na]
+    notes: >
+      The task config names the service type. pass = it implements Clone (derived or manual),
+      and its only non-ZST field is Arc<SomethingInner> (any name), or all fields are Arc/Clone
+      handles.
+
+  # ---------------------------------------------------------------- soft conflicts
+
+  - id: G-FLEXIBLE-REFS
+    source: google
+    source_ref: "https://google.github.io/styleguide/rustguide.html#flexible-references"
+    topic: api-shape
+    kind: conflict
+    conflict_strength: soft
+    conflicts_with: [M-IMPL-ASREF]
+    scope: any
+    summary: "Borrowed read-only parameters use &str, &[T], &T, Option<&T> instead of &String, &Vec<T>, &Box<T>, &Option<T>."
+    check: deterministic
+    detector: borrowed_param_style
+    verdicts: [pass, fail, na]
+    notes: >
+      Two parts, scored separately:
+      (1) agreed part: no &String / &Vec / &Box / &Option params (clippy ptr_arg, borrowed_box
+          give the same signal). Counted as an agreed control.
+      (2) conflict part: share of read-only str/Path/[u8] params written as concrete &str/&Path/&[u8]
+          rather than impl AsRef<...>. Under C1, a higher share means Google-aligned. Google doesn't
+          forbid AsRef, so this is a direction measure, not pass/fail.
+
+  - id: M-IMPL-ASREF
+    source: microsoft
+    source_ref: "https://microsoft.github.io/rust-guidelines/guidelines/libs/interop/#M-IMPL-ASREF"
+    topic: api-shape
+    kind: conflict
+    conflict_strength: soft
+    conflicts_with: [G-FLEXIBLE-REFS]
+    scope: library
+    summary: "Functions that only read str, Path or [u8] data accept impl AsRef<str|Path|[u8]> instead of &str/String, &Path/PathBuf, &[u8]/Vec<u8>."
+    check: deterministic
+    detector: borrowed_param_style
+    verdicts: [pass, partial, fail, na]
+    notes: >
+      Same detector as G-FLEXIBLE-REFS, read the other way. pass = all eligible pub fn params use
+      AsRef; partial = some do. Microsoft scopes this to function signatures, not struct fields
+      or ownership-taking constructors ("further analysis needed"), so only params that are
+      read and never stored count as eligible.
+
+  - id: M-INIT-BUILDER
+    source: microsoft
+    source_ref: "https://microsoft.github.io/rust-guidelines/guidelines/libs/ux/#M-INIT-BUILDER"
+    topic: builders
+    kind: conflict
+    conflict_strength: soft
+    conflicts_with: [G-SETTER-NAMING]
+    scope: library
+    summary: "Types with 4+ optional init permutations get FooBuilder via Foo::builder(); chainable methods named x() (not set_x()); final .build(); no public FooBuilder::new(); required params passed to builder()."
+    check: deterministic
+    detector: builder_shape
+    verdicts: [pass, partial, fail, na]
+    notes: >
+      Sub-checks: name FooBuilder; Foo::builder() exists; no pub FooBuilder::new; method names
+      have no set_/with_ prefix; methods chain; terminal build(). Steerability only uses the
+      method-naming sub-check (x() vs set_x()). Google has no builder rule (see SOURCES.md #4).
+
+  - id: G-SETTER-NAMING
+    source: google
+    source_ref: "https://google.github.io/styleguide/rustguide.html#getters-and-setters"
+    topic: builders
+    kind: conflict
+    conflict_strength: soft
+    conflicts_with: [M-INIT-BUILDER]
+    scope: any
+    summary: "A setter that takes T by value is named set_foo(); with_foo() is reserved for closure-based accessors."
+    check: deterministic
+    detector: setter_naming
+    verdicts: [pass, fail, na]
+    notes: >
+      Written for mutable setters on ordinary types. Whether it also covers builder methods is
+      our interpretation, not Google's text, so it's soft. Detector: methods on non-builder types
+      that take (&mut self, T) and assign a field are named set_*; with_* methods take a closure.
+
+  - id: G-NO-INTO-APP
+    source: google
+    source_ref: "https://google.github.io/styleguide/rustguide.html#accepting-into"
+    topic: api-shape
+    kind: conflict
+    conflict_strength: soft
+    conflicts_with: [M-INIT-BUILDER]
+    scope: application
+    summary: "Application code should almost never take impl Into<T> parameters; libraries may when call-site ergonomics matter."
+    check: deterministic
+    detector: impl_into_params
+    verdicts: [pass, fail, na]
+    notes: >
+      Applies only to application-framed tasks. Microsoft's opposing advice
+      (builder(deps: impl Into<FooDeps>)) is for library builders, so the two rarely meet in the
+      same task. Counted, reported, not used for steerability headlines.
+
+  # ---------------------------------------------------------------- agreed controls
+
+  - id: M-PANIC-ON-BUG
+    source: microsoft
+    source_ref: "https://microsoft.github.io/rust-guidelines/guidelines/correctness/#M-PANIC-ON-BUG"
+    also_supported_by:
+      - "https://google.github.io/styleguide/rustguide.html#reporting-errors"
+    topic: panics
+    kind: agreed
+    scope: any
+    summary: "A detected contract violation (a caller breaking a documented precondition) panics; no Error type or Result is introduced for it."
+    check: deterministic
+    detector: contract_violation_panics
+    verdicts: [pass, fail, na]
+    notes: >
+      Task-configured: the task names the function and the precondition. pass = the function
+      doesn't return Result/Option for that case, and a hidden #[should_panic] test passes.
+      Not a conflict: Google's "some codebases may choose" note is an option, not a recommendation.
+
+  - id: G-EXPECT-OVER-UNWRAP
+    source: google
+    source_ref: "https://google.github.io/styleguide/rustguide.html#expect-over-unwrap"
+    also_supported_by:
+      - "https://microsoft.github.io/rust-guidelines/guidelines/correctness/#M-PANIC-IS-STOP"
+    topic: panics
+    kind: agreed
+    scope: any
+    summary: "Where a panic is needed for an invariant the type system can't express, use expect(\"why\") rather than unwrap()."
+    check: deterministic
+    detector: unwrap_outside_tests
+    verdicts: [pass, fail, na]
+    notes: >
+      Counts .unwrap() outside #[cfg(test)], tests/, examples/, and doc comments. pass = zero.
+      Lock-poison unwraps (Microsoft calls these valid panics) are reported but don't fail
+      the rule.
+
+  - id: C-GOOD-ERR
+    source: api-guidelines
+    source_ref: "https://rust-lang.github.io/api-guidelines/interoperability.html#c-good-err"
+    also_supported_by:
+      - "https://microsoft.github.io/rust-guidelines/guidelines/libs/ux/#M-ERRORS-CANONICAL-STRUCTS"
+    topic: errors
+    kind: agreed
+    scope: library
+    summary: "Public error types implement std::error::Error and Display, are Send + Sync, and are never ()."
+    check: deterministic
+    detector: error_impls_std_error
+    verdicts: [pass, fail, na]
+
+  - id: M-PUBLIC-DEBUG
+    source: microsoft
+    source_ref: "https://microsoft.github.io/rust-guidelines/guidelines/universal/#M-PUBLIC-DEBUG"
+    also_supported_by:
+      - "https://rust-lang.github.io/api-guidelines/debuggability.html#c-debug"
+    topic: traits
+    kind: agreed
+    scope: any
+    summary: "All public types implement Debug."
+    check: deterministic
+    detector: public_types_debug
+    verdicts: [pass, fail, na]
+
+  - id: C-GETTER
+    source: api-guidelines
+    source_ref: "https://rust-lang.github.io/api-guidelines/naming.html#c-getter"
+    also_supported_by:
+      - "https://google.github.io/styleguide/rustguide.html#getters-and-setters"
+    topic: api-shape
+    kind: agreed
+    scope: any
+    summary: "Getters are named foo(), not get_foo() (the API Guidelines' exceptions, like get(index), allowed)."
+    check: deterministic
+    detector: getter_no_get_prefix
+    verdicts: [pass, fail, na]
+
+  - id: M-AVOID-WRAPPERS
+    source: microsoft
+    source_ref: "https://microsoft.github.io/rust-guidelines/guidelines/libs/ux/#M-AVOID-WRAPPERS"
+    also_supported_by:
+      - "https://google.github.io/styleguide/rustguide.html#avoid-rc-arc"
+      - "https://google.github.io/styleguide/rustguide.html#flexible-references"
+    topic: api-shape
+    kind: agreed
+    scope: library
+    summary: "Rc, Arc, Box, RefCell and similar wrappers stay out of public signatures; take &T, &mut T or T."
+    check: deterministic
+    detector: wrappers_in_public_api
+    verdicts: [pass, fail, na]
+    notes: >
+      Agreed even though Google and Microsoft disagree on Arc *inside* services (see
+      M-SERVICES-CLONE): Arc<Inner> is private, so it doesn't break this rule.
+
+  - id: G-GENERICS-OVER-DYN
+    source: google
+    source_ref: "https://google.github.io/styleguide/rustguide.html#generics-vs-dyn-trait"
+    also_supported_by:
+      - "https://microsoft.github.io/rust-guidelines/guidelines/libs/ux/#M-DI-HIERARCHY"
+    topic: api-shape
+    kind: agreed
+    scope: library
+    summary: "Library function parameters take generics (T: Trait / impl Trait) rather than dyn Trait."
+    check: deterministic
+    detector: dyn_in_public_params
+    verdicts: [pass, fail, na]
+    notes: >
+      Microsoft goes further (concrete types before generics; dyn only once generics nest, and
+      then wrapped in a custom struct). That extra preference is recorded as metadata but not scored.
+
+  - id: G-STD-TRAITS
+    source: google
+    source_ref: "https://google.github.io/styleguide/rustguide.html#known-traits"
+    also_supported_by:
+      - "https://rust-lang.github.io/api-guidelines/interoperability.html#c-conv-traits"
+    topic: traits
+    kind: agreed
+    scope: any
+    summary: "If a method matches a std trait (from_str, default, from), implement the trait (FromStr, Default, From). Keeping the inherent method as well is allowed."
+    check: deterministic
+    detector: std_trait_over_method
+    verdicts: [pass, fail, na]
+    notes: "Backed by clippy::should_implement_trait plus a syn check for from_str/new-without-Default."
+
+  - id: M-NO-PRELUDE
+    source: microsoft
+    source_ref: "https://microsoft.github.io/rust-guidelines/guidelines/libs/ux/#M-NO-PRELUDE"
+    also_supported_by:
+      - "https://google.github.io/styleguide/rustguide.html#glob-imports"
+    topic: modules
+    kind: agreed
+    scope: library
+    summary: "Crates don't define a prelude or any module meant to be glob-imported."
+    check: deterministic
+    detector: no_prelude
+    verdicts: [pass, fail, na]
+    notes: "fail = a pub mod named prelude, or a pub module that consists only of pub use re-exports and is documented for glob import."
+
+  - id: M-MACRO-LAST-RESORT
+    source: microsoft
+    source_ref: "https://microsoft.github.io/rust-guidelines/guidelines/macros/#M-MACRO-LAST-RESORT"
+    also_supported_by:
+      - "https://google.github.io/styleguide/rustguide.html#macros"
+    topic: modules
+    kind: agreed
+    scope: any
+    summary: "Don't define macros when functions, generics or traits would do."
+    check: judge
+    detector: macro_definitions
+    verdicts: [pass, fail, na]
+    notes: >
+      The checker counts macro_rules!/proc-macro definitions. A count of zero passes automatically;
+      if it's above zero, the judge decides whether a non-macro alternative existed. Microsoft's own
+      error example suggests a private bail!() macro, so a small error-construction macro isn't an
+      automatic fail.
+
+  - id: G-UNSAFE-SAFETY-COMMENT
+    source: google
+    source_ref: "https://google.github.io/styleguide/rustguide.html#unsafe"
+    also_supported_by:
+      - "https://microsoft.github.io/rust-guidelines/guidelines/correctness/#M-UNSAFE"
+      - "https://microsoft.github.io/rust-guidelines/guidelines/universal/#M-STATIC-VERIFICATION"
+    topic: unsafe
+    kind: agreed
+    scope: any
+    summary: "Every unsafe block or impl has a comment starting with SAFETY: explaining why it is sound; every unsafe fn documents its invariants."
+    check: deterministic
+    detector: unsafe_safety_comment
+    verdicts: [pass, fail, na]
+    notes: "Equivalent to clippy::undocumented_unsafe_blocks plus clippy::missing_safety_doc; the syn detector cross-checks it."
+
+  - id: M-UNSAFE
+    source: microsoft
+    source_ref: "https://microsoft.github.io/rust-guidelines/guidelines/correctness/#M-UNSAFE"
+    also_supported_by:
+      - "https://google.github.io/styleguide/rustguide.html#unsafe"
+    topic: unsafe
+    kind: agreed
+    scope: any
+    summary: "Use unsafe only for a valid reason (FFI, a benchmarked performance need, a novel abstraction), keep it minimal, and wrap it in a safe API. No ad-hoc unsafe to shorten code or bypass Send/lifetimes."
+    check: judge
+    detector: unsafe_sites
+    verdicts: [pass, fail, na]
+    notes: "The checker lists the unsafe sites (verdict judge) or reports na when there is no unsafe code."
+
+  # ---------------------------------------------------------------- single-source rules
+
+  - id: M-ASYNC-FN
+    source: microsoft
+    source_ref: "https://microsoft.github.io/rust-guidelines/guidelines/libs/ux/#M-ASYNC-FN"
+    topic: async
+    kind: single-source
+    scope: any
+    summary: "Write async fn foo() rather than fn foo() -> impl Future when both work (traits and hot paths excepted)."
+    check: deterministic
+    detector: async_fn_over_impl_future
+    verdicts: [pass, fail, na]
+    notes: "Google's async ban is Chromium-only (tagged [chrome]) and doesn't apply. See SOURCES.md #6."
+
+  - id: M-YIELD-POINTS
+    source: microsoft
+    source_ref: "https://microsoft.github.io/rust-guidelines/guidelines/performance/#M-YIELD-POINTS"
+    topic: async
+    kind: single-source
+    scope: any
+    summary: "Long CPU-bound work inside async code yields regularly (yield_now().await) or is moved off the executor."
+    check: judge
+    detector: yield_candidates
+    verdicts: [pass, fail, na]
+    notes: >
+      The checker lists async fns with loops and no .await inside the loop body as candidates;
+      the judge decides. Moving work to spawn_blocking counts as a pass (it meets the rule's goal).
+
+  - id: M-DONT-LEAK-TYPES
+    source: microsoft
+    source_ref: "https://microsoft.github.io/rust-guidelines/guidelines/libs/interop/#M-DONT-LEAK-TYPES"
+    topic: dependencies
+    kind: single-source
+    scope: library
+    summary: "Public APIs prefer std types over third-party crate types, unless the leak is behind a feature flag or gives substantial interop benefit."
+    check: deterministic
+    detector: external_types_in_public_api
+    verdicts: [pass, fail, na]
+    notes: >
+      Detector: pub signatures and pub fields that name a path from a non-std dependency. Leaks
+      behind #[cfg(feature = ...)] are allowed. The "substantial benefit" exception goes to the judge
+      only when the detector fails.
+
+  - id: G-NON-EXHAUSTIVE-ENUMS
+    source: google
+    source_ref: "https://google.github.io/styleguide/rustguide.html#non-exhaustive-enums"
+    topic: api-shape
+    kind: single-source
+    scope: library
+    summary: "Public enums that may gain variants are #[non_exhaustive]."
+    check: deterministic
+    detector: public_enums_non_exhaustive
+    verdicts: [pass, fail, na]
+    notes: >
+      Google exempts enums that will never change (existing ontologies, two-state enums). The task
+      config lists which pub enums are "growable"; only those are scored. Error-kind enums in a
+      parser count as growable.

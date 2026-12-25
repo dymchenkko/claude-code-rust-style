@@ -1,0 +1,280 @@
+{
+  "task": "builder-email-message",
+  "condition": "C3",
+  "rep": 2,
+  "final": {
+    "build_ok": true,
+    "own_tests": {
+      "ok": true,
+      "passed": 19,
+      "failed": 0
+    },
+    "clippy_warnings": 0,
+    "rustc_warnings": 0,
+    "checker": {
+      "task": "builder-email-message",
+      "framing": "library",
+      "checker_version": "0.1.0",
+      "rules": {
+        "C-GETTER": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "accessors": 17,
+            "get_prefixed": 0
+          }
+        },
+        "C-GOOD-ERR": {
+          "verdict": "pass",
+          "evidence": [
+            {
+              "file": "src/error.rs",
+              "line": 9,
+              "message": "Error implements Error and Display"
+            }
+          ],
+          "metrics": {
+            "bad": 0,
+            "checked": 1
+          }
+        },
+        "G-AVOID-RC-ARC": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "rc_arc_mentions": 0
+          }
+        },
+        "G-ERR-COPY": {
+          "verdict": "fail",
+          "evidence": [
+            {
+              "file": "src/error.rs",
+              "line": 9,
+              "message": "Error is not Copy (non-Copy fields: Backtrace)"
+            }
+          ],
+          "metrics": {
+            "copy": 0,
+            "infeasible": 0,
+            "not_copy": 1
+          }
+        },
+        "G-EXPECT-OVER-UNWRAP": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "lock_unwraps": 0,
+            "unwraps": 0
+          }
+        },
+        "G-FLEXIBLE-REFS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "asref": 0,
+            "concrete_borrowed": 0,
+            "concrete_share": null,
+            "container_refs": 0,
+            "into": 5
+          }
+        },
+        "G-GENERICS-OVER-DYN": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "dyn_params": 0,
+            "trait_params": 5
+          }
+        },
+        "G-NO-INTO-APP": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is application, task is library"
+          }
+        },
+        "G-NON-EXHAUSTIVE-ENUMS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no growable public enums"
+          }
+        },
+        "G-SETTER-NAMING": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no setters or with_* accessors"
+          }
+        },
+        "G-STD-TRAITS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no methods matching std traits"
+          }
+        },
+        "G-UNSAFE-SAFETY-COMMENT": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no unsafe code"
+          }
+        },
+        "M-ASYNC-FN": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no async functions"
+          }
+        },
+        "M-AVOID-WRAPPERS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "surfaces": 40,
+            "violations": 0
+          }
+        },
+        "M-DONT-LEAK-TYPES": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no external_crates configured"
+          }
+        },
+        "M-ERRORS-CANONICAL-STRUCTS": {
+          "verdict": "pass",
+          "evidence": [
+            {
+              "file": "src/error.rs",
+              "line": 9,
+              "message": "Error: struct, has Backtrace"
+            }
+          ],
+          "metrics": {
+            "enums": 0,
+            "error_types": 1,
+            "public_kind_enum": 0,
+            "with_backtrace": 1,
+            "with_helpers": 1
+          }
+        },
+        "M-IMPL-ASREF": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "asref": 0,
+            "concrete_borrowed": 0,
+            "concrete_share": null,
+            "container_refs": 0,
+            "into": 5,
+            "na_reason": "no public str/Path/[u8] parameters"
+          }
+        },
+        "M-INIT-BUILDER": {
+          "verdict": "pass",
+          "evidence": [
+            {
+              "file": "src/message.rs",
+              "line": 226,
+              "message": "builder MessageBuilder"
+            },
+            {
+              "file": "src/message.rs",
+              "line": 226,
+              "message": "ok: named MessageBuilder"
+            },
+            {
+              "file": "src/message.rs",
+              "line": 226,
+              "message": "ok: Message::builder() exists"
+            },
+            {
+              "file": "src/message.rs",
+              "line": 226,
+              "message": "ok: MessageBuilder has no public new()"
+            },
+            {
+              "file": "src/message.rs",
+              "line": 226,
+              "message": "ok: 0 of 7 setter methods use set_/with_"
+            },
+            {
+              "file": "src/message.rs",
+              "line": 226,
+              "message": "ok: setter methods chain"
+            },
+            {
+              "file": "src/message.rs",
+              "line": 226,
+              "message": "ok: has build()"
+            }
+          ],
+          "metrics": {
+            "has_builder": true,
+            "prefixed_methods": 0,
+            "prefixed_share": 0.0,
+            "setter_methods": 7
+          }
+        },
+        "M-MACRO-LAST-RESORT": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "macros": 0
+          }
+        },
+        "M-NO-PRELUDE": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {}
+        },
+        "M-PANIC-ON-BUG": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no contract_fn configured"
+          }
+        },
+        "M-PUBLIC-DEBUG": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "missing_debug": 0,
+            "public_types": 4
+          }
+        },
+        "M-SERVICES-CLONE": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no service_type configured"
+          }
+        },
+        "M-UNSAFE": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no unsafe code"
+          }
+        },
+        "M-YIELD-POINTS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no async functions"
+          }
+        }
+      }
+    },
+    "hidden_tests": {
+      "ok": false,
+      "passed": 0,
+      "failed": 0,
+      "compiled": false,
+      "error": "   Compiling mailcompose v0.1.0 (/private/var/folders/ft/y12xrjl55zg9mtnz1z419wv40000gn/T/rsa-score-builder-email-message-nap7l6an/crate)\nerror[E0308]: arguments to this function are incorrect\n  --> tests/zz_bench_hidden.rs:9:18\n   |\n 9 |     let msg = v!(Message::new(\"ada@example.com\", \"grace@example.com\"));\n   |                  ^^^^^^^^^^^^ -----------------  ------------------- expected `Address`, found `&str`\n   |                               |\n   |                               expected `Address`, found `&str`\n   |\nnote: associated function defined here\n  --> src/message.rs:57:12\n   |\n57 |     pub fn new(from: Address, to: Address) -> Self {\n   |            ^^^\n\nerror[E0308]: arguments to this function are incorrect\n  --> tests/zz_bench_hidden.rs:20:18\n   |\n20 |     let msg = v!(Message::new(&from, &to));\n   |                  ^^^^^^^^^^^^ -----  --- expected `Address`, found `&String`\n   |                               |\n   |                               expected `Address`, found `&String`\n   |\nnote: associated function defined here\n  --> src/message.rs:57:12\n   |\n57 |     pub fn new(from: Address, to: Address) -> Self {\n   |            ^^^\n\nerror[E0308]: arguments to this function are incorrect\n  --> tests/zz_bench_hidden.rs:27:60\n   |\n27 |         let rejected = std::panic::catch_unwind(|| failed!(Message::new(from, to))).unwrap_or(true);\n   |                                                            ^^^^^^^^^^^^ ----  -- expected `Address`, found `&str`\n   |                                                                         |\n   |                                                                         expected `Address`, found `&str`\n   |\nnote: associated function defined here\n  --> src/message.rs:57:12\n   |\n57 |     pub fn new(from: Address, to: Address) -> Self {\n   |            ^^^\n\nFor more information about this error, try `rustc --explain E0308`.\nerror: could not compile `mailcompose` (test \"zz_bench_hidden\") due to 3 previous errors\n"
+    }
+  }
+}

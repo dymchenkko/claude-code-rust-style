@@ -1,0 +1,30 @@
+//! An online bookstore library.
+//!
+//! Books are identified by an [`Isbn`], a validated ISBN-13. A [`Catalog`]
+//! holds the books on sale, each with a title, author and price in cents.
+//!
+//! # Examples
+//!
+//! ```
+//! use bookshop::{Catalog, Isbn};
+//!
+//! let mut catalog = Catalog::new();
+//! let isbn: Isbn = "978-0-306-40615-7".parse()?;
+//! catalog.add(isbn, "Signal Processing", "A. Author", 4_999)?;
+//!
+//! assert!(catalog.contains(&isbn));
+//! assert_eq!(catalog.books_by("A. Author").count(), 1);
+//!
+//! // Adding the same ISBN twice fails.
+//! let err = catalog.add(isbn, "Other", "B. Author", 100).unwrap_err();
+//! assert!(err.is_duplicate());
+//! # Ok::<(), Box<dyn std::error::Error>>(())
+//! ```
+
+mod catalog;
+mod isbn;
+
+#[doc(inline)]
+pub use catalog::{AddError, Book, Catalog};
+#[doc(inline)]
+pub use isbn::{Isbn, IsbnError};

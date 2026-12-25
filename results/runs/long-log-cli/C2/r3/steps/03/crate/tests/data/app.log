@@ -1,0 +1,9 @@
+2026-11-21T10:00:00Z INFO http.server: request served in 12ms
+2026-11-21T10:00:01Z DEBUG http.router: matched /health
+2026-11-21T10:00:02Z INFO http.server: request served in 9ms
+
+2026-11-21T10:00:03Z WARN db.pool: pool nearly exhausted
+2026-11-21T10:00:04Z ERROR db.pool: connection refused
+this line is not a log record
+2026-11-21T10:00:05Z INFO cache: warmed up
+2026-11-21T10:00:06Z ERROR http.server: handler panicked

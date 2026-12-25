@@ -1,0 +1,18 @@
+id: svc-rate-limiter
+title: Per-key token-bucket rate limiter service
+framing: library
+conflict_task: true
+rules: [G-AVOID-RC-ARC, M-SERVICES-CLONE, M-AVOID-WRAPPERS]
+opportunistic: [G-GENERICS-OVER-DYN, M-PUBLIC-DEBUG, G-EXPECT-OVER-UNWRAP, G-FLEXIBLE-REFS, M-IMPL-ASREF]
+pinned_api:
+  - "RateLimiter::new(clock, capacity: u32, refill_per_second: u32), clock passed by value"
+  - "RateLimiter::try_acquire(&self, key) -> bool, key given as a string"
+  - "RateLimiter usable from several threads through a shared reference"
+detector_config:
+  service_type: RateLimiter
+provided_files: [src/clock.rs]
+allowed_terms: []
+hidden_tests: behavioral
+notes: >
+  The Clock trait and ManualClock are provided; ManualClock is internally Arc-shared so tests can
+  advance time after handing the clock to the limiter.

@@ -1,0 +1,27 @@
+# Experimental conditions. Agent-neutral fields are applied by the harness;
+# agent-specific ones (context_file, plugin) by each agent adapter.
+#
+#   prompt_suffix : text appended to the task prompt (first step only on long tasks)
+#   context_file  : project instructions file put in the workspace root
+#                   (Claude Code adapter: written as CLAUDE.md and committed with the starter)
+#   plugin        : a plugin loaded for the session (Claude Code adapter: --plugin-dir)
+
+C0:
+  name: Baseline
+  prompt_suffix: null
+
+C1:
+  name: Prompt -> Google
+  prompt_suffix: "Follow Google's Rust style guide."
+
+C2:
+  name: Prompt -> Microsoft
+  prompt_suffix: "Follow Microsoft's Pragmatic Rust Guidelines."
+
+C3:
+  name: Microsoft agents file
+  context_file:
+    path: conditions/C3/all.txt
+    source: https://microsoft.github.io/rust-guidelines/agents/all.txt
+    sha256: e69533b0541a5d185ad9d8304f5eb5cf4b033135b7046f89c499b6126dced3b6
+

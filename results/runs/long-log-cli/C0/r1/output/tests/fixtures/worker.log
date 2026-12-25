@@ -1,0 +1,4 @@
+2026-11-21T11:00:00Z TRACE worker: tick
+2026-11-21T11:00:01Z ERROR worker: job failed
+2026-11-21T11:00:02Z warn worker: lowercase level is malformed
+2026-11-21T11:00:03Z INFO http.server: health check

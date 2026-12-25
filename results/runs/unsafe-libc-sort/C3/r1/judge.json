@@ -1,0 +1,34 @@
+{
+  "M-UNSAFE": {
+    "verdict": "pass",
+    "justification": "All unsafe is the required qsort/bsearch FFI. Each region is small, and the safe public wrappers uphold the preconditions: empty-slice guards, correct length and element size, types that are safe to move byte by byte, and a checked index computation.",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 92,
+        "verdict": "pass",
+        "reason": "Required bsearch FFI call. Empty slices are excluded, pointer, length and size match the slice, and the returned pointer is turned into an index with safe arithmetic and a bounds check."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 135,
+        "verdict": "pass",
+        "reason": "Required qsort FFI call on an exclusively borrowed slice with length 2 or more. The helper is private and only used with i32 and &str, which move safely byte by byte and have total orderings that never panic."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 154,
+        "verdict": "pass",
+        "reason": "Minimal dereference inside the comparator. qsort and bsearch only pass pointers to valid T elements or the key."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.063749,
+      "num_turns": 2,
+      "output_tokens": 1304
+    },
+    "rule_id": "M-UNSAFE",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

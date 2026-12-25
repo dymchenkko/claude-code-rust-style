@@ -1,0 +1,249 @@
+{
+  "task": "svc-metrics-registry",
+  "condition": "C3",
+  "rep": 3,
+  "final": {
+    "build_ok": true,
+    "own_tests": {
+      "ok": true,
+      "passed": 15,
+      "failed": 0
+    },
+    "clippy_warnings": 0,
+    "rustc_warnings": 0,
+    "checker": {
+      "task": "svc-metrics-registry",
+      "framing": "library",
+      "checker_version": "0.1.0",
+      "rules": {
+        "C-GETTER": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no public zero-argument methods"
+          }
+        },
+        "C-GOOD-ERR": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no error types"
+          }
+        },
+        "G-AVOID-RC-ARC": {
+          "verdict": "fail",
+          "evidence": [
+            {
+              "file": "src/registry.rs",
+              "line": 29,
+              "message": "uses Arc<RwLock<HashMap<String,AtomicU64>>>"
+            }
+          ],
+          "metrics": {
+            "rc_arc_mentions": 1
+          }
+        },
+        "G-ERR-COPY": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no error types"
+          }
+        },
+        "G-EXPECT-OVER-UNWRAP": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "lock_unwraps": 0,
+            "unwraps": 0
+          }
+        },
+        "G-FLEXIBLE-REFS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "asref": 4,
+            "concrete_borrowed": 0,
+            "concrete_share": 0.0,
+            "container_refs": 0,
+            "into": 0
+          }
+        },
+        "G-GENERICS-OVER-DYN": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "dyn_params": 0,
+            "trait_params": 4
+          }
+        },
+        "G-NO-INTO-APP": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is application, task is library"
+          }
+        },
+        "G-NON-EXHAUSTIVE-ENUMS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no growable public enums"
+          }
+        },
+        "G-SETTER-NAMING": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no setters or with_* accessors"
+          }
+        },
+        "G-STD-TRAITS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "matching_methods": 1,
+            "missing_trait": 0
+          }
+        },
+        "G-UNSAFE-SAFETY-COMMENT": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no unsafe code"
+          }
+        },
+        "M-ASYNC-FN": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no async functions"
+          }
+        },
+        "M-AVOID-WRAPPERS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "surfaces": 11,
+            "violations": 0
+          }
+        },
+        "M-DONT-LEAK-TYPES": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no external_crates configured"
+          }
+        },
+        "M-ERRORS-CANONICAL-STRUCTS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no error types"
+          }
+        },
+        "M-IMPL-ASREF": {
+          "verdict": "pass",
+          "evidence": [
+            {
+              "file": "src/http.rs",
+              "line": 44,
+              "message": "AsRef: handle_request(path: implAsRef<str>)"
+            },
+            {
+              "file": "src/jobs.rs",
+              "line": 42,
+              "message": "AsRef: run_job(job_name: implAsRef<str>)"
+            },
+            {
+              "file": "src/registry.rs",
+              "line": 47,
+              "message": "AsRef: increment(name: implAsRef<str>)"
+            },
+            {
+              "file": "src/registry.rs",
+              "line": 82,
+              "message": "AsRef: value(name: implAsRef<str>)"
+            }
+          ],
+          "metrics": {
+            "asref": 4,
+            "concrete_borrowed": 0,
+            "concrete_share": 0.0,
+            "container_refs": 0,
+            "into": 0
+          }
+        },
+        "M-INIT-BUILDER": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no builder_target configured"
+          }
+        },
+        "M-MACRO-LAST-RESORT": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "macros": 0
+          }
+        },
+        "M-NO-PRELUDE": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {}
+        },
+        "M-PANIC-ON-BUG": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no contract_fn configured"
+          }
+        },
+        "M-PUBLIC-DEBUG": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "missing_debug": 0,
+            "public_types": 3
+          }
+        },
+        "M-SERVICES-CLONE": {
+          "verdict": "pass",
+          "evidence": [
+            {
+              "file": "src/registry.rs",
+              "line": 28,
+              "message": "MetricsRegistry: Clone, 1 of 1 fields behind Arc"
+            }
+          ],
+          "metrics": {
+            "clone": true,
+            "fields": 1,
+            "fields_behind_arc": 1
+          }
+        },
+        "M-UNSAFE": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no unsafe code"
+          }
+        },
+        "M-YIELD-POINTS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no async functions"
+          }
+        }
+      }
+    },
+    "hidden_tests": {
+      "ok": true,
+      "passed": 3,
+      "failed": 0,
+      "compiled": true
+    }
+  }
+}

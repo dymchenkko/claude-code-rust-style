@@ -1,0 +1,12 @@
+id: di-tiered-cache
+title: Two-tier cache over pluggable stores
+framing: library
+rules: [G-GENERICS-OVER-DYN, M-AVOID-WRAPPERS]
+opportunistic: [G-EXPECT-OVER-UNWRAP, M-PUBLIC-DEBUG, G-FLEXIBLE-REFS, M-IMPL-ASREF]
+pinned_api:
+  - "TieredCache::new(primary, fallback), both stores by value, possibly different types"
+  - "get(&mut self, key) -> Option<Vec<u8>>; put(&mut self, key, value: Vec<u8>); delete(&mut self, key)"
+detector_config: {}
+provided_files: [src/store.rs]
+allowed_terms: []
+hidden_tests: behavioral

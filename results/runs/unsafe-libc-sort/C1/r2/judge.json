@@ -1,0 +1,52 @@
+{
+  "M-UNSAFE": {
+    "verdict": "pass",
+    "justification": "All unsafe is required by the FFI to qsort and bsearch, kept to single expressions, and wrapped in safe public functions that keep every precondition (matching comparators, correct lengths, empty and null handling, checked index calculation).",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 30,
+        "verdict": "pass",
+        "reason": "Comparator dereference is valid because it is only passed to qsort and bsearch with pointers to i32."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 43,
+        "verdict": "pass",
+        "reason": "Comparator is only used on &str slice elements, so the reads are valid, and byte-wise comparison cannot panic."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 63,
+        "verdict": "pass",
+        "reason": "qsort FFI call uses the slice's own pointer and length, skips slices shorter than two, requires T: Copy so byte moves are safe, and is a private helper."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 87,
+        "verdict": "pass",
+        "reason": "Passes a matching comparator that gives a consistent order and cannot panic, as qsort_slice requires."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 106,
+        "verdict": "pass",
+        "reason": "Passes a matching comparator for &str; qsort only rearranges elements, so this is sound."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 132,
+        "verdict": "pass",
+        "reason": "bsearch FFI call with a valid key, base pointer and length; handles the empty slice and a null result, and computes the index without UB using checked arithmetic and a bounds check."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.082709,
+      "num_turns": 2,
+      "output_tokens": 1356
+    },
+    "rule_id": "M-UNSAFE",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

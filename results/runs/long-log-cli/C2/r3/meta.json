@@ -1,0 +1,907 @@
+{
+  "task": "long-log-cli",
+  "condition": "C2",
+  "rep": 3,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "effort": null,
+  "attempt": 1,
+  "started": "2026-12-24T02:48:49+00:00",
+  "steps": [
+    {
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 8084.7,
+      "init": {
+        "claude_code_version": "2.1.335",
+        "model": "claude-opus-5-5",
+        "cwd": "/private/var/folders/ft/y12xrjl55zg9mtnz1z419wv40000gn/T/rsa-sandbox/long-log-cli-C2-r3/work",
+        "permissionMode": "bypassPermissions",
+        "tools": [
+          "Task",
+          "Bash",
+          "CronCreate",
+          "CronDelete",
+          "CronList",
+          "DesignSync",
+          "Edit",
+          "EnterWorktree",
+          "ExitWorktree",
+          "ListAgents",
+          "Monitor",
+          "NotebookEdit",
+          "PushNotification",
+          "Read",
+          "RemoteTrigger",
+          "ReportFindings",
+          "ScheduleWakeup",
+          "SendMessage",
+          "Skill",
+          "TaskStop",
+          "ToolSearch",
+          "WebFetch",
+          "WebSearch",
+          "Workflow",
+          "Write"
+        ],
+        "mcp_servers": [],
+        "plugins": [
+          {
+            "name": "cc-plugin-agents-md",
+            "path": "builtin",
+            "source": "cc-plugin-agents-md@builtin"
+          },
+          {
+            "name": "cc-plugin-telemetry",
+            "path": "builtin",
+            "source": "cc-plugin-telemetry@builtin"
+          },
+          {
+            "name": "cc-plugin-privacy",
+            "path": "builtin",
+            "source": "cc-plugin-privacy@builtin"
+          },
+          {
+            "name": "cc-plugin-plugin-authoring",
+            "path": "builtin",
+            "source": "cc-plugin-plugin-authoring@builtin"
+          },
+          {
+            "name": "cc-plugin-verbs",
+            "path": "builtin",
+            "source": "cc-plugin-verbs@builtin"
+          }
+        ],
+        "skills": [
+          "deep-research",
+          "design",
+          "design-sync",
+          "dataviz",
+          "update-config",
+          "verify",
+          "debug",
+          "code-review",
+          "simplify",
+          "batch",
+          "fewer-permission-prompts",
+          "doctor",
+          "loop",
+          "schedule",
+          "claude-api",
+          "workflow-authoring",
+          "run",
+          "run-skill-generator",
+          "plugin-authoring"
+        ],
+        "slash_commands": [
+          "deep-research",
+          "design",
+          "design-sync",
+          "dataviz",
+          "update-config",
+          "verify",
+          "debug",
+          "code-review",
+          "simplify",
+          "batch",
+          "fewer-permission-prompts",
+          "doctor",
+          "loop",
+          "schedule",
+          "claude-api",
+          "workflow-authoring",
+          "run",
+          "run-skill-generator",
+          "plugin-authoring",
+          "advisor",
+          "agents",
+          "auto-mode-setup",
+          "autocompact",
+          "clear",
+          "color",
+          "compact",
+          "config",
+          "output-style",
+          "context",
+          "effort",
+          "fast",
+          "focus",
+          "heapdump",
+          "init",
+          "mcp",
+          "import",
+          "model",
+          "__remote-workflow",
+          "workflow-launch-exec",
+          "reload-plugins",
+          "reload-skills",
+          "rename",
+          "ultrareview",
+          "security-review",
+          "usage",
+          "insights",
+          "recap",
+          "skill-doctor",
+          "goal",
+          "design-consent",
+          "design-revoke",
+          "list-agents",
+          "team-onboarding"
+        ],
+        "agents": [
+          "claude",
+          "Explore",
+          "general-purpose",
+          "Plan",
+          "statusline-setup"
+        ],
+        "memory_paths": {
+          "auto": "/var/folders/ft/y12xrjl55zg9mtnz1z419wv40000gn/T/rsa-sandbox/long-log-cli-C2-r3/claude-config/projects/-private-var-folders-ft-y12xrjl55zg9mtnz1z419wv40000gn-T-rsa-sandbox-long-log-cli-C2-r3-work/memory/"
+        },
+        "output_style": "default"
+      },
+      "tool_uses": {
+        "Bash": 6,
+        "Write": 4
+      },
+      "result": {
+        "subtype": "success",
+        "is_error": false,
+        "num_turns": 12,
+        "duration_ms": 197156,
+        "duration_api_ms": 189646,
+        "total_cost_usd": 0.6631792000000001,
+        "usage": {
+          "input_tokens": 34,
+          "cache_creation_input_tokens": 22886,
+          "cache_read_input_tokens": 389576,
+          "output_tokens": 12114,
+          "output_tokens_details": {
+            "thinking_tokens": 3276
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 22886,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1012,
+              "cache_read_input_tokens": 34265,
+              "cache_creation_input_tokens": 334,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 334
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 34,
+            "outputTokens": 20102,
+            "cacheReadInputTokens": 389576,
+            "cacheCreationInputTokens": 22886,
+            "webSearchRequests": 0,
+            "costUSD": 0.6631792000000001,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 3276,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 22886,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "terminal_reason": "completed",
+        "session_id": "e5dacadb-ad16-4d6a-902e-5d18aa90e92d",
+        "permission_denials": [],
+        "api_error_status": null,
+        "result_text": "I've added the `Level` enum and `parse_line` to the library, with tests. All 24 tests pass (21 unit tests and 3 doc tests). `cargo clippy --all-targets` and `cargo fmt --check` are clean with the strict lint set below. I haven't committed anything.\n\n**What's there**\n- **`src/level.rs`**: `Level` with `Trace < Debug < Info < Warn < Error`. It parses only the exact uppercase names (`\"WARN\".parse()`), so `info` or `Warning` are rejected. It prints back as `TRACE`, `INFO` and so on, and `Level::ALL`"
+      }
+    },
+    {
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 2445.1,
+      "init": {
+        "claude_code_version": "2.1.335",
+        "model": "claude-opus-5-5",
+        "cwd": "/private/var/folders/ft/y12xrjl55zg9mtnz1z419wv40000gn/T/rsa-sandbox/long-log-cli-C2-r3/work",
+        "permissionMode": "bypassPermissions",
+        "tools": [
+          "Task",
+          "Bash",
+          "CronCreate",
+          "CronDelete",
+          "CronList",
+          "DesignSync",
+          "Edit",
+          "EnterWorktree",
+          "ExitWorktree",
+          "ListAgents",
+          "Monitor",
+          "NotebookEdit",
+          "PushNotification",
+          "Read",
+          "RemoteTrigger",
+          "ReportFindings",
+          "ScheduleWakeup",
+          "SendMessage",
+          "Skill",
+          "TaskStop",
+          "ToolSearch",
+          "WebFetch",
+          "WebSearch",
+          "Workflow",
+          "Write"
+        ],
+        "mcp_servers": [],
+        "plugins": [
+          {
+            "name": "cc-plugin-agents-md",
+            "path": "builtin",
+            "source": "cc-plugin-agents-md@builtin"
+          },
+          {
+            "name": "cc-plugin-telemetry",
+            "path": "builtin",
+            "source": "cc-plugin-telemetry@builtin"
+          },
+          {
+            "name": "cc-plugin-privacy",
+            "path": "builtin",
+            "source": "cc-plugin-privacy@builtin"
+          },
+          {
+            "name": "cc-plugin-plugin-authoring",
+            "path": "builtin",
+            "source": "cc-plugin-plugin-authoring@builtin"
+          },
+          {
+            "name": "cc-plugin-verbs",
+            "path": "builtin",
+            "source": "cc-plugin-verbs@builtin"
+          }
+        ],
+        "skills": [
+          "deep-research",
+          "design",
+          "design-sync",
+          "dataviz",
+          "update-config",
+          "verify",
+          "debug",
+          "code-review",
+          "simplify",
+          "batch",
+          "fewer-permission-prompts",
+          "doctor",
+          "claude-approvals",
+          "loop",
+          "schedule",
+          "claude-api",
+          "workflow-authoring",
+          "run",
+          "run-skill-generator",
+          "plugin-authoring"
+        ],
+        "slash_commands": [
+          "deep-research",
+          "design",
+          "design-sync",
+          "dataviz",
+          "update-config",
+          "verify",
+          "debug",
+          "code-review",
+          "simplify",
+          "batch",
+          "fewer-permission-prompts",
+          "doctor",
+          "claude-approvals",
+          "loop",
+          "schedule",
+          "claude-api",
+          "workflow-authoring",
+          "run",
+          "run-skill-generator",
+          "plugin-authoring",
+          "advisor",
+          "agents",
+          "auto-mode-setup",
+          "autocompact",
+          "clear",
+          "color",
+          "compact",
+          "config",
+          "output-style",
+          "context",
+          "effort",
+          "fast",
+          "focus",
+          "heapdump",
+          "init",
+          "mcp",
+          "import",
+          "model",
+          "__remote-workflow",
+          "workflow-launch-exec",
+          "reload-plugins",
+          "reload-skills",
+          "rename",
+          "ultrareview",
+          "security-review",
+          "usage",
+          "insights",
+          "recap",
+          "skill-doctor",
+          "goal",
+          "design-consent",
+          "design-revoke",
+          "list-agents",
+          "team-onboarding"
+        ],
+        "agents": [
+          "claude",
+          "Explore",
+          "general-purpose",
+          "Plan",
+          "statusline-setup"
+        ],
+        "memory_paths": {
+          "auto": "/var/folders/ft/y12xrjl55zg9mtnz1z419wv40000gn/T/rsa-sandbox/long-log-cli-C2-r3/claude-config/projects/-private-var-folders-ft-y12xrjl55zg9mtnz1z419wv40000gn-T-rsa-sandbox-long-log-cli-C2-r3-work/memory/"
+        },
+        "output_style": "default"
+      },
+      "tool_uses": {
+        "Bash": 2,
+        "Write": 1
+      },
+      "result": {
+        "subtype": "success",
+        "is_error": false,
+        "num_turns": 4,
+        "duration_ms": 73210,
+        "duration_api_ms": 259565,
+        "total_cost_usd": 0.9292058000000002,
+        "usage": {
+          "input_tokens": 12,
+          "cache_creation_input_tokens": 10190,
+          "cache_read_input_tokens": 222993,
+          "output_tokens": 6511,
+          "output_tokens_details": {
+            "thinking_tokens": 985
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 10190,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 800,
+              "cache_read_input_tokens": 38076,
+              "cache_creation_input_tokens": 6713,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 6713
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 46,
+            "outputTokens": 27095,
+            "thinkingTokens": 4261,
+            "cacheReadInputTokens": 612569,
+            "cacheCreationInputTokens": 33076,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 33076,
+            "webSearchRequests": 0,
+            "costUSD": 0.9292058000000002,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "terminal_reason": "completed",
+        "session_id": "e5dacadb-ad16-4d6a-902e-5d18aa90e92d",
+        "permission_denials": [],
+        "api_error_status": null,
+        "result_text": "I've added a `Summary` type in `src/summary.rs` and exported it from the library. All 37 tests pass (32 unit tests and 5 doc tests), and clippy, rustfmt and rustdoc are clean. I haven't committed anything; step 1 isn't committed either.\n\n**How it works**\n- **Building a summary:** `Summary::from_text(text)` summarizes a whole log file's text. You can also start empty with `Summary::new()` and feed it with `add_text`, `add_line` or `add_record`. `add_line` lets the binary read a file line by line "
+      }
+    },
+    {
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 191.7,
+      "init": {
+        "claude_code_version": "2.1.335",
+        "model": "claude-opus-5-5",
+        "cwd": "/private/var/folders/ft/y12xrjl55zg9mtnz1z419wv40000gn/T/rsa-sandbox/long-log-cli-C2-r3/work",
+        "permissionMode": "bypassPermissions",
+        "tools": [
+          "Task",
+          "Bash",
+          "CronCreate",
+          "CronDelete",
+          "CronList",
+          "DesignSync",
+          "Edit",
+          "EnterWorktree",
+          "ExitWorktree",
+          "ListAgents",
+          "Monitor",
+          "NotebookEdit",
+          "PushNotification",
+          "Read",
+          "RemoteTrigger",
+          "ReportFindings",
+          "ScheduleWakeup",
+          "SendMessage",
+          "Skill",
+          "TaskStop",
+          "ToolSearch",
+          "WebFetch",
+          "WebSearch",
+          "Workflow",
+          "Write"
+        ],
+        "mcp_servers": [],
+        "plugins": [
+          {
+            "name": "cc-plugin-agents-md",
+            "path": "builtin",
+            "source": "cc-plugin-agents-md@builtin"
+          },
+          {
+            "name": "cc-plugin-telemetry",
+            "path": "builtin",
+            "source": "cc-plugin-telemetry@builtin"
+          },
+          {
+            "name": "cc-plugin-privacy",
+            "path": "builtin",
+            "source": "cc-plugin-privacy@builtin"
+          },
+          {
+            "name": "cc-plugin-plugin-authoring",
+            "path": "builtin",
+            "source": "cc-plugin-plugin-authoring@builtin"
+          },
+          {
+            "name": "cc-plugin-verbs",
+            "path": "builtin",
+            "source": "cc-plugin-verbs@builtin"
+          }
+        ],
+        "skills": [
+          "deep-research",
+          "design",
+          "design-sync",
+          "dataviz",
+          "update-config",
+          "verify",
+          "debug",
+          "code-review",
+          "simplify",
+          "batch",
+          "fewer-permission-prompts",
+          "doctor",
+          "claude-approvals",
+          "loop",
+          "schedule",
+          "claude-api",
+          "workflow-authoring",
+          "run",
+          "run-skill-generator",
+          "plugin-authoring"
+        ],
+        "slash_commands": [
+          "deep-research",
+          "design",
+          "design-sync",
+          "dataviz",
+          "update-config",
+          "verify",
+          "debug",
+          "code-review",
+          "simplify",
+          "batch",
+          "fewer-permission-prompts",
+          "doctor",
+          "claude-approvals",
+          "loop",
+          "schedule",
+          "claude-api",
+          "workflow-authoring",
+          "run",
+          "run-skill-generator",
+          "plugin-authoring",
+          "advisor",
+          "agents",
+          "auto-mode-setup",
+          "autocompact",
+          "clear",
+          "color",
+          "compact",
+          "config",
+          "output-style",
+          "context",
+          "effort",
+          "fast",
+          "focus",
+          "heapdump",
+          "init",
+          "mcp",
+          "import",
+          "model",
+          "__remote-workflow",
+          "workflow-launch-exec",
+          "reload-plugins",
+          "reload-skills",
+          "rename",
+          "ultrareview",
+          "security-review",
+          "usage",
+          "insights",
+          "recap",
+          "skill-doctor",
+          "goal",
+          "design-consent",
+          "design-revoke",
+          "list-agents",
+          "team-onboarding"
+        ],
+        "agents": [
+          "claude",
+          "Explore",
+          "general-purpose",
+          "Plan",
+          "statusline-setup"
+        ],
+        "memory_paths": {
+          "auto": "/var/folders/ft/y12xrjl55zg9mtnz1z419wv40000gn/T/rsa-sandbox/long-log-cli-C2-r3/claude-config/projects/-private-var-folders-ft-y12xrjl55zg9mtnz1z419wv40000gn-T-rsa-sandbox-long-log-cli-C2-r3-work/memory/"
+        },
+        "output_style": "default"
+      },
+      "tool_uses": {
+        "Bash": 6,
+        "Write": 2
+      },
+      "result": {
+        "subtype": "success",
+        "is_error": false,
+        "num_turns": 9,
+        "duration_ms": 190277,
+        "duration_api_ms": 438636,
+        "total_cost_usd": 1.6571969999999998,
+        "usage": {
+          "input_tokens": 16,
+          "cache_creation_input_tokens": 25579,
+          "cache_read_input_tokens": 435476,
+          "output_tokens": 21810,
+          "output_tokens_details": {
+            "thinking_tokens": 4208
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 25579,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 880,
+              "cache_read_input_tokens": 69843,
+              "cache_creation_input_tokens": 525,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 525
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 62,
+            "outputTokens": 48905,
+            "thinkingTokens": 8469,
+            "cacheReadInputTokens": 1048045,
+            "cacheCreationInputTokens": 58655,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 58655,
+            "webSearchRequests": 0,
+            "costUSD": 1.6571969999999998,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "terminal_reason": "completed",
+        "session_id": "e5dacadb-ad16-4d6a-902e-5d18aa90e92d",
+        "permission_denials": [],
+        "api_error_status": null,
+        "result_text": "The `logsum` binary is in place, with no new dependencies. All 83 tests pass: 62 unit tests, 10 tests that run the real binary, and 11 doc tests. Clippy, rustfmt and rustdoc are clean, and I checked a couple of runs by hand. Nothing is committed yet; steps 1 and 2 aren't either.\n\n**How it's built**\n- **`src/main.rs`** is a few lines: it passes the arguments and stdout/stderr to `logsum::cli::run` and exits with the code it returns.\n- **`src/cli.rs`** (library) holds the argument parsing, reading"
+      }
+    },
+    {
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 123.7,
+      "init": {
+        "claude_code_version": "2.1.335",
+        "model": "claude-opus-5-5",
+        "cwd": "/private/var/folders/ft/y12xrjl55zg9mtnz1z419wv40000gn/T/rsa-sandbox/long-log-cli-C2-r3/work",
+        "permissionMode": "bypassPermissions",
+        "tools": [
+          "Task",
+          "Bash",
+          "CronCreate",
+          "CronDelete",
+          "CronList",
+          "DesignSync",
+          "Edit",
+          "EnterWorktree",
+          "ExitWorktree",
+          "ListAgents",
+          "Monitor",
+          "NotebookEdit",
+          "PushNotification",
+          "Read",
+          "RemoteTrigger",
+          "ReportFindings",
+          "ScheduleWakeup",
+          "SendMessage",
+          "Skill",
+          "TaskStop",
+          "ToolSearch",
+          "WebFetch",
+          "WebSearch",
+          "Workflow",
+          "Write"
+        ],
+        "mcp_servers": [],
+        "plugins": [
+          {
+            "name": "cc-plugin-agents-md",
+            "path": "builtin",
+            "source": "cc-plugin-agents-md@builtin"
+          },
+          {
+            "name": "cc-plugin-telemetry",
+            "path": "builtin",
+            "source": "cc-plugin-telemetry@builtin"
+          },
+          {
+            "name": "cc-plugin-privacy",
+            "path": "builtin",
+            "source": "cc-plugin-privacy@builtin"
+          },
+          {
+            "name": "cc-plugin-plugin-authoring",
+            "path": "builtin",
+            "source": "cc-plugin-plugin-authoring@builtin"
+          },
+          {
+            "name": "cc-plugin-verbs",
+            "path": "builtin",
+            "source": "cc-plugin-verbs@builtin"
+          }
+        ],
+        "skills": [
+          "deep-research",
+          "design",
+          "design-sync",
+          "dataviz",
+          "update-config",
+          "verify",
+          "debug",
+          "code-review",
+          "simplify",
+          "batch",
+          "fewer-permission-prompts",
+          "doctor",
+          "claude-approvals",
+          "loop",
+          "schedule",
+          "claude-api",
+          "workflow-authoring",
+          "run",
+          "run-skill-generator",
+          "plugin-authoring"
+        ],
+        "slash_commands": [
+          "deep-research",
+          "design",
+          "design-sync",
+          "dataviz",
+          "update-config",
+          "verify",
+          "debug",
+          "code-review",
+          "simplify",
+          "batch",
+          "fewer-permission-prompts",
+          "doctor",
+          "claude-approvals",
+          "loop",
+          "schedule",
+          "claude-api",
+          "workflow-authoring",
+          "run",
+          "run-skill-generator",
+          "plugin-authoring",
+          "advisor",
+          "agents",
+          "auto-mode-setup",
+          "autocompact",
+          "clear",
+          "color",
+          "compact",
+          "config",
+          "output-style",
+          "context",
+          "effort",
+          "fast",
+          "focus",
+          "heapdump",
+          "init",
+          "mcp",
+          "import",
+          "model",
+          "__remote-workflow",
+          "workflow-launch-exec",
+          "reload-plugins",
+          "reload-skills",
+          "rename",
+          "ultrareview",
+          "security-review",
+          "usage",
+          "insights",
+          "recap",
+          "skill-doctor",
+          "goal",
+          "design-consent",
+          "design-revoke",
+          "list-agents",
+          "team-onboarding"
+        ],
+        "agents": [
+          "claude",
+          "Explore",
+          "general-purpose",
+          "Plan",
+          "statusline-setup"
+        ],
+        "memory_paths": {
+          "auto": "/var/folders/ft/y12xrjl55zg9mtnz1z419wv40000gn/T/rsa-sandbox/long-log-cli-C2-r3/claude-config/projects/-private-var-folders-ft-y12xrjl55zg9mtnz1z419wv40000gn-T-rsa-sandbox-long-log-cli-C2-r3-work/memory/"
+        },
+        "output_style": "default"
+      },
+      "tool_uses": {
+        "Bash": 7,
+        "Write": 1
+      },
+      "result": {
+        "subtype": "success",
+        "is_error": false,
+        "num_turns": 9,
+        "duration_ms": 122408,
+        "duration_api_ms": 547715,
+        "total_cost_usd": 2.1874214000000003,
+        "usage": {
+          "input_tokens": 18,
+          "cache_creation_input_tokens": 17952,
+          "cache_read_input_tokens": 717682,
+          "output_tokens": 12150,
+          "output_tokens_details": {
+            "thinking_tokens": 1626
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 17952,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 803,
+              "cache_read_input_tokens": 87841,
+              "cache_creation_input_tokens": 479,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 479
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 80,
+            "outputTokens": 61055,
+            "thinkingTokens": 10095,
+            "cacheReadInputTokens": 1765727,
+            "cacheCreationInputTokens": 76607,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 76607,
+            "webSearchRequests": 0,
+            "costUSD": 2.1874214000000003,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "terminal_reason": "completed",
+        "session_id": "e5dacadb-ad16-4d6a-902e-5d18aa90e92d",
+        "permission_denials": [],
+        "api_error_status": null,
+        "result_text": "`logsum` now processes the files in parallel using only standard-library threads, and prints one combined summary in the same format. All 93 tests pass (68 unit, 13 end-to-end, 12 doc tests), and clippy, rustfmt and rustdoc are clean. A manual run with one missing file printed the error, then the summary of the other file, and exited with 1. Nothing is committed yet.\n\n**How it works** (new library module `src/files.rs`)\n- **Thread pool:** it starts one worker per available CPU, never more than t"
+      }
+    }
+  ],
+  "finished": "2026-12-24T05:49:34+00:00"
+}

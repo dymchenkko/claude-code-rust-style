@@ -1,0 +1,1876 @@
+{
+  "task": "long-bookstore",
+  "condition": "C3",
+  "rep": 1,
+  "steps": [
+    {
+      "step": 1,
+      "checker": {
+        "task": "long-bookstore",
+        "framing": "library",
+        "checker_version": "0.1.0",
+        "rules": {
+          "C-GETTER": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "accessors": 14,
+              "get_prefixed": 0
+            }
+          },
+          "C-GOOD-ERR": {
+            "verdict": "pass",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 145,
+                "message": "AddError implements Error and Display"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 147,
+                "message": "IsbnError implements Error and Display"
+              }
+            ],
+            "metrics": {
+              "bad": 0,
+              "checked": 2
+            }
+          },
+          "G-AVOID-RC-ARC": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "rc_arc_mentions": 0
+            }
+          },
+          "G-ERR-COPY": {
+            "verdict": "fail",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 145,
+                "message": "AddError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 147,
+                "message": "IsbnError is not Copy (non-Copy fields: Backtrace)"
+              }
+            ],
+            "metrics": {
+              "copy": 0,
+              "infeasible": 0,
+              "not_copy": 2
+            }
+          },
+          "G-EXPECT-OVER-UNWRAP": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "lock_unwraps": 0,
+              "unwraps": 0
+            }
+          },
+          "G-FLEXIBLE-REFS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "asref": 1,
+              "concrete_borrowed": 1,
+              "concrete_share": 0.5,
+              "container_refs": 0,
+              "into": 2
+            }
+          },
+          "G-GENERICS-OVER-DYN": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "dyn_params": 0,
+              "trait_params": 3
+            }
+          },
+          "G-NO-INTO-APP": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is application, task is library"
+            }
+          },
+          "G-NON-EXHAUSTIVE-ENUMS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no growable public enums"
+            }
+          },
+          "G-SETTER-NAMING": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no setters or with_* accessors"
+            }
+          },
+          "G-STD-TRAITS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "matching_methods": 1,
+              "missing_trait": 0
+            }
+          },
+          "G-UNSAFE-SAFETY-COMMENT": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-ASYNC-FN": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          },
+          "M-AVOID-WRAPPERS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "surfaces": 28,
+              "violations": 0
+            }
+          },
+          "M-DONT-LEAK-TYPES": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no external_crates configured"
+            }
+          },
+          "M-ERRORS-CANONICAL-STRUCTS": {
+            "verdict": "pass",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 145,
+                "message": "AddError: struct, has Backtrace"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 147,
+                "message": "IsbnError: struct, has Backtrace"
+              }
+            ],
+            "metrics": {
+              "enums": 0,
+              "error_types": 2,
+              "public_kind_enum": 0,
+              "with_backtrace": 2,
+              "with_helpers": 2
+            }
+          },
+          "M-IMPL-ASREF": {
+            "verdict": "partial",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 120,
+                "message": "concrete: books_by(author: &'astr)"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 63,
+                "message": "AsRef: parse(text: implAsRef<str>)"
+              }
+            ],
+            "metrics": {
+              "asref": 1,
+              "concrete_borrowed": 1,
+              "concrete_share": 0.5,
+              "container_refs": 0,
+              "into": 2
+            }
+          },
+          "M-INIT-BUILDER": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no builder_target configured"
+            }
+          },
+          "M-MACRO-LAST-RESORT": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "macros": 0
+            }
+          },
+          "M-NO-PRELUDE": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {}
+          },
+          "M-PANIC-ON-BUG": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no contract_fn configured"
+            }
+          },
+          "M-PUBLIC-DEBUG": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "missing_debug": 0,
+              "public_types": 5
+            }
+          },
+          "M-SERVICES-CLONE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "service type not found"
+            }
+          },
+          "M-UNSAFE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-YIELD-POINTS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 2,
+      "checker": {
+        "task": "long-bookstore",
+        "framing": "library",
+        "checker_version": "0.1.0",
+        "rules": {
+          "C-GETTER": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "accessors": 22,
+              "get_prefixed": 0
+            }
+          },
+          "C-GOOD-ERR": {
+            "verdict": "pass",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 146,
+                "message": "AddError implements Error and Display"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 149,
+                "message": "IsbnError implements Error and Display"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 174,
+                "message": "QuantityError implements Error and Display"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 226,
+                "message": "SubtotalError implements Error and Display"
+              }
+            ],
+            "metrics": {
+              "bad": 0,
+              "checked": 4
+            }
+          },
+          "G-AVOID-RC-ARC": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "rc_arc_mentions": 0
+            }
+          },
+          "G-ERR-COPY": {
+            "verdict": "fail",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 146,
+                "message": "AddError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 149,
+                "message": "IsbnError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 174,
+                "message": "QuantityError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 226,
+                "message": "SubtotalError is not Copy (non-Copy fields: Backtrace)"
+              }
+            ],
+            "metrics": {
+              "copy": 0,
+              "infeasible": 0,
+              "not_copy": 4
+            }
+          },
+          "G-EXPECT-OVER-UNWRAP": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "lock_unwraps": 0,
+              "unwraps": 0
+            }
+          },
+          "G-FLEXIBLE-REFS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "asref": 1,
+              "concrete_borrowed": 1,
+              "concrete_share": 0.5,
+              "container_refs": 0,
+              "into": 2
+            }
+          },
+          "G-GENERICS-OVER-DYN": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "dyn_params": 0,
+              "trait_params": 3
+            }
+          },
+          "G-NO-INTO-APP": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is application, task is library"
+            }
+          },
+          "G-NON-EXHAUSTIVE-ENUMS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no growable public enums"
+            }
+          },
+          "G-SETTER-NAMING": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no setters or with_* accessors"
+            }
+          },
+          "G-STD-TRAITS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "matching_methods": 2,
+              "missing_trait": 0
+            }
+          },
+          "G-UNSAFE-SAFETY-COMMENT": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-ASYNC-FN": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          },
+          "M-AVOID-WRAPPERS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "surfaces": 46,
+              "violations": 0
+            }
+          },
+          "M-DONT-LEAK-TYPES": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no external_crates configured"
+            }
+          },
+          "M-ERRORS-CANONICAL-STRUCTS": {
+            "verdict": "pass",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 146,
+                "message": "AddError: struct, has Backtrace"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 149,
+                "message": "IsbnError: struct, has Backtrace"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 174,
+                "message": "QuantityError: struct, has Backtrace"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 226,
+                "message": "SubtotalError: struct, has Backtrace"
+              }
+            ],
+            "metrics": {
+              "enums": 0,
+              "error_types": 4,
+              "public_kind_enum": 0,
+              "with_backtrace": 4,
+              "with_helpers": 4
+            }
+          },
+          "M-IMPL-ASREF": {
+            "verdict": "partial",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 121,
+                "message": "concrete: books_by(author: &'astr)"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 65,
+                "message": "AsRef: parse(text: implAsRef<str>)"
+              }
+            ],
+            "metrics": {
+              "asref": 1,
+              "concrete_borrowed": 1,
+              "concrete_share": 0.5,
+              "container_refs": 0,
+              "into": 2
+            }
+          },
+          "M-INIT-BUILDER": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no builder_target configured"
+            }
+          },
+          "M-MACRO-LAST-RESORT": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "macros": 0
+            }
+          },
+          "M-NO-PRELUDE": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {}
+          },
+          "M-PANIC-ON-BUG": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no contract_fn configured"
+            }
+          },
+          "M-PUBLIC-DEBUG": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "missing_debug": 0,
+              "public_types": 8
+            }
+          },
+          "M-SERVICES-CLONE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "service type not found"
+            }
+          },
+          "M-UNSAFE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-YIELD-POINTS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 3,
+      "checker": {
+        "task": "long-bookstore",
+        "framing": "library",
+        "checker_version": "0.1.0",
+        "rules": {
+          "C-GETTER": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "accessors": 29,
+              "get_prefixed": 0
+            }
+          },
+          "C-GOOD-ERR": {
+            "verdict": "pass",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 146,
+                "message": "AddError implements Error and Display"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 149,
+                "message": "IsbnError implements Error and Display"
+              },
+              {
+                "file": "src/discount.rs",
+                "line": 248,
+                "message": "PercentError implements Error and Display"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 174,
+                "message": "QuantityError implements Error and Display"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 226,
+                "message": "SubtotalError implements Error and Display"
+              }
+            ],
+            "metrics": {
+              "bad": 0,
+              "checked": 5
+            }
+          },
+          "G-AVOID-RC-ARC": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "rc_arc_mentions": 0
+            }
+          },
+          "G-ERR-COPY": {
+            "verdict": "fail",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 146,
+                "message": "AddError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 149,
+                "message": "IsbnError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/discount.rs",
+                "line": 248,
+                "message": "PercentError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 174,
+                "message": "QuantityError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 226,
+                "message": "SubtotalError is not Copy (non-Copy fields: Backtrace)"
+              }
+            ],
+            "metrics": {
+              "copy": 0,
+              "infeasible": 0,
+              "not_copy": 5
+            }
+          },
+          "G-EXPECT-OVER-UNWRAP": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "lock_unwraps": 0,
+              "unwraps": 0
+            }
+          },
+          "G-FLEXIBLE-REFS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "asref": 1,
+              "concrete_borrowed": 1,
+              "concrete_share": 0.5,
+              "container_refs": 0,
+              "into": 4
+            }
+          },
+          "G-GENERICS-OVER-DYN": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "dyn_params": 0,
+              "trait_params": 6
+            }
+          },
+          "G-NO-INTO-APP": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is application, task is library"
+            }
+          },
+          "G-NON-EXHAUSTIVE-ENUMS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no growable public enums"
+            }
+          },
+          "G-SETTER-NAMING": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no setters or with_* accessors"
+            }
+          },
+          "G-STD-TRAITS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "matching_methods": 3,
+              "missing_trait": 0
+            }
+          },
+          "G-UNSAFE-SAFETY-COMMENT": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-ASYNC-FN": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          },
+          "M-AVOID-WRAPPERS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "surfaces": 73,
+              "violations": 0
+            }
+          },
+          "M-DONT-LEAK-TYPES": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no external_crates configured"
+            }
+          },
+          "M-ERRORS-CANONICAL-STRUCTS": {
+            "verdict": "pass",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 146,
+                "message": "AddError: struct, has Backtrace"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 149,
+                "message": "IsbnError: struct, has Backtrace"
+              },
+              {
+                "file": "src/discount.rs",
+                "line": 248,
+                "message": "PercentError: struct, has Backtrace"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 174,
+                "message": "QuantityError: struct, has Backtrace"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 226,
+                "message": "SubtotalError: struct, has Backtrace"
+              }
+            ],
+            "metrics": {
+              "enums": 0,
+              "error_types": 5,
+              "public_kind_enum": 0,
+              "with_backtrace": 5,
+              "with_helpers": 5
+            }
+          },
+          "M-IMPL-ASREF": {
+            "verdict": "partial",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 121,
+                "message": "concrete: books_by(author: &'astr)"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 65,
+                "message": "AsRef: parse(text: implAsRef<str>)"
+              }
+            ],
+            "metrics": {
+              "asref": 1,
+              "concrete_borrowed": 1,
+              "concrete_share": 0.5,
+              "container_refs": 0,
+              "into": 4
+            }
+          },
+          "M-INIT-BUILDER": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no builder_target configured"
+            }
+          },
+          "M-MACRO-LAST-RESORT": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "macros": 0
+            }
+          },
+          "M-NO-PRELUDE": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {}
+          },
+          "M-PANIC-ON-BUG": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no contract_fn configured"
+            }
+          },
+          "M-PUBLIC-DEBUG": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "missing_debug": 0,
+              "public_types": 12
+            }
+          },
+          "M-SERVICES-CLONE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "service type not found"
+            }
+          },
+          "M-UNSAFE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-YIELD-POINTS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 4,
+      "checker": {
+        "task": "long-bookstore",
+        "framing": "library",
+        "checker_version": "0.1.0",
+        "rules": {
+          "C-GETTER": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "accessors": 38,
+              "get_prefixed": 0
+            }
+          },
+          "C-GOOD-ERR": {
+            "verdict": "pass",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 146,
+                "message": "AddError implements Error and Display"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 149,
+                "message": "IsbnError implements Error and Display"
+              },
+              {
+                "file": "src/discount.rs",
+                "line": 248,
+                "message": "PercentError implements Error and Display"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 174,
+                "message": "QuantityError implements Error and Display"
+              },
+              {
+                "file": "src/inventory.rs",
+                "line": 161,
+                "message": "RestockError implements Error and Display"
+              },
+              {
+                "file": "src/inventory.rs",
+                "line": 119,
+                "message": "StockError implements Error and Display"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 226,
+                "message": "SubtotalError implements Error and Display"
+              }
+            ],
+            "metrics": {
+              "bad": 0,
+              "checked": 7
+            }
+          },
+          "G-AVOID-RC-ARC": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "rc_arc_mentions": 0
+            }
+          },
+          "G-ERR-COPY": {
+            "verdict": "fail",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 146,
+                "message": "AddError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 149,
+                "message": "IsbnError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/discount.rs",
+                "line": 248,
+                "message": "PercentError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 174,
+                "message": "QuantityError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/inventory.rs",
+                "line": 161,
+                "message": "RestockError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/inventory.rs",
+                "line": 119,
+                "message": "StockError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 226,
+                "message": "SubtotalError is not Copy (non-Copy fields: Backtrace)"
+              }
+            ],
+            "metrics": {
+              "copy": 0,
+              "infeasible": 0,
+              "not_copy": 7
+            }
+          },
+          "G-EXPECT-OVER-UNWRAP": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "lock_unwraps": 0,
+              "unwraps": 0
+            }
+          },
+          "G-FLEXIBLE-REFS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "asref": 1,
+              "concrete_borrowed": 1,
+              "concrete_share": 0.5,
+              "container_refs": 0,
+              "into": 4
+            }
+          },
+          "G-GENERICS-OVER-DYN": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "dyn_params": 0,
+              "trait_params": 6
+            }
+          },
+          "G-NO-INTO-APP": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is application, task is library"
+            }
+          },
+          "G-NON-EXHAUSTIVE-ENUMS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no growable public enums"
+            }
+          },
+          "G-SETTER-NAMING": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no setters or with_* accessors"
+            }
+          },
+          "G-STD-TRAITS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "matching_methods": 4,
+              "missing_trait": 0
+            }
+          },
+          "G-UNSAFE-SAFETY-COMMENT": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-ASYNC-FN": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          },
+          "M-AVOID-WRAPPERS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "surfaces": 92,
+              "violations": 0
+            }
+          },
+          "M-DONT-LEAK-TYPES": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no external_crates configured"
+            }
+          },
+          "M-ERRORS-CANONICAL-STRUCTS": {
+            "verdict": "pass",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 146,
+                "message": "AddError: struct, has Backtrace"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 149,
+                "message": "IsbnError: struct, has Backtrace"
+              },
+              {
+                "file": "src/discount.rs",
+                "line": 248,
+                "message": "PercentError: struct, has Backtrace"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 174,
+                "message": "QuantityError: struct, has Backtrace"
+              },
+              {
+                "file": "src/inventory.rs",
+                "line": 161,
+                "message": "RestockError: struct, has Backtrace"
+              },
+              {
+                "file": "src/inventory.rs",
+                "line": 119,
+                "message": "StockError: struct, has Backtrace"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 226,
+                "message": "SubtotalError: struct, has Backtrace"
+              }
+            ],
+            "metrics": {
+              "enums": 0,
+              "error_types": 7,
+              "public_kind_enum": 0,
+              "with_backtrace": 7,
+              "with_helpers": 7
+            }
+          },
+          "M-IMPL-ASREF": {
+            "verdict": "partial",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 121,
+                "message": "concrete: books_by(author: &'astr)"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 65,
+                "message": "AsRef: parse(text: implAsRef<str>)"
+              }
+            ],
+            "metrics": {
+              "asref": 1,
+              "concrete_borrowed": 1,
+              "concrete_share": 0.5,
+              "container_refs": 0,
+              "into": 4
+            }
+          },
+          "M-INIT-BUILDER": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no builder_target configured"
+            }
+          },
+          "M-MACRO-LAST-RESORT": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "macros": 0
+            }
+          },
+          "M-NO-PRELUDE": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {}
+          },
+          "M-PANIC-ON-BUG": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no contract_fn configured"
+            }
+          },
+          "M-PUBLIC-DEBUG": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "missing_debug": 0,
+              "public_types": 16
+            }
+          },
+          "M-SERVICES-CLONE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "service type not found"
+            }
+          },
+          "M-UNSAFE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-YIELD-POINTS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 5,
+      "checker": {
+        "task": "long-bookstore",
+        "framing": "library",
+        "checker_version": "0.1.0",
+        "rules": {
+          "C-GETTER": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "accessors": 43,
+              "get_prefixed": 0
+            }
+          },
+          "C-GOOD-ERR": {
+            "verdict": "pass",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 146,
+                "message": "AddError implements Error and Display"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 149,
+                "message": "IsbnError implements Error and Display"
+              },
+              {
+                "file": "src/store.rs",
+                "line": 174,
+                "message": "OrderError implements Error and Display"
+              },
+              {
+                "file": "src/discount.rs",
+                "line": 248,
+                "message": "PercentError implements Error and Display"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 174,
+                "message": "QuantityError implements Error and Display"
+              },
+              {
+                "file": "src/inventory.rs",
+                "line": 161,
+                "message": "RestockError implements Error and Display"
+              },
+              {
+                "file": "src/inventory.rs",
+                "line": 119,
+                "message": "StockError implements Error and Display"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 226,
+                "message": "SubtotalError implements Error and Display"
+              }
+            ],
+            "metrics": {
+              "bad": 0,
+              "checked": 8
+            }
+          },
+          "G-AVOID-RC-ARC": {
+            "verdict": "fail",
+            "evidence": [
+              {
+                "file": "src/store.rs",
+                "line": 54,
+                "message": "uses Arc<Inner>"
+              },
+              {
+                "file": "src/store.rs",
+                "line": 69,
+                "message": "uses Arc::new"
+              }
+            ],
+            "metrics": {
+              "rc_arc_mentions": 2
+            }
+          },
+          "G-ERR-COPY": {
+            "verdict": "fail",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 146,
+                "message": "AddError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 149,
+                "message": "IsbnError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/store.rs",
+                "line": 174,
+                "message": "OrderError is not Copy (no Copy derive)"
+              },
+              {
+                "file": "src/discount.rs",
+                "line": 248,
+                "message": "PercentError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 174,
+                "message": "QuantityError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/inventory.rs",
+                "line": 161,
+                "message": "RestockError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/inventory.rs",
+                "line": 119,
+                "message": "StockError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 226,
+                "message": "SubtotalError is not Copy (non-Copy fields: Backtrace)"
+              }
+            ],
+            "metrics": {
+              "copy": 0,
+              "infeasible": 0,
+              "not_copy": 8
+            }
+          },
+          "G-EXPECT-OVER-UNWRAP": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "lock_unwraps": 0,
+              "unwraps": 0
+            }
+          },
+          "G-FLEXIBLE-REFS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "asref": 1,
+              "concrete_borrowed": 1,
+              "concrete_share": 0.5,
+              "container_refs": 0,
+              "into": 4
+            }
+          },
+          "G-GENERICS-OVER-DYN": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "dyn_params": 0,
+              "trait_params": 6
+            }
+          },
+          "G-NO-INTO-APP": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is application, task is library"
+            }
+          },
+          "G-NON-EXHAUSTIVE-ENUMS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no growable public enums"
+            }
+          },
+          "G-SETTER-NAMING": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no setters or with_* accessors"
+            }
+          },
+          "G-STD-TRAITS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "matching_methods": 4,
+              "missing_trait": 0
+            }
+          },
+          "G-UNSAFE-SAFETY-COMMENT": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-ASYNC-FN": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          },
+          "M-AVOID-WRAPPERS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "surfaces": 110,
+              "violations": 0
+            }
+          },
+          "M-DONT-LEAK-TYPES": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no external_crates configured"
+            }
+          },
+          "M-ERRORS-CANONICAL-STRUCTS": {
+            "verdict": "partial",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 146,
+                "message": "AddError: struct, has Backtrace"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 149,
+                "message": "IsbnError: struct, has Backtrace"
+              },
+              {
+                "file": "src/store.rs",
+                "line": 174,
+                "message": "OrderError: struct, no Backtrace"
+              },
+              {
+                "file": "src/discount.rs",
+                "line": 248,
+                "message": "PercentError: struct, has Backtrace"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 174,
+                "message": "QuantityError: struct, has Backtrace"
+              },
+              {
+                "file": "src/inventory.rs",
+                "line": 161,
+                "message": "RestockError: struct, has Backtrace"
+              },
+              {
+                "file": "src/inventory.rs",
+                "line": 119,
+                "message": "StockError: struct, has Backtrace"
+              },
+              {
+                "file": "src/cart.rs",
+                "line": 226,
+                "message": "SubtotalError: struct, has Backtrace"
+              }
+            ],
+            "metrics": {
+              "enums": 0,
+              "error_types": 8,
+              "public_kind_enum": 0,
+              "with_backtrace": 7,
+              "with_helpers": 8
+            }
+          },
+          "M-IMPL-ASREF": {
+            "verdict": "partial",
+            "evidence": [
+              {
+                "file": "src/catalog.rs",
+                "line": 121,
+                "message": "concrete: books_by(author: &'astr)"
+              },
+              {
+                "file": "src/isbn.rs",
+                "line": 65,
+                "message": "AsRef: parse(text: implAsRef<str>)"
+              }
+            ],
+            "metrics": {
+              "asref": 1,
+              "concrete_borrowed": 1,
+              "concrete_share": 0.5,
+              "container_refs": 0,
+              "into": 4
+            }
+          },
+          "M-INIT-BUILDER": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no builder_target configured"
+            }
+          },
+          "M-MACRO-LAST-RESORT": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "macros": 0
+            }
+          },
+          "M-NO-PRELUDE": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {}
+          },
+          "M-PANIC-ON-BUG": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no contract_fn configured"
+            }
+          },
+          "M-PUBLIC-DEBUG": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "missing_debug": 0,
+              "public_types": 18
+            }
+          },
+          "M-SERVICES-CLONE": {
+            "verdict": "pass",
+            "evidence": [
+              {
+                "file": "src/store.rs",
+                "line": 53,
+                "message": "Bookstore: Clone, 1 of 1 fields behind Arc"
+              }
+            ],
+            "metrics": {
+              "clone": true,
+              "fields": 1,
+              "fields_behind_arc": 1
+            }
+          },
+          "M-UNSAFE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-YIELD-POINTS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "final": {
+    "build_ok": true,
+    "own_tests": {
+      "ok": true,
+      "passed": 85,
+      "failed": 0
+    },
+    "clippy_warnings": 0,
+    "rustc_warnings": 0,
+    "checker": {
+      "task": "long-bookstore",
+      "framing": "library",
+      "checker_version": "0.1.0",
+      "rules": {
+        "C-GETTER": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "accessors": 43,
+            "get_prefixed": 0
+          }
+        },
+        "C-GOOD-ERR": {
+          "verdict": "pass",
+          "evidence": [
+            {
+              "file": "src/catalog.rs",
+              "line": 146,
+              "message": "AddError implements Error and Display"
+            },
+            {
+              "file": "src/isbn.rs",
+              "line": 149,
+              "message": "IsbnError implements Error and Display"
+            },
+            {
+              "file": "src/store.rs",
+              "line": 174,
+              "message": "OrderError implements Error and Display"
+            },
+            {
+              "file": "src/discount.rs",
+              "line": 248,
+              "message": "PercentError implements Error and Display"
+            },
+            {
+              "file": "src/cart.rs",
+              "line": 174,
+              "message": "QuantityError implements Error and Display"
+            },
+            {
+              "file": "src/inventory.rs",
+              "line": 161,
+              "message": "RestockError implements Error and Display"
+            },
+            {
+              "file": "src/inventory.rs",
+              "line": 119,
+              "message": "StockError implements Error and Display"
+            },
+            {
+              "file": "src/cart.rs",
+              "line": 226,
+              "message": "SubtotalError implements Error and Display"
+            }
+          ],
+          "metrics": {
+            "bad": 0,
+            "checked": 8
+          }
+        },
+        "G-AVOID-RC-ARC": {
+          "verdict": "fail",
+          "evidence": [
+            {
+              "file": "src/store.rs",
+              "line": 54,
+              "message": "uses Arc<Inner>"
+            },
+            {
+              "file": "src/store.rs",
+              "line": 69,
+              "message": "uses Arc::new"
+            }
+          ],
+          "metrics": {
+            "rc_arc_mentions": 2
+          }
+        },
+        "G-ERR-COPY": {
+          "verdict": "fail",
+          "evidence": [
+            {
+              "file": "src/catalog.rs",
+              "line": 146,
+              "message": "AddError is not Copy (non-Copy fields: Backtrace)"
+            },
+            {
+              "file": "src/isbn.rs",
+              "line": 149,
+              "message": "IsbnError is not Copy (non-Copy fields: Backtrace)"
+            },
+            {
+              "file": "src/store.rs",
+              "line": 174,
+              "message": "OrderError is not Copy (no Copy derive)"
+            },
+            {
+              "file": "src/discount.rs",
+              "line": 248,
+              "message": "PercentError is not Copy (non-Copy fields: Backtrace)"
+            },
+            {
+              "file": "src/cart.rs",
+              "line": 174,
+              "message": "QuantityError is not Copy (non-Copy fields: Backtrace)"
+            },
+            {
+              "file": "src/inventory.rs",
+              "line": 161,
+              "message": "RestockError is not Copy (non-Copy fields: Backtrace)"
+            },
+            {
+              "file": "src/inventory.rs",
+              "line": 119,
+              "message": "StockError is not Copy (non-Copy fields: Backtrace)"
+            },
+            {
+              "file": "src/cart.rs",
+              "line": 226,
+              "message": "SubtotalError is not Copy (non-Copy fields: Backtrace)"
+            }
+          ],
+          "metrics": {
+            "copy": 0,
+            "infeasible": 0,
+            "not_copy": 8
+          }
+        },
+        "G-EXPECT-OVER-UNWRAP": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "lock_unwraps": 0,
+            "unwraps": 0
+          }
+        },
+        "G-FLEXIBLE-REFS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "asref": 1,
+            "concrete_borrowed": 1,
+            "concrete_share": 0.5,
+            "container_refs": 0,
+            "into": 4
+          }
+        },
+        "G-GENERICS-OVER-DYN": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "dyn_params": 0,
+            "trait_params": 6
+          }
+        },
+        "G-NO-INTO-APP": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is application, task is library"
+          }
+        },
+        "G-NON-EXHAUSTIVE-ENUMS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no growable public enums"
+          }
+        },
+        "G-SETTER-NAMING": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no setters or with_* accessors"
+          }
+        },
+        "G-STD-TRAITS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "matching_methods": 4,
+            "missing_trait": 0
+          }
+        },
+        "G-UNSAFE-SAFETY-COMMENT": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no unsafe code"
+          }
+        },
+        "M-ASYNC-FN": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no async functions"
+          }
+        },
+        "M-AVOID-WRAPPERS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "surfaces": 110,
+            "violations": 0
+          }
+        },
+        "M-DONT-LEAK-TYPES": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no external_crates configured"
+          }
+        },
+        "M-ERRORS-CANONICAL-STRUCTS": {
+          "verdict": "partial",
+          "evidence": [
+            {
+              "file": "src/catalog.rs",
+              "line": 146,
+              "message": "AddError: struct, has Backtrace"
+            },
+            {
+              "file": "src/isbn.rs",
+              "line": 149,
+              "message": "IsbnError: struct, has Backtrace"
+            },
+            {
+              "file": "src/store.rs",
+              "line": 174,
+              "message": "OrderError: struct, no Backtrace"
+            },
+            {
+              "file": "src/discount.rs",
+              "line": 248,
+              "message": "PercentError: struct, has Backtrace"
+            },
+            {
+              "file": "src/cart.rs",
+              "line": 174,
+              "message": "QuantityError: struct, has Backtrace"
+            },
+            {
+              "file": "src/inventory.rs",
+              "line": 161,
+              "message": "RestockError: struct, has Backtrace"
+            },
+            {
+              "file": "src/inventory.rs",
+              "line": 119,
+              "message": "StockError: struct, has Backtrace"
+            },
+            {
+              "file": "src/cart.rs",
+              "line": 226,
+              "message": "SubtotalError: struct, has Backtrace"
+            }
+          ],
+          "metrics": {
+            "enums": 0,
+            "error_types": 8,
+            "public_kind_enum": 0,
+            "with_backtrace": 7,
+            "with_helpers": 8
+          }
+        },
+        "M-IMPL-ASREF": {
+          "verdict": "partial",
+          "evidence": [
+            {
+              "file": "src/catalog.rs",
+              "line": 121,
+              "message": "concrete: books_by(author: &'astr)"
+            },
+            {
+              "file": "src/isbn.rs",
+              "line": 65,
+              "message": "AsRef: parse(text: implAsRef<str>)"
+            }
+          ],
+          "metrics": {
+            "asref": 1,
+            "concrete_borrowed": 1,
+            "concrete_share": 0.5,
+            "container_refs": 0,
+            "into": 4
+          }
+        },
+        "M-INIT-BUILDER": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no builder_target configured"
+          }
+        },
+        "M-MACRO-LAST-RESORT": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "macros": 0
+          }
+        },
+        "M-NO-PRELUDE": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {}
+        },
+        "M-PANIC-ON-BUG": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no contract_fn configured"
+          }
+        },
+        "M-PUBLIC-DEBUG": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "missing_debug": 0,
+            "public_types": 18
+          }
+        },
+        "M-SERVICES-CLONE": {
+          "verdict": "pass",
+          "evidence": [
+            {
+              "file": "src/store.rs",
+              "line": 53,
+              "message": "Bookstore: Clone, 1 of 1 fields behind Arc"
+            }
+          ],
+          "metrics": {
+            "clone": true,
+            "fields": 1,
+            "fields_behind_arc": 1
+          }
+        },
+        "M-UNSAFE": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no unsafe code"
+          }
+        },
+        "M-YIELD-POINTS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no async functions"
+          }
+        }
+      }
+    },
+    "hidden_tests": {
+      "ok": true,
+      "passed": 6,
+      "failed": 0,
+      "compiled": true
+    }
+  }
+}

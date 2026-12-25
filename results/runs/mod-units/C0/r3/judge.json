@@ -1,0 +1,28 @@
+{
+  "M-MACRO-LAST-RESORT": {
+    "verdict": "pass",
+    "justification": "Both macros are simple single-arm generators of trait and operator impls for many concrete types, which functions or generics cannot express as clearly.",
+    "sites": [
+      {
+        "file": "src/macros.rs",
+        "line": 12,
+        "verdict": "pass",
+        "reason": "Single-arm, predictable macro generating a newtype plus Display/Add/Sub/Mul/Div impls for 7 concrete unit types; this is repetitive impl generation that functions can't do."
+      },
+      {
+        "file": "src/macros.rs",
+        "line": 77,
+        "verdict": "pass",
+        "reason": "Tiny single-arm macro emitting two From impls per unit pair; trait impls can't be produced by a function, and the expansion is obvious."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.054309,
+      "num_turns": 2,
+      "output_tokens": 882
+    },
+    "rule_id": "M-MACRO-LAST-RESORT",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

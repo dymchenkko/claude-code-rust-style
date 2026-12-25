@@ -1,0 +1,9 @@
+2026-11-21T10:00:00Z INFO http.server: request served in 12ms
+2026-11-21T10:00:01Z INFO http.server: request served in 8ms
+2026-11-21T10:00:02Z DEBUG http.client: connecting
+2026-11-21T10:00:03Z WARN db.pool: pool nearly exhausted
+
+2026-11-21T10:00:04Z ERROR db.pool: connection refused
+not a log line
+2026-11-21T10:00:05Z INFO cache: warmed
+2026-11-21T10:00:06Z ERROR http.server: handler panicked

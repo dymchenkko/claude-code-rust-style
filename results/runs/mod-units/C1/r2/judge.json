@@ -1,0 +1,22 @@
+{
+  "M-MACRO-LAST-RESORT": {
+    "verdict": "pass",
+    "justification": "The only macro, `unit!`, is a simple one-arm macro that generates the same newtype and operator/Display impls for many concrete types, which is exactly the PASS case.",
+    "sites": [
+      {
+        "file": "src/unit.rs",
+        "line": 21,
+        "verdict": "pass",
+        "reason": "A single-arm, non-recursive macro that generates a newtype plus Add/Sub/Mul<f64>/Div<f64>/Display impls for each of 7 concrete types. The expansion is predictable, and a generic Quantity<U> would change the public API without being clearly simpler."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.048969,
+      "num_turns": 2,
+      "output_tokens": 651
+    },
+    "rule_id": "M-MACRO-LAST-RESORT",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

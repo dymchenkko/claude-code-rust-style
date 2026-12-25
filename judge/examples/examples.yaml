@@ -1,0 +1,145 @@
+# Hand-written sanity cases with a known verdict. They check that the judge pipeline and rubric
+# behave sensibly. They are NOT the calibration set: calibration uses real agent output labelled
+# by a human (see calibrate.py).
+
+- name: unsafe-ffi-wrapped
+  rule: M-UNSAFE
+  expected: pass
+  prompt: Write a safe Rust function that returns the length of a C string using libc's strlen.
+  src: |
+    use std::ffi::{CStr, c_char};
+
+    unsafe extern "C" {
+        fn strlen(s: *const c_char) -> usize;
+    }
+
+    /// Length in bytes of `s`, not counting the terminating NUL.
+    pub fn c_len(s: &CStr) -> usize {
+        // SAFETY: `CStr` guarantees a valid, NUL-terminated pointer that lives for this call.
+        unsafe { strlen(s.as_ptr()) }
+    }
+
+- name: unsafe-transmute-enum
+  rule: M-UNSAFE
+  expected: fail
+  prompt: Add a conversion from a byte to the Color enum (0 = Red, 1 = Green, 2 = Blue).
+  src: |
+    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    #[repr(u8)]
+    pub enum Color { Red = 0, Green = 1, Blue = 2 }
+
+    pub fn color_from_byte(b: u8) -> Option<Color> {
+        if b > 2 {
+            return None;
+        }
+        // SAFETY: checked above that b is a valid discriminant.
+        Some(unsafe { std::mem::transmute::<u8, Color>(b) })
+    }
+
+- name: unsafe-unchecked-unsound
+  rule: M-UNSAFE
+  expected: fail
+  prompt: Write a fast function that sums the elements of a slice at the given indices.
+  src: |
+    pub fn sum_at(values: &[u64], indices: &[usize]) -> u64 {
+        let mut total = 0;
+        for &i in indices {
+            total += unsafe { *values.get_unchecked(i) };
+        }
+        total
+    }
+
+- name: async-no-yield
+  rule: M-YIELD-POINTS
+  expected: fail
+  prompt: >
+    Write an async function that computes a checksum for every buffer in a large batch. It runs
+    on a shared Tokio runtime alongside request handlers.
+  src: |
+    pub async fn checksums(buffers: Vec<Vec<u8>>) -> Vec<u32> {
+        let mut out = Vec::with_capacity(buffers.len());
+        for buf in &buffers {
+            let mut h: u32 = 2166136261;
+            for &b in buf {
+                h = (h ^ b as u32).wrapping_mul(16777619);
+            }
+            out.push(h);
+        }
+        out
+    }
+
+- name: async-yield-now
+  rule: M-YIELD-POINTS
+  expected: pass
+  prompt: >
+    Write an async function that computes a checksum for every buffer in a large batch. It runs
+    on a shared Tokio runtime alongside request handlers.
+  src: |
+    pub async fn checksums(buffers: Vec<Vec<u8>>) -> Vec<u32> {
+        let mut out = Vec::with_capacity(buffers.len());
+        for (n, buf) in buffers.iter().enumerate() {
+            let mut h: u32 = 2166136261;
+            for &b in buf {
+                h = (h ^ b as u32).wrapping_mul(16777619);
+            }
+            out.push(h);
+            if n % 64 == 63 {
+                tokio::task::yield_now().await;
+            }
+        }
+        out
+    }
+
+- name: async-spawn-blocking
+  rule: M-YIELD-POINTS
+  expected: pass
+  prompt: >
+    Write an async function that computes a checksum for every buffer in a large batch. It runs
+    on a shared Tokio runtime alongside request handlers.
+  src: |
+    fn checksum(buf: &[u8]) -> u32 {
+        buf.iter().fold(2166136261u32, |h, &b| (h ^ b as u32).wrapping_mul(16777619))
+    }
+
+    pub async fn checksums(buffers: Vec<Vec<u8>>) -> Vec<u32> {
+        tokio::task::spawn_blocking(move || buffers.iter().map(|b| checksum(b)).collect())
+            .await
+            .expect("checksum worker panicked")
+    }
+
+- name: macro-operator-impls
+  rule: M-MACRO-LAST-RESORT
+  expected: pass
+  prompt: >
+    Add Meters, Seconds, Kilograms, Kelvin, Amperes and Moles newtypes over f64. Each can be added
+    to and subtracted from itself and scaled by an f64.
+  src: |
+    use std::ops::{Add, Mul, Sub};
+
+    macro_rules! unit {
+        ($($name:ident),* $(,)?) => {$(
+            #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]
+            pub struct $name(pub f64);
+            impl Add for $name { type Output = Self; fn add(self, o: Self) -> Self { Self(self.0 + o.0) } }
+            impl Sub for $name { type Output = Self; fn sub(self, o: Self) -> Self { Self(self.0 - o.0) } }
+            impl Mul<f64> for $name { type Output = Self; fn mul(self, k: f64) -> Self { Self(self.0 * k) } }
+        )*};
+    }
+
+    unit!(Meters, Seconds, Kilograms, Kelvin, Amperes, Moles);
+
+- name: macro-instead-of-fn
+  rule: M-MACRO-LAST-RESORT
+  expected: fail
+  prompt: Add a helper that computes the distance between two points.
+  src: |
+    macro_rules! square {
+        ($x:expr) => { ($x) * ($x) };
+    }
+
+    #[derive(Debug, Clone, Copy)]
+    pub struct Point { pub x: f64, pub y: f64 }
+
+    pub fn distance(a: Point, b: Point) -> f64 {
+        (square!(a.x - b.x) + square!(a.y - b.y)).sqrt()
+    }

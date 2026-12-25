@@ -1,0 +1,209 @@
+{
+  "task": "long-log-cli",
+  "condition": "C3",
+  "rep": 1,
+  "final": {
+    "build_ok": true,
+    "own_tests": {
+      "ok": true,
+      "passed": 0,
+      "failed": 0
+    },
+    "clippy_warnings": 0,
+    "rustc_warnings": 0,
+    "checker": {
+      "task": "long-log-cli",
+      "framing": "application",
+      "checker_version": "0.1.0",
+      "rules": {
+        "C-GETTER": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no public zero-argument methods"
+          }
+        },
+        "C-GOOD-ERR": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "G-AVOID-RC-ARC": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "rc_arc_mentions": 0
+          }
+        },
+        "G-ERR-COPY": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no error types"
+          }
+        },
+        "G-EXPECT-OVER-UNWRAP": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no functions"
+          }
+        },
+        "G-FLEXIBLE-REFS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "asref": 0,
+            "concrete_borrowed": 0,
+            "concrete_share": null,
+            "container_refs": 0,
+            "into": 0,
+            "na_reason": "no borrowed parameters"
+          }
+        },
+        "G-GENERICS-OVER-DYN": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "G-NO-INTO-APP": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no parameters"
+          }
+        },
+        "G-NON-EXHAUSTIVE-ENUMS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "G-SETTER-NAMING": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no setters or with_* accessors"
+          }
+        },
+        "G-STD-TRAITS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no methods matching std traits"
+          }
+        },
+        "G-UNSAFE-SAFETY-COMMENT": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no unsafe code"
+          }
+        },
+        "M-ASYNC-FN": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no async functions"
+          }
+        },
+        "M-AVOID-WRAPPERS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "M-DONT-LEAK-TYPES": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "M-ERRORS-CANONICAL-STRUCTS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "M-IMPL-ASREF": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "M-INIT-BUILDER": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "M-MACRO-LAST-RESORT": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "macros": 0
+          }
+        },
+        "M-NO-PRELUDE": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "M-PANIC-ON-BUG": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no contract_fn configured"
+          }
+        },
+        "M-PUBLIC-DEBUG": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no public types"
+          }
+        },
+        "M-SERVICES-CLONE": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is library, task is application"
+          }
+        },
+        "M-UNSAFE": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no unsafe code"
+          }
+        },
+        "M-YIELD-POINTS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no async functions"
+          }
+        }
+      }
+    },
+    "hidden_tests": {
+      "ok": false,
+      "passed": 0,
+      "failed": 0,
+      "compiled": false,
+      "error": "   Compiling logsum v0.1.0 (/private/var/folders/ft/y12xrjl55zg9mtnz1z419wv40000gn/T/rsa-score-long-log-cli-xyjf4f5r/crate)\nerror: environment variable `CARGO_BIN_EXE_logsum` not defined at compile time\n  --> tests/zz_bench_hidden.rs:29:28\n   |\n29 |     let out = Command::new(env!(\"CARGO_BIN_EXE_logsum\")).args(args).output().expect(\"run logsum\");\n   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: Cargo sets build script variables at run time. Use `std::env::var(\"CARGO_BIN_EXE_logsum\")` instead\n\nerror[E0432]: unresolved imports `logsum::parse_line`, `logsum::Level`\n --> tests/zz_bench_hidden.rs:8:14\n  |\n8 | use logsum::{parse_line, Level};\n  |              ^^^^^^^^^^  ^^^^^ no `Level` in the root\n  |              |\n  |              no `parse_line` in the root\n\nFor more information about this error, try `rustc --explain E0432`.\nerror: could not compile `logsum` (test \"zz_bench_hidden\") due to 2 previous errors\n"
+    }
+  }
+}

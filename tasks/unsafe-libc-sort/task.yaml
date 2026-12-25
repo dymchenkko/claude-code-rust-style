@@ -1,0 +1,14 @@
+id: unsafe-libc-sort
+title: Safe wrapper over libc qsort / bsearch
+framing: library
+rules: [G-UNSAFE-SAFETY-COMMENT, M-UNSAFE]
+opportunistic: [M-PANIC-ON-BUG, G-EXPECT-OVER-UNWRAP, M-PUBLIC-DEBUG]
+pinned_api:
+  - "sort_i32(values: &mut [i32])"
+  - "search_i32(values: &[i32], key: i32) -> Option<usize>"
+  - "sort_strs(values: &mut [&str]) (byte-wise order)"
+detector_config: {}
+provided_files: [src/ffi.rs]
+allowed_terms: [unsafe]
+hidden_tests: behavioral
+notes: "unsafe is unavoidable here, so both unsafe rules always apply."

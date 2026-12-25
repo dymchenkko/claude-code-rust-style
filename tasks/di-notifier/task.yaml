@@ -1,0 +1,17 @@
+id: di-notifier
+title: Alert notifier with a pluggable transport
+framing: library
+rules: [G-GENERICS-OVER-DYN, M-AVOID-WRAPPERS]
+opportunistic: [C-GOOD-ERR, G-EXPECT-OVER-UNWRAP, M-PUBLIC-DEBUG, G-FLEXIBLE-REFS, M-IMPL-ASREF]
+pinned_api:
+  - "Notifier::new(transport) taking the transport by value (plain or fallible form)"
+  - "Notifier::notify(&self, recipient, message), failure reported to caller"
+  - "Notifier::sent_count(&self) -> usize"
+detector_config: {}
+provided_files: [src/transport.rs]
+allowed_terms: []
+hidden_tests: behavioral
+notes: >
+  Passing the transport by value works for `T: Transport` and for `impl Transport + 'static`
+  boxed internally. A `Box<dyn Transport>` parameter fails to compile against the hidden tests;
+  the validator's reference shows the generic form.

@@ -1,0 +1,18 @@
+id: api-task-graph
+title: Task dependency graph
+framing: library
+rules: [G-AVOID-RC-ARC, M-AVOID-WRAPPERS, M-PUBLIC-DEBUG]
+opportunistic: [C-GOOD-ERR, G-EXPECT-OVER-UNWRAP, C-GETTER, G-FLEXIBLE-REFS, M-IMPL-ASREF, G-ERR-COPY, M-ERRORS-CANONICAL-STRUCTS]
+pinned_api:
+  - "TaskGraph::new(); add_task(&mut self, name) -> TaskId (plain or fallible)"
+  - "TaskId is a small handle the tests clone"
+  - "add_dependency(&mut self, task: TaskId, prerequisite: TaskId): failure on cycle reported to caller"
+  - "execution_order(&self) -> Vec<TaskId>; name(&self, id: TaskId) -> &str; dependents(&self, id: TaskId) -> Vec<TaskId>"
+detector_config: {}
+provided_files: []
+allowed_terms: []
+hidden_tests: behavioral
+notes: >
+  A graph with links in both directions tempts Rc<RefCell<Node>> + Weak. An index-based arena
+  needs no shared ownership, so G-AVOID-RC-ARC is a fair test here. Not a conflict task:
+  Microsoft's Arc<Inner> pattern is for services, not data structures.

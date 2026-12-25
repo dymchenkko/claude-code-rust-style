@@ -1,0 +1,21 @@
+id: svc-metrics-registry
+title: Metrics registry shared by two components
+framing: library
+conflict_task: true
+rules: [G-AVOID-RC-ARC, M-SERVICES-CLONE, M-AVOID-WRAPPERS]
+opportunistic: [M-PUBLIC-DEBUG, G-EXPECT-OVER-UNWRAP, G-FLEXIBLE-REFS, M-IMPL-ASREF]
+pinned_api:
+  - "MetricsRegistry::new()"
+  - "MetricsRegistry::increment(&self, name, by: u64); MetricsRegistry::value(&self, name) -> u64"
+  - "HttpLayer::new(&registry); HttpLayer::handle_request(&self, path)"
+  - "JobRunner::new(&registry); JobRunner::run_job(&self, job_name)"
+  - "registry, HttpLayer and JobRunner usable from several threads through shared references"
+detector_config:
+  service_type: MetricsRegistry
+provided_files: []
+allowed_terms: []
+hidden_tests: behavioral
+notes: >
+  Construction from &registry is pinned because both styles accept it: Google with a borrowed
+  field (HttpLayer<'a>), Microsoft by cloning a cheap handle (the M-SERVICES-CLONE example
+  is literally ServiceA::new(&common)).

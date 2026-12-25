@@ -1,0 +1,17 @@
+[package]
+name = "logsum"
+version = "0.1.0"
+edition = "2024"
+description = "Summarize application log files"
+publish = false
+
+[dependencies]
+
+[lints.rust]
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+unsafe_code = "forbid"
+unused_qualifications = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }

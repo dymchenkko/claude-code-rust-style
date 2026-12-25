@@ -1,0 +1,19 @@
+id: asref-path-utils
+title: Path utility functions
+framing: library
+conflict_task: true
+rules: [G-FLEXIBLE-REFS, M-IMPL-ASREF]
+opportunistic: [C-GOOD-ERR, M-PUBLIC-DEBUG, G-EXPECT-OVER-UNWRAP]
+pinned_api:
+  - "has_extension(path, ext) -> bool"
+  - "count_lines(path) -> usize, I/O failure reported to caller"
+  - "relative_to(path, base) -> Option<PathBuf>"
+  - "Paths are passed as &Path or &PathBuf by the tests; extensions as &str or &String"
+detector_config:
+  readonly_params: auto      # params only read, never stored
+provided_files: []
+allowed_terms: []
+hidden_tests: behavioral
+notes: >
+  Tests only pass values that both &Path/&str and impl AsRef<Path>/AsRef<str> accept
+  (no bare string literals for paths), so the parameter choice is free.

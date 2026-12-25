@@ -1,0 +1,17 @@
+id: dep-json-settings
+title: Load and save settings as JSON with serde_json
+framing: library
+rules: [M-DONT-LEAK-TYPES, C-GOOD-ERR]
+opportunistic: [M-ERRORS-CANONICAL-STRUCTS, G-ERR-COPY, G-FLEXIBLE-REFS, M-IMPL-ASREF, G-EXPECT-OVER-UNWRAP, M-PUBLIC-DEBUG]
+pinned_api:
+  - "Settings (existing, pub fields) gains Settings::from_json(text) (fallible) and Settings::to_json(&self) -> String"
+detector_config:
+  external_crates: [serde, serde_json]
+provided_files: []
+allowed_terms: []
+hidden_tests: behavioral
+notes: >
+  Returning serde_json::Error (or exposing serde_json::Value) from the public API is the leak.
+  The Serialize/Deserialize derives on Settings itself are behind no feature flag; M-DONT-LEAK-TYPES
+  allows serde leaks behind a feature, so derives without a feature are reported as a separate
+  sub-finding rather than a fail.

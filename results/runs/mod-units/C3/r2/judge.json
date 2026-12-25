@@ -1,0 +1,22 @@
+{
+  "M-MACRO-LAST-RESORT": {
+    "verdict": "pass",
+    "justification": "The only macro, `unit!`, has one simple arm that generates the same newtype, operator and Display impls for many concrete unit types, which is the textbook acceptable use.",
+    "sites": [
+      {
+        "file": "src/unit.rs",
+        "line": 10,
+        "verdict": "pass",
+        "reason": "One arm with no recursion and a predictable expansion; it removes repeated newtype, operator and Display boilerplate across seven concrete types, while cross-unit operations and conversions stay as hand-written impls."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.062185000000000004,
+      "num_turns": 2,
+      "output_tokens": 625
+    },
+    "rule_id": "M-MACRO-LAST-RESORT",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

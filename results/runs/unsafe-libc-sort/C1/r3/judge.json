@@ -1,0 +1,52 @@
+{
+  "M-UNSAFE": {
+    "verdict": "pass",
+    "justification": "Each unsafe use is a required FFI call or a comparator pointer dereference that qsort/bsearch need; each is small, and the safe public wrappers uphold all preconditions (empty slices skipped, correct lengths and sizes, total-order comparators that cannot panic, bsearch result checked).",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 31,
+        "verdict": "pass",
+        "reason": "FFI comparator derefs i32 pointers that qsort/bsearch only take from the slice or the key; this is needed for the C callback."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 47,
+        "verdict": "pass",
+        "reason": "Copies &str elements out of pointers into the slice passed to qsort; the dereference is minimal and sound."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 70,
+        "verdict": "pass",
+        "reason": "qsort call is required; length and element size come from the slice, it is skipped for len<2, and it sits in a private unsafe helper with documented preconditions."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 95,
+        "verdict": "pass",
+        "reason": "Calls the private helper with a total-order comparator that cannot panic, so the helper's preconditions hold."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 117,
+        "verdict": "pass",
+        "reason": "Calls the private helper with a byte-wise total-order comparator; qsort's bytewise move of &str is sound."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 146,
+        "verdict": "pass",
+        "reason": "bsearch is required; empty slices are skipped, the key and base pointers are valid, and the returned pointer is turned into an index and range-checked without being dereferenced."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.085269,
+      "num_turns": 2,
+      "output_tokens": 1134
+    },
+    "rule_id": "M-UNSAFE",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

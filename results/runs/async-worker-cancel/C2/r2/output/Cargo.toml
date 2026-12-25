@@ -1,0 +1,8 @@
+[package]
+name = "jobproc"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1.47", features = ["rt", "rt-multi-thread", "macros", "sync", "time"] }
+tokio-util = "0.7.16"

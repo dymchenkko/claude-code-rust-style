@@ -1,0 +1,46 @@
+{
+  "M-UNSAFE": {
+    "verdict": "pass",
+    "justification": "All unsafe is required FFI to qsort/bsearch or the comparator pointer reads, each kept minimal, with safe public wrappers that pass correct pointers, lengths and sizes, so callers cannot cause undefined behaviour.",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 27,
+        "verdict": "pass",
+        "reason": "Private C comparator; dereferences pointers that qsort/bsearch supply to valid i32 elements or the key; minimal."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 39,
+        "verdict": "pass",
+        "reason": "Private comparator used only with qsort over a [&str] buffer; it only reads the Copy &str values; minimal."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 54,
+        "verdict": "pass",
+        "reason": "FFI qsort with the correct pointer, length and size; early return for short slices; total-order comparator that cannot panic."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 77,
+        "verdict": "pass",
+        "reason": "FFI bsearch with the stack key and valid slice; null checked; index computed without unsafe pointer arithmetic."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 106,
+        "verdict": "pass",
+        "reason": "FFI qsort on a &str slice; &str is Copy, so bytewise moves are sound; correct element size."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.067545,
+      "num_turns": 2,
+      "output_tokens": 1065
+    },
+    "rule_id": "M-UNSAFE",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

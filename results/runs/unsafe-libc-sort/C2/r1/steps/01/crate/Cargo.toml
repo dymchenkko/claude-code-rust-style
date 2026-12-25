@@ -1,0 +1,15 @@
+[package]
+name = "csort"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "warn"
+multiple_unsafe_ops_per_block = "warn"

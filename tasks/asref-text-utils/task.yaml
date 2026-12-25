@@ -1,0 +1,17 @@
+id: asref-text-utils
+title: Text utility functions
+framing: library
+conflict_task: true
+rules: [G-FLEXIBLE-REFS, M-IMPL-ASREF]
+opportunistic: [M-PUBLIC-DEBUG, G-EXPECT-OVER-UNWRAP]
+pinned_api:
+  - "slugify(text) -> String"
+  - "word_count(text) -> usize"
+  - "contains_word(text, word) -> bool"
+  - "initials(name) -> String"
+  - "Text passed as &str literals or &String by the tests"
+detector_config:
+  readonly_params: auto
+provided_files: []
+allowed_terms: []
+hidden_tests: behavioral

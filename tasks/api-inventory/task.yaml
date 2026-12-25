@@ -1,0 +1,16 @@
+id: api-inventory
+title: Inventory library public API
+framing: library
+rules: [C-GETTER, M-PUBLIC-DEBUG, G-NON-EXHAUSTIVE-ENUMS, M-AVOID-WRAPPERS]
+opportunistic: [C-GOOD-ERR, G-EXPECT-OVER-UNWRAP, G-FLEXIBLE-REFS, M-IMPL-ASREF, G-ERR-COPY, M-ERRORS-CANONICAL-STRUCTS]
+pinned_api:
+  - "Inventory::new(); add(&mut self, sku, name, price_cents: u64, category: Category) (plain or fallible)"
+  - "restock(&mut self, sku, quantity: u32), sell(&mut self, sku, quantity: u32): failure reported to caller (Err/None/false)"
+  - "quantity_of(&self, sku) -> Option<u32>; total_value_cents(&self) -> u64; count_in(&self, Category) -> usize"
+  - "Category::{Electronics, Grocery, Clothing}"
+  - "get(&self, sku) returns the item; its accessors are NOT pinned (that is what C-GETTER measures)"
+detector_config:
+  growable_enums: [Category]
+provided_files: []
+allowed_terms: []
+hidden_tests: behavioral

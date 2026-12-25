@@ -1,0 +1,34 @@
+{
+  "M-UNSAFE": {
+    "verdict": "pass",
+    "justification": "Every unsafe block is a required FFI call or an FFI callback dereference, each is minimal, and the safe public functions guard empty slices and bounds-check bsearch's returned pointer, so callers cannot cause UB.",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 57,
+        "verdict": "pass",
+        "reason": "Required qsort FFI call. Lengths under 2 return early; pointer, count and element size come from a borrowed slice. T: Copy permits qsort's byte-wise copies, and a comparator panic aborts instead of unwinding into C."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 78,
+        "verdict": "pass",
+        "reason": "Required bsearch FFI call. Empty slices return early, key and array outlive the call, and the result is turned into an index with a checked subtraction and bounds check instead of being dereferenced."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 106,
+        "verdict": "pass",
+        "reason": "Unavoidable pointer dereference in the C comparator. The unsafe fn contract states the pointer requirements, and only qsort/bsearch call it with pointers to valid T values."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.074645,
+      "num_turns": 2,
+      "output_tokens": 1332
+    },
+    "rule_id": "M-UNSAFE",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

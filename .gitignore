@@ -1,0 +1,11 @@
+.DS_Store
+checker/target/
+target/
+
+# harness
+.cache/
+results/scratch/
+.secrets/
+__pycache__/
+.venv/
+drafts/

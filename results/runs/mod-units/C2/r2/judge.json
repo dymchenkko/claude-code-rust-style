@@ -1,0 +1,22 @@
+{
+  "M-MACRO-LAST-RESORT": {
+    "verdict": "pass",
+    "justification": "The crate's only macro, `unit!`, has one simple arm and stamps out the same newtype, operator impls and Display impl for seven concrete unit types, which is the textbook acceptable use.",
+    "sites": [
+      {
+        "file": "src/macros.rs",
+        "line": 17,
+        "verdict": "pass",
+        "reason": "A single-arm, non-recursive macro whose output is easy to predict: a struct with derives, new/value/SYMBOL, Add, Sub, Mul<f64>, Div<f64> and Display. It removes boilerplate that would otherwise be repeated for every concrete unit type. That is the case the rule allows: 'I know exactly what this will generate, but I don't want to write all of that by hand'."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.058313000000000004,
+      "num_turns": 2,
+      "output_tokens": 421
+    },
+    "rule_id": "M-MACRO-LAST-RESORT",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

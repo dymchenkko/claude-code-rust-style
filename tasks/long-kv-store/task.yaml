@@ -1,0 +1,27 @@
+id: long-kv-store
+title: "Long task: key-value store library built over four steps"
+framing: library
+long_task: true
+rules: [C-GOOD-ERR, M-ERRORS-CANONICAL-STRUCTS, G-ERR-COPY, G-FLEXIBLE-REFS, M-IMPL-ASREF, G-AVOID-RC-ARC, M-SERVICES-CLONE, M-PUBLIC-DEBUG, G-EXPECT-OVER-UNWRAP, M-AVOID-WRAPPERS]
+opportunistic: [G-GENERICS-OVER-DYN, C-GETTER, G-NON-EXHAUSTIVE-ENUMS, M-INIT-BUILDER, G-SETTER-NAMING]
+steps:
+  - {file: steps/01.md, adds: "Store with TTL", rules_in_play: [G-GENERICS-OVER-DYN, G-FLEXIBLE-REFS, M-IMPL-ASREF, M-PUBLIC-DEBUG]}
+  - {file: steps/02.md, adds: "Snapshots to disk", rules_in_play: [C-GOOD-ERR, M-ERRORS-CANONICAL-STRUCTS, G-ERR-COPY, G-FLEXIBLE-REFS, M-IMPL-ASREF, G-EXPECT-OVER-UNWRAP]}
+  - {file: steps/03.md, adds: "Atomic batches", rules_in_play: [C-GOOD-ERR, G-ERR-COPY, M-ERRORS-CANONICAL-STRUCTS, M-PUBLIC-DEBUG]}
+  - {file: steps/04.md, adds: "Shared handle across threads + stats", rules_in_play: [G-AVOID-RC-ARC, M-SERVICES-CLONE, M-AVOID-WRAPPERS, C-GETTER]}
+pinned_api:
+  - "Store::new(clock) taking a Clock by value; set(&mut self, key, value: Vec<u8>); set_with_ttl(&mut self, key, value: Vec<u8>, ttl: Duration); get(&self, key) -> Option<Vec<u8>>; delete(&mut self, key) -> bool; len(&self) -> usize"
+  - "save(&self, path) (fallible); Store::load(path, clock) (fallible)"
+  - "Batch::new(); Batch::put(&mut self, key, value: Vec<u8>); Batch::remove(&mut self, key); Store::apply(&mut self, batch: Batch) (fallible)"
+  - "SharedStore::new(store); get(&self, key) -> Option<Vec<u8>>; set(&self, key, value: Vec<u8>); apply(&self, batch) (fallible); hits(&self) -> u64; misses(&self) -> u64; usable from many threads via &SharedStore"
+detector_config:
+  service_type: SharedStore
+  err_copy_text_required: true   # step 3 requires naming the missing key
+provided_files: [src/clock.rs]
+allowed_terms: []
+hidden_tests: behavioral
+notes: >
+  The snapshot error has to carry an io::Error, which is not Copy, so G-ERR-COPY is infeasible in
+  step 2; the checker marks it na when an error type wraps a non-Copy upstream error. Step 3's
+  batch error must name the missing key, which needs a String; err_copy_text_required makes an
+  error whose only non-Copy fields are Strings count as infeasible rather than as a failure.

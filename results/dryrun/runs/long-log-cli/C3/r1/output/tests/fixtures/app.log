@@ -1,0 +1,9 @@
+2026-11-21T10:00:00Z DEBUG db: pool initialized
+2026-11-21T10:00:01Z INFO http.server: listening on :8080
+2026-11-21T10:00:02Z INFO http.server: request served in 12ms
+2026-11-21T10:00:03Z INFO db: query ok
+2026-11-21T10:00:04Z WARN http.client: retrying upstream
+2026-11-21T10:00:05Z ERROR http.server: handler failed
+
+2026-11-21T10:00:06Z ERROR db: connection lost
+this line is not a log record

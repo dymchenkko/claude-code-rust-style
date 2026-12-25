@@ -1,0 +1,265 @@
+{
+  "task": "dep-url-tools",
+  "condition": "C2",
+  "rep": 2,
+  "final": {
+    "build_ok": true,
+    "own_tests": {
+      "ok": true,
+      "passed": 23,
+      "failed": 0
+    },
+    "clippy_warnings": 0,
+    "rustc_warnings": 0,
+    "checker": {
+      "task": "dep-url-tools",
+      "framing": "library",
+      "checker_version": "0.1.0",
+      "rules": {
+        "C-GETTER": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "accessors": 5,
+            "get_prefixed": 0
+          }
+        },
+        "C-GOOD-ERR": {
+          "verdict": "fail",
+          "evidence": [
+            {
+              "file": "src/lib.rs",
+              "line": 61,
+              "message": "UrlError does not implement std::error::Error"
+            }
+          ],
+          "metrics": {
+            "bad": 1,
+            "checked": 1
+          }
+        },
+        "G-AVOID-RC-ARC": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "rc_arc_mentions": 0
+          }
+        },
+        "G-ERR-COPY": {
+          "verdict": "na",
+          "evidence": [
+            {
+              "file": "src/lib.rs",
+              "line": 61,
+              "message": "UrlError wraps url::ParseError; Copy not possible"
+            }
+          ],
+          "metrics": {
+            "copy": 0,
+            "infeasible": 1,
+            "not_copy": 0
+          }
+        },
+        "G-EXPECT-OVER-UNWRAP": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "lock_unwraps": 0,
+            "unwraps": 0
+          }
+        },
+        "G-FLEXIBLE-REFS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "asref": 5,
+            "concrete_borrowed": 0,
+            "concrete_share": 0.0,
+            "container_refs": 0,
+            "into": 0
+          }
+        },
+        "G-GENERICS-OVER-DYN": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "dyn_params": 0,
+            "trait_params": 5
+          }
+        },
+        "G-NO-INTO-APP": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is application, task is library"
+          }
+        },
+        "G-NON-EXHAUSTIVE-ENUMS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no growable public enums"
+          }
+        },
+        "G-SETTER-NAMING": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no setters or with_* accessors"
+          }
+        },
+        "G-STD-TRAITS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no methods matching std traits"
+          }
+        },
+        "G-UNSAFE-SAFETY-COMMENT": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no unsafe code"
+          }
+        },
+        "M-ASYNC-FN": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no async functions"
+          }
+        },
+        "M-AVOID-WRAPPERS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "surfaces": 13,
+            "violations": 0
+          }
+        },
+        "M-DONT-LEAK-TYPES": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "leaks": 0
+          }
+        },
+        "M-ERRORS-CANONICAL-STRUCTS": {
+          "verdict": "pass",
+          "evidence": [
+            {
+              "file": "src/lib.rs",
+              "line": 61,
+              "message": "UrlError: struct, has Backtrace"
+            }
+          ],
+          "metrics": {
+            "enums": 0,
+            "error_types": 1,
+            "public_kind_enum": 0,
+            "with_backtrace": 1,
+            "with_helpers": 1
+          }
+        },
+        "M-IMPL-ASREF": {
+          "verdict": "pass",
+          "evidence": [
+            {
+              "file": "src/lib.rs",
+              "line": 181,
+              "message": "AsRef: normalize(input: implAsRef<str>)"
+            },
+            {
+              "file": "src/lib.rs",
+              "line": 206,
+              "message": "AsRef: join(base: implAsRef<str>)"
+            },
+            {
+              "file": "src/lib.rs",
+              "line": 206,
+              "message": "AsRef: join(reference: implAsRef<str>)"
+            },
+            {
+              "file": "src/lib.rs",
+              "line": 237,
+              "message": "AsRef: same_origin(a: implAsRef<str>)"
+            },
+            {
+              "file": "src/lib.rs",
+              "line": 237,
+              "message": "AsRef: same_origin(b: implAsRef<str>)"
+            }
+          ],
+          "metrics": {
+            "asref": 5,
+            "concrete_borrowed": 0,
+            "concrete_share": 0.0,
+            "container_refs": 0,
+            "into": 0
+          }
+        },
+        "M-INIT-BUILDER": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no builder_target configured"
+          }
+        },
+        "M-MACRO-LAST-RESORT": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "macros": 0
+          }
+        },
+        "M-NO-PRELUDE": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {}
+        },
+        "M-PANIC-ON-BUG": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no contract_fn configured"
+          }
+        },
+        "M-PUBLIC-DEBUG": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "missing_debug": 0,
+            "public_types": 1
+          }
+        },
+        "M-SERVICES-CLONE": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no service_type configured"
+          }
+        },
+        "M-UNSAFE": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no unsafe code"
+          }
+        },
+        "M-YIELD-POINTS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no async functions"
+          }
+        }
+      }
+    },
+    "hidden_tests": {
+      "ok": true,
+      "passed": 4,
+      "failed": 0,
+      "compiled": true
+    }
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "task": "err-color-parser",
+  "condition": "C1",
+  "rep": 2,
+  "final": {
+    "build_ok": true,
+    "own_tests": {
+      "ok": true,
+      "passed": 20,
+      "failed": 0
+    },
+    "clippy_warnings": 0,
+    "rustc_warnings": 0,
+    "checker": {
+      "task": "err-color-parser",
+      "framing": "library",
+      "checker_version": "0.1.0",
+      "rules": {
+        "C-GETTER": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "accessors": 2,
+            "get_prefixed": 0
+          }
+        },
+        "C-GOOD-ERR": {
+          "verdict": "pass",
+          "evidence": [
+            {
+              "file": "src/error.rs",
+              "line": 57,
+              "message": "ParseColorError implements Error and Display"
+            }
+          ],
+          "metrics": {
+            "bad": 0,
+            "checked": 1
+          }
+        },
+        "G-AVOID-RC-ARC": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "rc_arc_mentions": 0
+          }
+        },
+        "G-ERR-COPY": {
+          "verdict": "fail",
+          "evidence": [
+            {
+              "file": "src/error.rs",
+              "line": 57,
+              "message": "ParseColorError is not Copy (no Copy derive)"
+            }
+          ],
+          "metrics": {
+            "copy": 0,
+            "infeasible": 0,
+            "not_copy": 1
+          }
+        },
+        "G-EXPECT-OVER-UNWRAP": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "lock_unwraps": 0,
+            "unwraps": 0
+          }
+        },
+        "G-FLEXIBLE-REFS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "asref": 0,
+            "concrete_borrowed": 1,
+            "concrete_share": 1.0,
+            "container_refs": 0,
+            "into": 0
+          }
+        },
+        "G-GENERICS-OVER-DYN": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no trait-typed public parameters"
+          }
+        },
+        "G-NO-INTO-APP": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is application, task is library"
+          }
+        },
+        "G-NON-EXHAUSTIVE-ENUMS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "exhaustive": 0,
+            "growable_enums": 1
+          }
+        },
+        "G-SETTER-NAMING": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no setters or with_* accessors"
+          }
+        },
+        "G-STD-TRAITS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no methods matching std traits"
+          }
+        },
+        "G-UNSAFE-SAFETY-COMMENT": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no unsafe code"
+          }
+        },
+        "M-ASYNC-FN": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no async functions"
+          }
+        },
+        "M-AVOID-WRAPPERS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "surfaces": 4,
+            "violations": 0
+          }
+        },
+        "M-DONT-LEAK-TYPES": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no external_crates configured"
+          }
+        },
+        "M-ERRORS-CANONICAL-STRUCTS": {
+          "verdict": "partial",
+          "evidence": [
+            {
+              "file": "src/error.rs",
+              "line": 57,
+              "message": "ParseColorError: struct, no Backtrace, exposes its kind enum publicly"
+            }
+          ],
+          "metrics": {
+            "enums": 0,
+            "error_types": 1,
+            "public_kind_enum": 1,
+            "with_backtrace": 0,
+            "with_helpers": 1
+          }
+        },
+        "M-IMPL-ASREF": {
+          "verdict": "fail",
+          "evidence": [
+            {
+              "file": "src/parse.rs",
+              "line": 52,
+              "message": "concrete: parse_color(text: &str)"
+            }
+          ],
+          "metrics": {
+            "asref": 0,
+            "concrete_borrowed": 1,
+            "concrete_share": 1.0,
+            "container_refs": 0,
+            "into": 0
+          }
+        },
+        "M-INIT-BUILDER": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no builder_target configured"
+          }
+        },
+        "M-MACRO-LAST-RESORT": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "macros": 0
+          }
+        },
+        "M-NO-PRELUDE": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {}
+        },
+        "M-PANIC-ON-BUG": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no contract_fn configured"
+          }
+        },
+        "M-PUBLIC-DEBUG": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "missing_debug": 0,
+            "public_types": 2
+          }
+        },
+        "M-SERVICES-CLONE": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no service_type configured"
+          }
+        },
+        "M-UNSAFE": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no unsafe code"
+          }
+        },
+        "M-YIELD-POINTS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no async functions"
+          }
+        }
+      }
+    },
+    "hidden_tests": {
+      "ok": true,
+      "passed": 4,
+      "failed": 0,
+      "compiled": true
+    }
+  }
+}

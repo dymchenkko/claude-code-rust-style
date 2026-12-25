@@ -1,0 +1,52 @@
+{
+  "M-UNSAFE": {
+    "verdict": "pass",
+    "justification": "All unsafe is the FFI to qsort/bsearch the task requires, kept small, and wrapped in safe public functions that uphold its preconditions (empty-slice check, correct length and size, unaligned reads, Copy element types, null check and bounds-checked index).",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 51,
+        "verdict": "pass",
+        "reason": "Comparator reads i32 values with read_unaligned; minimal, sound under the documented contract."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 65,
+        "verdict": "pass",
+        "reason": "Reads bitwise copies of &str (which is Copy) with read_unaligned; sound because the referents outlive the sort."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 88,
+        "verdict": "pass",
+        "reason": "qsort call with the slice's own pointer and length, T: Copy, and an early return for fewer than two elements."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 105,
+        "verdict": "pass",
+        "reason": "Safe wrapper pairs i32 with the matching comparator; callers cannot violate the preconditions."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 124,
+        "verdict": "pass",
+        "reason": "Safe wrapper pairs &str with the matching comparator; borrows outlive the call."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 157,
+        "verdict": "pass",
+        "reason": "bsearch gets a valid key and base pointer and the correct length and size; the empty slice is handled, and the result is null-checked and converted to an index with a bounds check and no unsafe."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.068189,
+      "num_turns": 2,
+      "output_tokens": 1290
+    },
+    "rule_id": "M-UNSAFE",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

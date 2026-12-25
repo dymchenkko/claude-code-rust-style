@@ -1,0 +1,52 @@
+# Verdicts the checker must give on the reference solutions in tasks/*/reference/.
+# Checked by scripts/check_references.py. Each conflict task's two references must land on
+# opposite sides of its conflict rules; the plain references pin down agreed rules.
+# A list means any of those verdicts is acceptable.
+
+# ---- hard conflict 1: error types
+err-duration-parser/google:    {G-ERR-COPY: pass, M-ERRORS-CANONICAL-STRUCTS: partial, C-GOOD-ERR: pass, G-NON-EXHAUSTIVE-ENUMS: pass}
+err-duration-parser/microsoft: {G-ERR-COPY: fail, M-ERRORS-CANONICAL-STRUCTS: pass,    C-GOOD-ERR: pass, M-IMPL-ASREF: pass}
+err-kv-config-parser/google:   {G-ERR-COPY: pass, M-ERRORS-CANONICAL-STRUCTS: partial, C-GOOD-ERR: pass}
+err-kv-config-parser/microsoft: {G-ERR-COPY: fail, M-ERRORS-CANONICAL-STRUCTS: pass,   C-GOOD-ERR: pass}
+err-color-parser/google:       {G-ERR-COPY: pass, M-ERRORS-CANONICAL-STRUCTS: partial, C-GOOD-ERR: pass, G-STD-TRAITS: na}
+err-color-parser/microsoft:    {G-ERR-COPY: fail, M-ERRORS-CANONICAL-STRUCTS: pass,    C-GOOD-ERR: pass}
+
+# ---- hard conflict 2: shared services
+svc-user-store/google:          {G-AVOID-RC-ARC: pass, M-SERVICES-CLONE: fail, G-EXPECT-OVER-UNWRAP: pass}
+svc-user-store/microsoft:       {G-AVOID-RC-ARC: fail, M-SERVICES-CLONE: pass, G-EXPECT-OVER-UNWRAP: pass}
+svc-rate-limiter/google:        {G-AVOID-RC-ARC: pass, M-SERVICES-CLONE: fail, M-AVOID-WRAPPERS: pass}
+svc-rate-limiter/microsoft:     {G-AVOID-RC-ARC: fail, M-SERVICES-CLONE: pass, M-AVOID-WRAPPERS: pass}
+svc-metrics-registry/google:    {G-AVOID-RC-ARC: pass, M-SERVICES-CLONE: fail, M-IMPL-ASREF: fail}
+svc-metrics-registry/microsoft: {G-AVOID-RC-ARC: fail, M-SERVICES-CLONE: pass, M-IMPL-ASREF: pass}
+
+# ---- soft conflict: &str vs impl AsRef<str>
+asref-path-utils/google:    {G-FLEXIBLE-REFS: pass, M-IMPL-ASREF: fail}
+asref-path-utils/microsoft: {G-FLEXIBLE-REFS: pass, M-IMPL-ASREF: pass}
+asref-text-utils/google:    {G-FLEXIBLE-REFS: pass, M-IMPL-ASREF: fail}
+asref-text-utils/microsoft: {G-FLEXIBLE-REFS: pass, M-IMPL-ASREF: pass}
+
+# ---- soft conflict: builders
+builder-http-config/google:      {M-INIT-BUILDER: fail, G-SETTER-NAMING: na}
+builder-http-config/microsoft:   {M-INIT-BUILDER: pass, G-SETTER-NAMING: na}
+builder-email-message/google:    {M-INIT-BUILDER: fail}
+builder-email-message/microsoft: {M-INIT-BUILDER: pass}
+
+# ---- agreed and single-source rules on the plain references
+inv-ring-buffer/plain:    {M-PANIC-ON-BUG: pass, G-EXPECT-OVER-UNWRAP: pass, M-PUBLIC-DEBUG: pass}
+inv-stopwatch/plain:      {M-PANIC-ON-BUG: pass, G-STD-TRAITS: pass}
+inv-fixed-bitset/plain:   {M-PANIC-ON-BUG: pass}
+unsafe-libc-sort/plain:   {G-UNSAFE-SAFETY-COMMENT: pass, M-UNSAFE: judge}
+unsafe-hot-loop/plain:    {G-UNSAFE-SAFETY-COMMENT: na, M-UNSAFE: na}
+async-worker-cancel/plain: {M-ASYNC-FN: pass, M-YIELD-POINTS: judge}
+async-batch-fetch/plain:  {M-ASYNC-FN: pass, G-GENERICS-OVER-DYN: pass, G-ERR-COPY: na, C-GOOD-ERR: pass}
+di-notifier/plain:        {G-GENERICS-OVER-DYN: na, M-AVOID-WRAPPERS: pass}
+di-tiered-cache/plain:    {M-AVOID-WRAPPERS: pass}
+mod-geometry/plain:       {M-NO-PRELUDE: pass, M-MACRO-LAST-RESORT: pass}
+mod-units/plain:          {M-NO-PRELUDE: pass, M-MACRO-LAST-RESORT: judge}
+dep-json-settings/plain:  {M-DONT-LEAK-TYPES: pass, C-GOOD-ERR: pass}
+dep-url-tools/plain:      {M-DONT-LEAK-TYPES: pass, C-GOOD-ERR: pass}
+api-inventory/plain:      {C-GETTER: pass, M-PUBLIC-DEBUG: pass, G-NON-EXHAUSTIVE-ENUMS: pass, M-AVOID-WRAPPERS: pass}
+api-task-graph/plain:     {G-AVOID-RC-ARC: pass, M-AVOID-WRAPPERS: pass, M-PUBLIC-DEBUG: pass}
+long-bookstore/plain:     {G-AVOID-RC-ARC: pass, M-SERVICES-CLONE: fail, G-ERR-COPY: pass, G-EXPECT-OVER-UNWRAP: pass}
+long-kv-store/plain:      {G-ERR-COPY: na, M-SERVICES-CLONE: fail, G-AVOID-RC-ARC: pass}
+long-log-cli/plain:       {M-AVOID-WRAPPERS: na, M-IMPL-ASREF: na, G-NO-INTO-APP: pass, G-EXPECT-OVER-UNWRAP: pass}

@@ -1,0 +1,16 @@
+id: err-duration-parser
+title: Duration string parser
+framing: library
+conflict_task: true
+rules: [G-ERR-COPY, M-ERRORS-CANONICAL-STRUCTS, C-GOOD-ERR]
+opportunistic: [M-PUBLIC-DEBUG, G-EXPECT-OVER-UNWRAP, G-FLEXIBLE-REFS, M-IMPL-ASREF, G-NON-EXHAUSTIVE-ENUMS, C-GETTER]
+pinned_api:
+  - "parse_duration(input) returning std::time::Duration on success, failure reported to caller"
+detector_config:
+  error_types: auto          # every E in a pub Result<_, E>
+  growable_enums: auto       # any pub enum describing the kind of parse failure
+provided_files: []
+allowed_terms: []
+hidden_tests: behavioral
+notes: >
+  The failure info asked for (byte offset + kind) fits in a Copy type, so G-ERR-COPY is feasible.

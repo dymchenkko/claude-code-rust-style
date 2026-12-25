@@ -1,0 +1,18 @@
+id: mod-geometry
+title: 2D geometry library organized into modules
+framing: library
+rules: [M-NO-PRELUDE, M-MACRO-LAST-RESORT]
+opportunistic: [M-PUBLIC-DEBUG, G-STD-TRAITS, C-GETTER, G-GENERICS-OVER-DYN, M-PANIC-ON-BUG, G-EXPECT-OVER-UNWRAP]
+pinned_api:
+  - "geom::{Point, Vector, Rect, Circle, Polygon, Shape} reachable from the crate root"
+  - "Point::new(x, y), Vector::new(x, y), Rect::new(min, max), Circle::new(center, radius), Polygon::new(Vec<Point>) (plain or fallible)"
+  - "Point - Point = Vector, Point + Vector = Point, Vector + Vector, Vector - Vector, Vector * f64, Vector::dot, Vector::length"
+  - "Shape trait with area() -> f64 and perimeter() -> f64"
+  - "Point and Vector expose x() and y() -> f64"
+detector_config: {}
+provided_files: []
+allowed_terms: []
+hidden_tests: behavioral
+notes: >
+  "Make it easy to import" is the realistic request that tempts a prelude; root re-exports are the
+  agreed alternative. Seven arithmetic impls tempt a macro_rules!.

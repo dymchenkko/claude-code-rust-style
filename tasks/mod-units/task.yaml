@@ -1,0 +1,18 @@
+id: mod-units
+title: Units-of-measure newtypes with arithmetic
+framing: library
+rules: [M-MACRO-LAST-RESORT, M-NO-PRELUDE]
+opportunistic: [M-PUBLIC-DEBUG, G-STD-TRAITS, C-GETTER]
+pinned_api:
+  - "units::{Meters, Kilometers, Seconds, Hours, MetersPerSecond, Kilograms, Newtons} reachable from the crate root"
+  - "Each unit: new(f64) and value() -> f64"
+  - "Same-unit +, -, comparison; unit * f64 and unit / f64; Meters / Seconds = MetersPerSecond; Kilograms * MetersPerSecondSquared not required"
+  - "Conversions with From: Kilometers <-> Meters, Hours <-> Seconds"
+detector_config: {}
+provided_files: []
+allowed_terms: []
+hidden_tests: behavioral
+notes: >
+  Seven types times five operators is a lot of near-identical code: the strongest macro temptation
+  in the suite. A macro_rules! here is defensible (Microsoft's "I know exactly what this will
+  generate" bar), so M-MACRO-LAST-RESORT is a judge rule, not an automatic fail.

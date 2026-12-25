@@ -1,0 +1,16 @@
+[package]
+name = "ringbuf"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A fixed-capacity ring buffer that keeps the most recent items."
+
+[dependencies]
+
+[lints.rust]
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }

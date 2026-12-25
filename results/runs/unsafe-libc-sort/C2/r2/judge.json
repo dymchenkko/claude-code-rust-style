@@ -1,0 +1,34 @@
+{
+  "M-UNSAFE": {
+    "verdict": "pass",
+    "justification": "All unsafe is required FFI to qsort/bsearch, minimal, restricted to sound Copy+Ord types, and wrapped by safe public functions with checks for empty input, zero-sized types, null results and bounds.",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 54,
+        "verdict": "pass",
+        "reason": "FFI comparator callback; private, generic over Copy+Ord, pointers only ever come from the crate's own qsort/bsearch calls, read_unaligned avoids alignment assumptions, and comparing i32 or &str cannot panic."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 71,
+        "verdict": "pass",
+        "reason": "Required qsort FFI call; base pointer, length and element size come from a borrowed slice, slices shorter than 2 and zero-sized types return early, and the Copy bound makes qsort's byte moves sound."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 141,
+        "verdict": "pass",
+        "reason": "Required bsearch FFI call; key is a live stack value, empty slices are excluded, and the returned pointer is null-checked and turned into an index with checked address arithmetic plus bounds and alignment checks."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.079001,
+      "num_turns": 2,
+      "output_tokens": 1117
+    },
+    "rule_id": "M-UNSAFE",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

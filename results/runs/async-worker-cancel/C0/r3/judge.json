@@ -1,0 +1,22 @@
+{
+  "M-YIELD-POINTS": {
+    "verdict": "pass",
+    "justification": "The CPU-bound digest work runs inside spawn_blocking closures, and the async function only awaits the JoinHandles, so the async executor threads are never blocked.",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 72,
+        "verdict": "pass",
+        "reason": "This loop is inside a tokio::task::spawn_blocking closure, so it runs on the blocking thread pool and not on the async executor. The async side only awaits the handles (line 91)."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.060701,
+      "num_turns": 2,
+      "output_tokens": 242
+    },
+    "rule_id": "M-YIELD-POINTS",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

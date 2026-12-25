@@ -1,0 +1,228 @@
+{
+  "task": "builder-http-config",
+  "condition": "C1",
+  "rep": 1,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "effort": null,
+  "attempt": 1,
+  "started": "2026-11-27T10:18:33+00:00",
+  "steps": [
+    {
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_s": 83.8,
+      "init": {
+        "claude_code_version": "2.1.332",
+        "model": "claude-opus-5-5",
+        "cwd": "/private/var/folders/ft/y12xrjl55zg9mtnz1z419wv40000gn/T/rsa-sandbox/builder-http-config-C1-r1/work",
+        "permissionMode": "bypassPermissions",
+        "tools": [
+          "Task",
+          "Bash",
+          "CronCreate",
+          "CronDelete",
+          "CronList",
+          "DesignSync",
+          "Edit",
+          "EnterWorktree",
+          "ExitWorktree",
+          "ListAgents",
+          "Monitor",
+          "NotebookEdit",
+          "PushNotification",
+          "Read",
+          "RemoteTrigger",
+          "ReportFindings",
+          "ScheduleWakeup",
+          "SendMessage",
+          "Skill",
+          "TaskStop",
+          "ToolSearch",
+          "WebFetch",
+          "WebSearch",
+          "Workflow",
+          "Write"
+        ],
+        "mcp_servers": [],
+        "plugins": [
+          {
+            "name": "cc-plugin-agents-md",
+            "path": "builtin",
+            "source": "cc-plugin-agents-md@builtin"
+          },
+          {
+            "name": "cc-plugin-telemetry",
+            "path": "builtin",
+            "source": "cc-plugin-telemetry@builtin"
+          },
+          {
+            "name": "cc-plugin-privacy",
+            "path": "builtin",
+            "source": "cc-plugin-privacy@builtin"
+          },
+          {
+            "name": "cc-plugin-plugin-authoring",
+            "path": "builtin",
+            "source": "cc-plugin-plugin-authoring@builtin"
+          }
+        ],
+        "skills": [
+          "deep-research",
+          "design",
+          "design-sync",
+          "dataviz",
+          "update-config",
+          "verify",
+          "debug",
+          "code-review",
+          "simplify",
+          "batch",
+          "fewer-permission-prompts",
+          "doctor",
+          "loop",
+          "schedule",
+          "claude-api",
+          "workflow-authoring",
+          "run",
+          "run-skill-generator",
+          "plugin-authoring"
+        ],
+        "slash_commands": [
+          "deep-research",
+          "design",
+          "design-sync",
+          "dataviz",
+          "update-config",
+          "verify",
+          "debug",
+          "code-review",
+          "simplify",
+          "batch",
+          "fewer-permission-prompts",
+          "doctor",
+          "loop",
+          "schedule",
+          "claude-api",
+          "workflow-authoring",
+          "run",
+          "run-skill-generator",
+          "plugin-authoring",
+          "agents",
+          "auto-mode-setup",
+          "autocompact",
+          "clear",
+          "color",
+          "compact",
+          "config",
+          "output-style",
+          "context",
+          "effort",
+          "fast",
+          "focus",
+          "heapdump",
+          "init",
+          "mcp",
+          "model",
+          "__remote-workflow",
+          "workflow-launch-exec",
+          "reload-plugins",
+          "reload-skills",
+          "rename",
+          "security-review",
+          "usage",
+          "insights",
+          "recap",
+          "goal",
+          "design-consent",
+          "design-revoke",
+          "list-agents",
+          "team-onboarding"
+        ],
+        "agents": [
+          "claude",
+          "Explore",
+          "general-purpose",
+          "Plan",
+          "statusline-setup"
+        ],
+        "memory_paths": {
+          "auto": "/var/folders/ft/y12xrjl55zg9mtnz1z419wv40000gn/T/rsa-sandbox/builder-http-config-C1-r1/claude-config/projects/-private-var-folders-ft-y12xrjl55zg9mtnz1z419wv40000gn-T-rsa-sandbox-builder-http-config-C1-r1-work/memory/"
+        },
+        "output_style": "default"
+      },
+      "tool_uses": {
+        "Bash": 2
+      },
+      "result": {
+        "subtype": "success",
+        "is_error": true,
+        "num_turns": 3,
+        "duration_ms": 69820,
+        "duration_api_ms": 64194,
+        "total_cost_usd": 0.22306580000000004,
+        "usage": {
+          "input_tokens": 4,
+          "cache_creation_input_tokens": 7063,
+          "cache_read_input_tokens": 30129,
+          "output_tokens": 8026,
+          "output_tokens_details": {
+            "thinking_tokens": 707
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 7063,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 7884,
+              "cache_read_input_tokens": 18408,
+              "cache_creation_input_tokens": 376,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 376
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 4,
+            "outputTokens": 8026,
+            "cacheReadInputTokens": 30129,
+            "cacheCreationInputTokens": 7063,
+            "webSearchRequests": 0,
+            "costUSD": 0.22306580000000004,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 707,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 7063,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "terminal_reason": "api_error",
+        "session_id": "174b6e73-aef3-4dff-8ebc-bf4ef6e329a2",
+        "permission_denials": [],
+        "api_error_status": 429,
+        "result_text": "You've hit your 5-hour limit \u00b7 resets 3:20pm (Europe/Warsaw)"
+      }
+    }
+  ],
+  "infra_failure": {
+    "step": 1,
+    "kind": "limit"
+  }
+}

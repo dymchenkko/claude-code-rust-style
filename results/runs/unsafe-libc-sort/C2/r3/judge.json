@@ -1,0 +1,58 @@
+{
+  "M-UNSAFE": {
+    "verdict": "pass",
+    "justification": "All seven unsafe sites are needed because the task requires calling C's qsort and bsearch. Each one is small and sits behind a safe public function that checks for empty slices, passes the right length and element size, and uses a non-unwinding comparator. The index that bsearch returns is converted and checked using safe code only.",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 49,
+        "verdict": "pass",
+        "reason": "A private C comparator reads the i32 that qsort/bsearch point to. It is only passed to C calls that point at valid i32 data, and the region is minimal."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 51,
+        "verdict": "pass",
+        "reason": "Same as line 49, for the second pointer."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 64,
+        "verdict": "pass",
+        "reason": "A private comparator reads a Copy &str element. It is only used by sort_strs on a valid &str buffer."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 66,
+        "verdict": "pass",
+        "reason": "Same as line 64, for the second pointer."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 89,
+        "verdict": "pass",
+        "reason": "The qsort call is required by the task. The pointer is non-dangling because slices shorter than 2 are rejected first, the length and size are correct, the comparator is the matching i32 one and does not panic, and i32 is safe to move bytewise."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 129,
+        "verdict": "pass",
+        "reason": "The bsearch call is required by the task. The key is on the stack, empty slices return early, and the result is null-checked. It is turned into an index with checked address arithmetic and confirmed with a bounds-checked get."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 174,
+        "verdict": "pass",
+        "reason": "The qsort call on &str elements uses the correct element size and the matching comparator. Bytewise moves of Copy fat pointers just reorder the elements, so this is sound."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.077093,
+      "num_turns": 2,
+      "output_tokens": 796
+    },
+    "rule_id": "M-UNSAFE",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

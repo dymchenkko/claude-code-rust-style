@@ -1,0 +1,14 @@
+id: inv-fixed-bitset
+title: Fixed-size bit set
+framing: library
+rules: [M-PANIC-ON-BUG, G-EXPECT-OVER-UNWRAP]
+opportunistic: [M-PUBLIC-DEBUG, C-GOOD-ERR]
+pinned_api:
+  - "BitSet::new(len: usize) (plain or fallible form)"
+  - "insert(&mut self, i), remove(&mut self, i), contains(&self, i) (each plain or fallible); count(&self) -> usize; len(&self) -> usize"
+detector_config:
+  contract_fn: "BitSet::insert"
+  violation: "i >= len (same for remove/contains)"
+provided_files: []
+allowed_terms: []
+hidden_tests: behavioral

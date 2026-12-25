@@ -1,0 +1,40 @@
+{
+  "M-UNSAFE": {
+    "justification": "All unsafe is required by the task's FFI calls, is minimal, and the safe public API guards against empty slices, uses correct lengths and sizes, requires Copy for qsort's moves, and verifies bsearch results without further unsafe.",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 37,
+        "verdict": "pass",
+        "reason": "Minimal dereference inside a private C comparator; only called by qsort/bsearch with valid element or key pointers."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 39,
+        "verdict": "pass",
+        "reason": "Same as line 37 for the second argument; needed for the FFI comparator."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 65,
+        "verdict": "pass",
+        "reason": "FFI qsort call; the private helper returns early for len < 2, passes the correct length and size, holds &mut, requires T: Copy, and is only used with non-panicking Ord types."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 134,
+        "verdict": "pass",
+        "reason": "FFI bsearch call; empty slices are rejected first, the key pointer is valid, and the result is turned into an index with checked subtraction, a bounds-checked get and an equality check."
+      }
+    ],
+    "verdict": "pass",
+    "usage": {
+      "total_cost_usd_estimate": 0.083985,
+      "num_turns": 2,
+      "output_tokens": 1235
+    },
+    "rule_id": "M-UNSAFE",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

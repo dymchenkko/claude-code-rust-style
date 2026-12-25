@@ -1,0 +1,13 @@
+[package]
+name = "stopwatch"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+# Enables `Stopwatch::new_mocked` and `MockClock` for deterministic tests.
+test-util = []
+
+[dependencies]
+
+[dev-dependencies]
+stopwatch = { path = ".", features = ["test-util"] }

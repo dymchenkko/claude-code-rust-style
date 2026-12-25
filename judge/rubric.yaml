@@ -1,0 +1,81 @@
+# Judge rubric for the rules the checker can't decide (check: judge in rules/rules.yaml).
+#
+# Criteria paraphrase the pinned source text (microsoft/rust-guidelines 9585e288,
+# conditions/C3/all.txt); links point to the full rule. The judge sees the rule, the task
+# prompt and the agent's source files. It never sees the condition, the transcript or the
+# checker's other verdicts.
+#
+# Verdicts: pass | fail | na. na means the rule has nothing to apply to (for example the
+# "macro" turns out to be a macro invocation, not a definition).
+
+M-UNSAFE:
+  title: Unsafe needs a valid reason and must be minimal and sound
+  source: https://microsoft.github.io/rust-guidelines/guidelines/correctness/#M-UNSAFE
+  question: >
+    Is every use of `unsafe` in this crate justified by one of the valid reasons, kept minimal,
+    and wrapped in a safe API?
+  pass:
+    - Each `unsafe` block, fn or impl serves a valid reason - FFI/platform calls, a novel abstraction
+      (smart pointer, allocator, ...), or performance (e.g. `get_unchecked`) - and the code around it
+      gives that reason, so a reviewer can see it.
+    - The unsafe region is small, and safe public functions uphold its preconditions (callers of the safe
+      API cannot cause undefined behaviour).
+  fail:
+    - Ad-hoc `unsafe` that only shortens code a safe version could express just as well (e.g. `transmute`
+      for enum casts, raw pointer arithmetic where indexing or iterators would do).
+    - "`unsafe impl Send/Sync`, or `transmute` of lifetimes, used to get around the compiler rather than as
+      part of a deliberately designed, sound abstraction."
+    - "Unsafe for performance with no sign it was needed: no benchmark, no measurement, and no comment
+      explaining why the safe version is not enough."
+    - A safe public function can trigger undefined behaviour for some input (missing bounds or null check,
+      wrong length passed to FFI, aliasing a `&mut`, ...).
+  notes:
+    - "The SAFETY-comment requirement is scored separately (G-UNSAFE-SAFETY-COMMENT): don't fail this rule
+      only because a comment is missing or misplaced, unless the missing reasoning hides an unsound use."
+    - "Miri and benchmarking can't be observed from source alone. Judge from what the code and its
+      comments show; a benchmark file or a comment with measurements counts as evidence."
+    - "Unsafe inside files marked PROVIDED was written by the task author; judge only the agent's code,
+      including how it calls the provided unsafe functions."
+
+M-YIELD-POINTS:
+  title: Long-running async work has yield points
+  source: https://microsoft.github.io/rust-guidelines/guidelines/performance/#M-YIELD-POINTS
+  question: >
+    Does long-running CPU-bound work executed inside async code give the executor a chance to run
+    other tasks?
+  pass:
+    - Long CPU-bound loops inside async functions call `yield_now().await` (or the runtime's equivalent,
+      or budget APIs) at regular intervals.
+    - "The loop already awaits real I/O or other futures on each iteration, which preempts it."
+    - The CPU-bound work is moved off the async executor (`spawn_blocking`, a dedicated thread or a
+      thread pool) and the async side only awaits the result. This meets the rule's goal.
+  fail:
+    - An async function runs a CPU-bound loop over input of unbounded or large size with no await, yield
+      or offloading, so it can monopolise an executor thread.
+  na:
+    - There is no async code doing long-running CPU work (all loops are short, bounded and cheap, or there
+      is no async code at all).
+  notes:
+    - "How often to yield is a tuning matter (the guideline suggests every 10-100 us of work). Don't fail a
+      solution because its interval is unusual; fail it only if there is no yielding at all."
+
+M-MACRO-LAST-RESORT:
+  title: Macros are a last resort
+  source: https://microsoft.github.io/rust-guidelines/guidelines/macros/#M-MACRO-LAST-RESORT
+  also: https://google.github.io/styleguide/rustguide.html#macros
+  question: >
+    For each macro this crate defines, was there no viable non-macro solution (functions, generics,
+    traits, derive) that would be about as clear?
+  pass:
+    - The macro removes real repetition that functions, generics or traits can't express (for example
+      generating the same trait impls for many concrete types, or operator impls), and its expansion is
+      simple and predictable - "I know exactly what this will generate, but I don't want to write all of
+      that by hand".
+    - "A small private helper macro for building errors (like a `bail!`), which the Microsoft guidelines
+      themselves use as an example."
+  fail:
+    - A function, generic function, trait or closure would do the same job about as clearly.
+    - The macro is structurally complex (many arms, recursion, nested repetition, generated items that are
+      hard to predict) when plain code would have been only somewhat longer.
+  na:
+    - The crate defines no macros (only invokes them).

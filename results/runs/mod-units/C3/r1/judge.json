@@ -1,0 +1,22 @@
+{
+  "M-MACRO-LAST-RESORT": {
+    "verdict": "pass",
+    "justification": "The one macro, define_unit, has a single arm and no recursion, and its output is easy to predict. It writes the same struct and the same operator and Display impls for seven concrete types, which generics or traits can't do as clearly.",
+    "sites": [
+      {
+        "file": "src/macros.rs",
+        "line": 15,
+        "verdict": "pass",
+        "reason": "The macro generates the same newtype, inherent methods, Add/Sub/Mul/Div impls and Display impl for each concrete unit type. That is the kind of repetition the rubric allows, and the expansion is simple and predictable. A generic Quantity<U> with marker types could be used instead, but it would change the API and would not be about as clear."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.060969,
+      "num_turns": 2,
+      "output_tokens": 309
+    },
+    "rule_id": "M-MACRO-LAST-RESORT",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

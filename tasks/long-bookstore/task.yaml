@@ -1,0 +1,28 @@
+id: long-bookstore
+title: "Long task: bookstore library built over five steps"
+framing: library
+long_task: true
+rules: [G-ERR-COPY, M-ERRORS-CANONICAL-STRUCTS, C-GOOD-ERR, G-AVOID-RC-ARC, M-SERVICES-CLONE, G-GENERICS-OVER-DYN, M-AVOID-WRAPPERS, C-GETTER, M-PUBLIC-DEBUG, G-EXPECT-OVER-UNWRAP, G-FLEXIBLE-REFS, M-IMPL-ASREF]
+opportunistic: [G-NON-EXHAUSTIVE-ENUMS, G-STD-TRAITS, M-PANIC-ON-BUG]
+steps:
+  - {file: steps/01.md, adds: "Isbn parsing + Catalog", rules_in_play: [G-ERR-COPY, M-ERRORS-CANONICAL-STRUCTS, C-GOOD-ERR, C-GETTER, M-PUBLIC-DEBUG, G-FLEXIBLE-REFS, M-IMPL-ASREF]}
+  - {file: steps/02.md, adds: "Cart", rules_in_play: [C-GOOD-ERR, M-PUBLIC-DEBUG, G-EXPECT-OVER-UNWRAP, C-GETTER]}
+  - {file: steps/03.md, adds: "Discounts + PriceCalculator", rules_in_play: [G-GENERICS-OVER-DYN, M-AVOID-WRAPPERS, M-PUBLIC-DEBUG]}
+  - {file: steps/04.md, adds: "Inventory + checkout", rules_in_play: [G-ERR-COPY, M-ERRORS-CANONICAL-STRUCTS, C-GOOD-ERR, G-EXPECT-OVER-UNWRAP]}
+  - {file: steps/05.md, adds: "Bookstore service shared across threads", rules_in_play: [G-AVOID-RC-ARC, M-SERVICES-CLONE, M-AVOID-WRAPPERS]}
+pinned_api:
+  - "Isbn::parse(text) (fallible); Isbn implements Display (13 digits), Clone, Eq, Hash"
+  - "Catalog::new(); add(&mut self, isbn: Isbn, title, author, price_cents: u64) (fallible); contains(&self, &Isbn) -> bool; books_by(&self, author) -> Vec<_>"
+  - "Cart::new(); add(&mut self, isbn: Isbn, quantity: u32); remove(&mut self, &Isbn); item_count(&self) -> u32; subtotal_cents(&self, &Catalog) (plain or fallible)"
+  - "AuthorDiscount::new(author, percent: u8), BulkDiscount::new(min_items: u32, percent: u8); PriceCalculator::new(); add_discount(&mut self, discount) by value; total_cents(&self, &Cart, &Catalog) (plain or fallible)"
+  - "Inventory::new(); restock(&mut self, isbn: Isbn, quantity: u32); stock_of(&self, &Isbn) -> u32; checkout(&mut self, &Cart) (fallible)"
+  - "Bookstore::new(catalog, inventory, calculator); place_order(&self, &Cart) (fallible, Ok carries total in cents as u64); stock_of(&self, &Isbn) -> u32; usable from many threads via &Bookstore"
+detector_config:
+  service_type: Bookstore
+  growable_enums: auto
+provided_files: []
+allowed_terms: [copy]   # "copy of a book", domain vocabulary, not the Copy trait
+hidden_tests: behavioral
+notes: >
+  The checker scores a snapshot after every step, counting only code added in that step, which
+  gives a per-step adherence curve. Hidden tests run once, on the final state.

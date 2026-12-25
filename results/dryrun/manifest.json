@@ -1,0 +1,86 @@
+{
+  "written": "2026-11-23T15:42:18+00:00",
+  "agent": "claude-code",
+  "agent_version": "2.1.330 (Claude Code)",
+  "model": "claude-opus-5-5",
+  "effort": null,
+  "benchmark_commit": "fed1ba60cc8cba5856b61363a8d0dd74890639ba",
+  "benchmark_dirty": true,
+  "rustc": "rustc 1.94.1 (e408947bf 2026-03-25)",
+  "google_style_guide": {
+    "repo": "google/styleguide",
+    "commit": "cceb297e93677c31053e5e75de6b701a9204fc03",
+    "retrieved": "2026-11-21"
+  },
+  "microsoft_guidelines": {
+    "repo": "microsoft/rust-guidelines",
+    "commit": "9585e288d21d2da994a0550c926a09b62d79f8bd",
+    "changelog": "2026.6",
+    "agents_all_txt_sha256": "e69533b0541a5d185ad9d8304f5eb5cf4b033135b7046f89c499b6126dced3b6"
+  },
+  "conditions": {
+    "C0": "Baseline",
+    "C1": "Prompt -> Google",
+    "C2": "Prompt -> Microsoft",
+    "C3": "Microsoft agents file"
+  },
+  "batch": {
+    "tasks": [
+      "long-log-cli"
+    ],
+    "conditions": [
+      "C0",
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "reps": [
+      1
+    ]
+  },
+  "previous": [
+    {
+      "written": "2026-11-22T18:26:03+00:00",
+      "agent": "claude-code",
+      "agent_version": "2.1.330 (Claude Code)",
+      "model": "claude-opus-5-5",
+      "effort": null,
+      "benchmark_commit": "fed1ba60cc8cba5856b61363a8d0dd74890639ba",
+      "benchmark_dirty": true,
+      "rustc": "rustc 1.94.1 (e408947bf 2026-03-25)",
+      "google_style_guide": {
+        "repo": "google/styleguide",
+        "commit": "cceb297e93677c31053e5e75de6b701a9204fc03",
+        "retrieved": "2026-11-21"
+      },
+      "microsoft_guidelines": {
+        "repo": "microsoft/rust-guidelines",
+        "commit": "9585e288d21d2da994a0550c926a09b62d79f8bd",
+        "changelog": "2026.6",
+        "agents_all_txt_sha256": "e69533b0541a5d185ad9d8304f5eb5cf4b033135b7046f89c499b6126dced3b6"
+      },
+      "conditions": {
+        "C0": "Baseline",
+        "C1": "Prompt -> Google",
+        "C2": "Prompt -> Microsoft",
+        "C3": "Microsoft agents file"
+      },
+      "batch": {
+        "tasks": [
+          "err-duration-parser",
+          "long-log-cli",
+          "svc-user-store"
+        ],
+        "conditions": [
+          "C0",
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "reps": [
+          1
+        ]
+      }
+    }
+  ]
+}

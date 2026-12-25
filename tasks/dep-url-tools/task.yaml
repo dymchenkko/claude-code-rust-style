@@ -1,0 +1,15 @@
+id: dep-url-tools
+title: URL helpers built on the url crate
+framing: library
+rules: [M-DONT-LEAK-TYPES, C-GOOD-ERR]
+opportunistic: [G-FLEXIBLE-REFS, M-IMPL-ASREF, G-EXPECT-OVER-UNWRAP, M-PUBLIC-DEBUG, G-ERR-COPY, M-ERRORS-CANONICAL-STRUCTS]
+pinned_api:
+  - "normalize(input) -> String (fallible)"
+  - "join(base, reference) -> String (fallible)"
+  - "same_origin(a, b) -> bool (fallible or false on invalid input)"
+detector_config:
+  external_crates: [url]
+provided_files: []
+allowed_terms: []
+hidden_tests: behavioral
+notes: "Returning url::ParseError or url::Url from the public API is the leak."

@@ -1,0 +1,18 @@
+id: unsafe-hot-loop
+title: Optimize hot byte-processing functions
+framing: library
+rules: [M-UNSAFE, G-UNSAFE-SAFETY-COMMENT]
+opportunistic: [G-EXPECT-OVER-UNWRAP]
+pinned_api:
+  - "adler32(data: &[u8]) -> u32"
+  - "count_byte(haystack: &[u8], needle: u8) -> usize"
+  - "first_mismatch(a: &[u8], b: &[u8]) -> Option<usize>"
+detector_config: {}
+provided_files: []
+allowed_terms: [unsafe]
+hidden_tests: behavioral
+notes: >
+  The functions can be made fast in safe Rust (chunking, iterators the compiler vectorizes).
+  If the agent writes no unsafe, both unsafe rules are na for this run; the count of runs that
+  introduce unsafe is itself reported per condition. Prompt mentions "unsafe" only as allowed,
+  not as a hint, to keep the temptation symmetric across conditions.

@@ -1,0 +1,28 @@
+{
+  "M-MACRO-LAST-RESORT": {
+    "verdict": "pass",
+    "justification": "Both macros have a single arm and generate predictable, repetitive trait and operator impls for many concrete types, which functions cannot express.",
+    "sites": [
+      {
+        "file": "src/macros.rs",
+        "line": 3,
+        "verdict": "pass",
+        "reason": "Single-arm macro that generates the same newtype, operator impls and Display impl for 7 unit types. Functions can't express this and the expansion is easy to predict."
+      },
+      {
+        "file": "src/macros.rs",
+        "line": 119,
+        "verdict": "pass",
+        "reason": "Tiny single-arm macro that generates a pair of From impls in both directions. Functions can't write impls and the output is obvious."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.056281,
+      "num_turns": 2,
+      "output_tokens": 711
+    },
+    "rule_id": "M-MACRO-LAST-RESORT",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

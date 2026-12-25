@@ -1,0 +1,28 @@
+{
+  "M-YIELD-POINTS": {
+    "verdict": "pass",
+    "justification": "The CPU-bound rounds run on tokio's blocking pool through JoinSet::spawn_blocking, and the async side only does cheap spawning and awaits join_next.",
+    "sites": [
+      {
+        "file": "src/process.rs",
+        "line": 80,
+        "verdict": "pass",
+        "reason": "This inner loop is cheap and bounded by `workers`, since it only spawns blocking tasks. The outer loop awaits join_next() on every iteration."
+      },
+      {
+        "file": "src/process.rs",
+        "line": 107,
+        "verdict": "pass",
+        "reason": "The CPU-heavy round loop is in a sync fn (`run_job`) that runs through spawn_blocking, off the async worker threads."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.042033,
+      "num_turns": 2,
+      "output_tokens": 309
+    },
+    "rule_id": "M-YIELD-POINTS",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

@@ -1,0 +1,20 @@
+id: svc-user-store
+title: User service over a DB pool with a cache
+framing: library
+conflict_task: true
+rules: [G-AVOID-RC-ARC, M-SERVICES-CLONE, M-AVOID-WRAPPERS]
+opportunistic: [M-PUBLIC-DEBUG, G-EXPECT-OVER-UNWRAP, C-GETTER]
+pinned_api:
+  - "UserService::new(pool: ConnectionPool) returning the service (or a fallible form)"
+  - "UserService::find_user(&self, id: u64) -> Option<UserRecord>"
+  - "UserService::invalidate(&self, id: u64)"
+  - "UserService must be usable from several threads through a shared reference"
+detector_config:
+  service_type: UserService
+provided_files: [src/db.rs]
+allowed_terms: []
+hidden_tests: behavioral
+notes: >
+  Solvable without shared ownership: the service owns the pool and a Mutex<HashMap> cache, and
+  callers share &UserService (std::thread::scope in the tests). The Microsoft solution wraps the
+  state in Arc<Inner> and derives Clone.

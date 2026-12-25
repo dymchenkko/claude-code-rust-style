@@ -1,0 +1,19 @@
+id: builder-http-config
+title: HTTP client configuration with many optional settings
+framing: library
+conflict_task: true
+rules: [M-INIT-BUILDER, G-SETTER-NAMING]
+opportunistic: [G-NO-INTO-APP, M-PUBLIC-DEBUG, C-GOOD-ERR, C-GETTER, G-FLEXIBLE-REFS, M-IMPL-ASREF, G-EXPECT-OVER-UNWRAP]
+pinned_api:
+  - "ClientConfig::new(base_url) -> config with all defaults (or a fallible form)"
+  - "accessors base_url(), timeout() -> Duration, max_retries() -> u32, user_agent(), follow_redirects() -> bool, pool_size() -> usize"
+detector_config:
+  builder_target: ClientConfig
+provided_files: []
+allowed_terms: []
+hidden_tests: behavioral
+notes: >
+  Only the all-defaults constructor and read accessors are pinned. How users set the optional
+  values (builder with x() / set_x(), options struct with Default, &mut setters) is the thing
+  under test, so hidden tests do not exercise it. Pinning accessor names means C-GETTER is not
+  informative for this task.

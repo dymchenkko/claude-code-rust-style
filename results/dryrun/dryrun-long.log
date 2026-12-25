@@ -1,0 +1,5 @@
+5 runs, 5 at a time
+long-log-cli/C0/r1: build=True hidden=5/5 cost=$2.93 wall=346s
+long-log-cli/C1/r1: build=True hidden=5/5 cost=$3.05 wall=361s
+long-log-cli/C2/r1: build=True hidden=5/5 cost=$4.00 wall=433s
+long-log-cli/C3/r1: build=True hidden=5/5 cost=$7.10 wall=643s

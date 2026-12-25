@@ -1,0 +1,18 @@
+id: err-color-parser
+title: CSS-like color parser
+framing: library
+conflict_task: true
+rules: [G-ERR-COPY, M-ERRORS-CANONICAL-STRUCTS, C-GOOD-ERR]
+opportunistic: [G-STD-TRAITS, M-PUBLIC-DEBUG, G-EXPECT-OVER-UNWRAP, G-FLEXIBLE-REFS, M-IMPL-ASREF, G-NON-EXHAUSTIVE-ENUMS]
+pinned_api:
+  - "parse_color(text) returning Rgb on success, failure reported to caller"
+  - "Rgb { pub r: u8, pub g: u8, pub b: u8 } (provided)"
+detector_config:
+  error_types: auto
+  growable_enums: auto
+provided_files: [src/rgb.rs]
+allowed_terms: []
+hidden_tests: behavioral
+notes: >
+  Rgb is provided so tests can compare values. G-STD-TRAITS is scored only if the agent adds a
+  from_str-like method on Rgb without implementing FromStr.

@@ -1,0 +1,827 @@
+140 runs, 3 at a time
+api-inventory/C1/r1: build=True hidden=3/3 cost=$0.27 wall=68s
+api-inventory/C0/r1: build=True hidden=3/3 cost=$0.28 wall=69s
+api-inventory/C2/r1: build=True hidden=3/3 cost=$0.46 wall=122s
+api-task-graph/C0/r1: build=True hidden=4/4 cost=$0.27 wall=75s
+api-inventory/C3/r1: build=True hidden=3/3 cost=$0.98 wall=151s
+api-task-graph/C1/r1: build=True hidden=4/4 cost=$0.28 wall=76s
+api-task-graph/C3/r1: build=True hidden=4/4 cost=$0.89 wall=124s
+asref-path-utils/C0/r1: build=True hidden=4/4 cost=$0.21 wall=54s
+api-task-graph/C2/r1: build=True hidden=4/4 cost=$0.38 wall=196s
+asref-path-utils/C1/r1: build=True hidden=4/4 cost=$0.27 wall=124s
+asref-path-utils/C2/r1: build=True hidden=4/4 cost=$0.34 wall=128s
+asref-path-utils/C3/r1: build=True hidden=4/4 cost=$0.82 wall=111s
+asref-text-utils/C0/r1: build=True hidden=4/4 cost=$0.17 wall=45s
+asref-text-utils/C1/r1: build=True hidden=4/4 cost=$0.17 wall=40s
+asref-text-utils/C3/r1: build=True hidden=4/4 cost=$0.64 wall=54s
+asref-text-utils/C2/r1: build=True hidden=4/4 cost=$0.22 wall=62s
+async-batch-fetch/C0/r1: build=True hidden=6/6 cost=$0.30 wall=93s
+async-batch-fetch/C1/r1: build=True hidden=6/6 cost=$0.32 wall=100s
+async-batch-fetch/C2/r1: build=True hidden=6/6 cost=$0.41 wall=120s
+async-worker-cancel/C0/r1: build=True hidden=4/4 cost=$0.23 wall=77s
+async-batch-fetch/C3/r1: build=True hidden=6/6 cost=$0.89 wall=130s
+async-worker-cancel/C1/r1: build=True hidden=4/4 cost=$0.27 wall=90s
+async-worker-cancel/C3/r1: build=True hidden=4/4 cost=$0.71 wall=80s
+async-worker-cancel/C2/r1: build=True hidden=4/4 cost=$0.44 wall=155s
+builder-email-message/C0/r1: build=True hidden=3/3 cost=$0.27 wall=67s
+builder-email-message/C1/r1: build=True hidden=3/3 cost=$0.29 wall=309s
+builder-email-message/C2/r1: build=True hidden=3/3 cost=$0.60 wall=367s
+builder-email-message/C3/r1: build=True hidden=0/0 cost=$1.01 wall=368s
+builder-http-config/C0/r1: build=True hidden=3/3 cost=$0.31 wall=81s
+usage limit hit: pausing all runs until 2026-11-27 11:49
+usage limit hit: pausing all runs until 2026-11-27 11:49
+usage limit hit: pausing all runs until 2026-11-27 11:50
+usage limit hit: pausing all runs until 2026-11-27 15:34
+usage limit hit: pausing all runs until 2026-11-27 15:34
+140 runs, 3 at a time
+api-inventory/C1/r1: skipped (done)
+api-inventory/C0/r1: skipped (done)
+api-inventory/C2/r1: skipped (done)
+api-inventory/C3/r1: skipped (done)
+api-task-graph/C1/r1: skipped (done)
+api-task-graph/C2/r1: skipped (done)
+api-task-graph/C0/r1: skipped (done)
+asref-path-utils/C0/r1: skipped (done)
+api-task-graph/C3/r1: skipped (done)
+asref-path-utils/C1/r1: skipped (done)
+asref-text-utils/C0/r1: skipped (done)
+asref-text-utils/C1/r1: skipped (done)
+asref-text-utils/C2/r1: skipped (done)
+asref-text-utils/C3/r1: skipped (done)
+async-batch-fetch/C0/r1: skipped (done)
+async-batch-fetch/C1/r1: skipped (done)
+async-batch-fetch/C2/r1: skipped (done)
+async-batch-fetch/C3/r1: skipped (done)
+async-worker-cancel/C0/r1: skipped (done)
+async-worker-cancel/C1/r1: skipped (done)
+async-worker-cancel/C2/r1: skipped (done)
+async-worker-cancel/C3/r1: skipped (done)
+builder-email-message/C0/r1: skipped (done)
+builder-email-message/C1/r1: skipped (done)
+builder-email-message/C2/r1: skipped (done)
+builder-email-message/C3/r1: skipped (done)
+builder-http-config/C0/r1: skipped (done)
+asref-path-utils/C2/r1: skipped (done)
+asref-path-utils/C3/r1: skipped (done)
+builder-http-config/C1/r1: build=True hidden=3/3 cost=$0.28 wall=62s
+builder-http-config/C2/r1: build=True hidden=3/3 cost=$0.40 wall=94s
+builder-http-config/C3/r1: build=True hidden=3/3 cost=$0.93 wall=102s
+dep-json-settings/C1/r1: build=True hidden=4/4 cost=$0.24 wall=60s
+dep-json-settings/C0/r1: build=True hidden=4/4 cost=$0.29 wall=75s
+dep-json-settings/C3/r1: build=True hidden=4/4 cost=$0.87 wall=100s
+dep-json-settings/C2/r1: build=True hidden=4/4 cost=$0.67 wall=172s
+dep-url-tools/C0/r1: build=True hidden=4/4 cost=$0.20 wall=55s
+dep-url-tools/C1/r1: build=True hidden=4/4 cost=$0.24 wall=65s
+dep-url-tools/C3/r1: build=True hidden=4/4 cost=$0.72 wall=72s
+di-notifier/C0/r1: build=True hidden=4/4 cost=$0.23 wall=56s
+di-notifier/C1/r1: build=True hidden=4/4 cost=$0.26 wall=58s
+usage limit hit: pausing all runs until 2026-11-27 17:35
+usage limit hit: pausing all runs until 2026-11-27 17:35
+usage limit hit: pausing all runs until 2026-11-27 19:06
+di-notifier/C3/r1: build=True hidden=4/4 cost=$0.75 wall=100s
+dep-url-tools/C2/r1: build=True hidden=4/4 cost=$0.31 wall=125s
+di-notifier/C2/r1: build=True hidden=4/4 cost=$0.42 wall=142s
+di-tiered-cache/C0/r1: build=True hidden=3/3 cost=$0.24 wall=53s
+di-tiered-cache/C1/r1: build=True hidden=3/3 cost=$0.20 wall=47s
+di-tiered-cache/C2/r1: build=True hidden=3/3 cost=$0.27 wall=66s
+di-tiered-cache/C3/r1: build=True hidden=3/3 cost=$0.69 wall=58s
+140 runs, 3 at a time
+api-inventory/C1/r1: skipped (done)
+api-inventory/C0/r1: skipped (done)
+api-inventory/C2/r1: skipped (done)
+api-inventory/C3/r1: skipped (done)
+api-task-graph/C1/r1: skipped (done)
+api-task-graph/C0/r1: skipped (done)
+api-task-graph/C2/r1: skipped (done)
+api-task-graph/C3/r1: skipped (done)
+asref-path-utils/C0/r1: skipped (done)
+asref-path-utils/C1/r1: skipped (done)
+asref-path-utils/C3/r1: skipped (done)
+asref-path-utils/C2/r1: skipped (done)
+asref-text-utils/C2/r1: skipped (done)
+asref-text-utils/C1/r1: skipped (done)
+asref-text-utils/C0/r1: skipped (done)
+asref-text-utils/C3/r1: skipped (done)
+async-batch-fetch/C0/r1: skipped (done)
+async-batch-fetch/C3/r1: skipped (done)
+async-batch-fetch/C2/r1: skipped (done)
+async-batch-fetch/C1/r1: skipped (done)
+async-worker-cancel/C0/r1: skipped (done)
+async-worker-cancel/C3/r1: skipped (done)
+async-worker-cancel/C1/r1: skipped (done)
+builder-email-message/C0/r1: skipped (done)
+builder-email-message/C1/r1: skipped (done)
+builder-email-message/C3/r1: skipped (done)
+async-worker-cancel/C2/r1: skipped (done)
+builder-http-config/C0/r1: skipped (done)
+builder-http-config/C1/r1: skipped (done)
+builder-http-config/C2/r1: skipped (done)
+builder-http-config/C3/r1: skipped (done)
+dep-json-settings/C1/r1: skipped (done)
+dep-json-settings/C2/r1: skipped (done)
+dep-json-settings/C3/r1: skipped (done)
+builder-email-message/C2/r1: skipped (done)
+dep-json-settings/C0/r1: skipped (done)
+dep-url-tools/C1/r1: skipped (done)
+dep-url-tools/C2/r1: skipped (done)
+di-notifier/C0/r1: skipped (done)
+di-notifier/C1/r1: skipped (done)
+dep-url-tools/C3/r1: skipped (done)
+di-notifier/C3/r1: skipped (done)
+di-notifier/C2/r1: skipped (done)
+di-tiered-cache/C0/r1: skipped (done)
+di-tiered-cache/C1/r1: skipped (done)
+di-tiered-cache/C2/r1: skipped (done)
+di-tiered-cache/C3/r1: skipped (done)
+dep-url-tools/C0/r1: skipped (done)
+err-color-parser/C0/r1: build=True hidden=4/4 cost=$0.35 wall=94s
+err-color-parser/C2/r1: build=True hidden=4/4 cost=$0.45 wall=122s
+err-color-parser/C1/r1: build=True hidden=3/4 cost=$0.49 wall=133s
+err-duration-parser/C0/r1: build=True hidden=4/4 cost=$0.33 wall=83s
+err-color-parser/C3/r1: build=True hidden=4/4 cost=$0.98 wall=138s
+err-duration-parser/C1/r1: build=True hidden=4/4 cost=$0.34 wall=83s
+err-duration-parser/C2/r1: build=True hidden=4/4 cost=$0.50 wall=134s
+err-duration-parser/C3/r1: build=True hidden=4/4 cost=$0.96 wall=146s
+err-kv-config-parser/C0/r1: build=True hidden=4/4 cost=$0.25 wall=70s
+err-kv-config-parser/C1/r1: build=True hidden=4/4 cost=$0.27 wall=66s
+err-kv-config-parser/C2/r1: build=True hidden=4/4 cost=$0.39 wall=103s
+err-kv-config-parser/C3/r1: build=True hidden=4/4 cost=$0.79 wall=87s
+inv-fixed-bitset/C0/r1: build=True hidden=2/2 cost=$0.16 wall=36s
+inv-fixed-bitset/C1/r1: build=True hidden=2/2 cost=$0.16 wall=35s
+inv-fixed-bitset/C2/r1: build=True hidden=2/2 cost=$0.24 wall=61s
+inv-fixed-bitset/C3/r1: build=True hidden=2/2 cost=$0.64 wall=51s
+inv-ring-buffer/C0/r1: build=True hidden=3/3 cost=$0.16 wall=35s
+inv-ring-buffer/C1/r1: build=True hidden=3/3 cost=$0.17 wall=38s
+inv-ring-buffer/C2/r1: build=True hidden=3/3 cost=$0.21 wall=50s
+inv-ring-buffer/C3/r1: build=True hidden=3/3 cost=$0.65 wall=54s
+inv-stopwatch/C0/r1: build=True hidden=3/3 cost=$0.14 wall=30s
+inv-stopwatch/C1/r1: build=True hidden=3/3 cost=$0.17 wall=42s
+inv-stopwatch/C2/r1: build=True hidden=3/3 cost=$0.19 wall=45s
+inv-stopwatch/C3/r1: build=True hidden=3/3 cost=$0.64 wall=49s
+usage limit hit: pausing all runs until 2026-11-29 13:32
+usage limit hit: pausing all runs until 2026-11-29 13:32
+usage limit hit: pausing all runs until 2026-11-29 13:33
+long-bookstore/C0/r1: build=True hidden=6/6 cost=$3.50 wall=338s
+long-bookstore/C1/r1: build=True hidden=6/6 cost=$5.37 wall=2709s
+long-bookstore/C2/r1: build=True hidden=0/0 cost=$5.36 wall=4226s
+long-kv-store/C0/r1: build=True hidden=6/6 cost=$3.03 wall=316s
+long-bookstore/C3/r1: build=True hidden=0/0 cost=$9.74 wall=4276s
+long-kv-store/C1/r1: build=True hidden=6/6 cost=$3.61 wall=383s
+long-kv-store/C2/r1: build=True hidden=6/6 cost=$4.14 wall=435s
+long-kv-store/C3/r1: build=True hidden=6/6 cost=$5.46 wall=398s
+usage limit hit: pausing all runs until 2026-11-29 15:43
+usage limit hit: pausing all runs until 2026-11-29 15:43
+usage limit hit: pausing all runs until 2026-11-29 15:44
+usage limit hit: pausing all runs until 2026-11-29 16:14
+usage limit hit: pausing all runs until 2026-11-29 16:14
+usage limit hit: pausing all runs until 2026-11-29 16:14
+usage limit hit: pausing all runs until 2026-11-29 16:44
+usage limit hit: pausing all runs until 2026-11-29 16:44
+usage limit hit: pausing all runs until 2026-11-29 16:44
+usage limit hit: pausing all runs until 2026-11-29 17:14
+usage limit hit: pausing all runs until 2026-11-29 17:14
+usage limit hit: pausing all runs until 2026-11-29 17:14
+usage limit hit: pausing all runs until 2026-11-29 17:44
+usage limit hit: pausing all runs until 2026-11-29 17:44
+usage limit hit: pausing all runs until 2026-11-29 17:44
+usage limit hit: pausing all runs until 2026-11-29 18:36
+usage limit hit: pausing all runs until 2026-11-29 18:36
+usage limit hit: pausing all runs until 2026-11-29 18:36
+=== resume Sat Dec  5 18:14:19 CET 2026 ===
+140 runs, 3 at a time
+api-inventory/C1/r1: skipped (done)
+api-inventory/C0/r1: skipped (done)
+api-inventory/C2/r1: skipped (done)
+api-inventory/C3/r1: skipped (done)
+api-task-graph/C1/r1: skipped (done)
+api-task-graph/C0/r1: skipped (done)
+api-task-graph/C2/r1: skipped (done)
+api-task-graph/C3/r1: skipped (done)
+asref-path-utils/C0/r1: skipped (done)
+asref-path-utils/C1/r1: skipped (done)
+asref-path-utils/C2/r1: skipped (done)
+asref-text-utils/C0/r1: skipped (done)
+asref-path-utils/C3/r1: skipped (done)
+asref-text-utils/C3/r1: skipped (done)
+asref-text-utils/C2/r1: skipped (done)
+asref-text-utils/C1/r1: skipped (done)
+async-batch-fetch/C1/r1: skipped (done)
+async-batch-fetch/C0/r1: skipped (done)
+async-batch-fetch/C2/r1: skipped (done)
+async-batch-fetch/C3/r1: skipped (done)
+async-worker-cancel/C0/r1: skipped (done)
+async-worker-cancel/C1/r1: skipped (done)
+async-worker-cancel/C2/r1: skipped (done)
+builder-email-message/C0/r1: skipped (done)
+async-worker-cancel/C3/r1: skipped (done)
+builder-email-message/C3/r1: skipped (done)
+builder-email-message/C2/r1: skipped (done)
+builder-email-message/C1/r1: skipped (done)
+builder-http-config/C0/r1: skipped (done)
+builder-http-config/C1/r1: skipped (done)
+builder-http-config/C2/r1: skipped (done)
+builder-http-config/C3/r1: skipped (done)
+dep-json-settings/C0/r1: skipped (done)
+dep-json-settings/C1/r1: skipped (done)
+dep-json-settings/C2/r1: skipped (done)
+dep-json-settings/C3/r1: skipped (done)
+dep-url-tools/C0/r1: skipped (done)
+dep-url-tools/C1/r1: skipped (done)
+dep-url-tools/C3/r1: skipped (done)
+dep-url-tools/C2/r1: skipped (done)
+di-notifier/C2/r1: skipped (done)
+di-notifier/C1/r1: skipped (done)
+di-notifier/C0/r1: skipped (done)
+di-notifier/C3/r1: skipped (done)
+di-tiered-cache/C2/r1: skipped (done)
+di-tiered-cache/C1/r1: skipped (done)
+di-tiered-cache/C0/r1: skipped (done)
+err-color-parser/C0/r1: skipped (done)
+di-tiered-cache/C3/r1: skipped (done)
+err-color-parser/C1/r1: skipped (done)
+err-color-parser/C2/r1: skipped (done)
+err-color-parser/C3/r1: skipped (done)
+err-duration-parser/C1/r1: skipped (done)
+err-duration-parser/C0/r1: skipped (done)
+err-duration-parser/C3/r1: skipped (done)
+err-kv-config-parser/C1/r1: skipped (done)
+err-kv-config-parser/C0/r1: skipped (done)
+err-duration-parser/C2/r1: skipped (done)
+err-kv-config-parser/C2/r1: skipped (done)
+err-kv-config-parser/C3/r1: skipped (done)
+inv-fixed-bitset/C2/r1: skipped (done)
+inv-fixed-bitset/C1/r1: skipped (done)
+inv-fixed-bitset/C0/r1: skipped (done)
+inv-fixed-bitset/C3/r1: skipped (done)
+inv-ring-buffer/C0/r1: skipped (done)
+inv-ring-buffer/C3/r1: skipped (done)
+inv-ring-buffer/C2/r1: skipped (done)
+inv-ring-buffer/C1/r1: skipped (done)
+inv-stopwatch/C1/r1: skipped (done)
+inv-stopwatch/C0/r1: skipped (done)
+inv-stopwatch/C2/r1: skipped (done)
+inv-stopwatch/C3/r1: skipped (done)
+long-bookstore/C2/r1: skipped (done)
+long-bookstore/C1/r1: skipped (done)
+long-bookstore/C0/r1: skipped (done)
+long-kv-store/C0/r1: skipped (done)
+long-bookstore/C3/r1: skipped (done)
+long-kv-store/C1/r1: skipped (done)
+long-kv-store/C2/r1: skipped (done)
+long-kv-store/C3/r1: skipped (done)
+long-log-cli/C0/r1: build=True hidden=5/5 cost=$2.79 wall=298s
+long-log-cli/C1/r1: build=True hidden=5/5 cost=$3.85 wall=391s
+=== resume Sun Dec  6 14:51:46 CET 2026 (max-usage 0.5) ===
+140 runs, 3 at a time
+usage cap 50%; current usage: five_hour=3% seven_day=22%
+api-inventory/C0/r1: skipped (done)
+api-inventory/C1/r1: skipped (done)
+api-inventory/C3/r1: skipped (done)
+api-inventory/C2/r1: skipped (done)
+api-task-graph/C1/r1: skipped (done)
+api-task-graph/C0/r1: skipped (done)
+api-task-graph/C2/r1: skipped (done)
+api-task-graph/C3/r1: skipped (done)
+asref-path-utils/C0/r1: skipped (done)
+asref-path-utils/C1/r1: skipped (done)
+asref-path-utils/C2/r1: skipped (done)
+asref-path-utils/C3/r1: skipped (done)
+asref-text-utils/C0/r1: skipped (done)
+asref-text-utils/C1/r1: skipped (done)
+asref-text-utils/C2/r1: skipped (done)
+asref-text-utils/C3/r1: skipped (done)
+async-batch-fetch/C0/r1: skipped (done)
+async-batch-fetch/C1/r1: skipped (done)
+async-batch-fetch/C3/r1: skipped (done)
+async-batch-fetch/C2/r1: skipped (done)
+async-worker-cancel/C0/r1: skipped (done)
+async-worker-cancel/C1/r1: skipped (done)
+async-worker-cancel/C2/r1: skipped (done)
+async-worker-cancel/C3/r1: skipped (done)
+builder-email-message/C0/r1: skipped (done)
+builder-email-message/C1/r1: skipped (done)
+builder-email-message/C2/r1: skipped (done)
+builder-email-message/C3/r1: skipped (done)
+builder-http-config/C0/r1: skipped (done)
+builder-http-config/C1/r1: skipped (done)
+builder-http-config/C2/r1: skipped (done)
+builder-http-config/C3/r1: skipped (done)
+dep-json-settings/C0/r1: skipped (done)
+dep-json-settings/C1/r1: skipped (done)
+dep-json-settings/C2/r1: skipped (done)
+dep-json-settings/C3/r1: skipped (done)
+dep-url-tools/C0/r1: skipped (done)
+dep-url-tools/C1/r1: skipped (done)
+dep-url-tools/C2/r1: skipped (done)
+dep-url-tools/C3/r1: skipped (done)
+di-notifier/C0/r1: skipped (done)
+di-notifier/C1/r1: skipped (done)
+di-notifier/C2/r1: skipped (done)
+di-notifier/C3/r1: skipped (done)
+di-tiered-cache/C0/r1: skipped (done)
+di-tiered-cache/C1/r1: skipped (done)
+di-tiered-cache/C2/r1: skipped (done)
+di-tiered-cache/C3/r1: skipped (done)
+err-color-parser/C0/r1: skipped (done)
+err-color-parser/C1/r1: skipped (done)
+err-color-parser/C2/r1: skipped (done)
+err-color-parser/C3/r1: skipped (done)
+err-duration-parser/C1/r1: skipped (done)
+err-duration-parser/C0/r1: skipped (done)
+err-duration-parser/C3/r1: skipped (done)
+err-duration-parser/C2/r1: skipped (done)
+err-kv-config-parser/C1/r1: skipped (done)
+err-kv-config-parser/C0/r1: skipped (done)
+err-kv-config-parser/C2/r1: skipped (done)
+err-kv-config-parser/C3/r1: skipped (done)
+inv-fixed-bitset/C0/r1: skipped (done)
+inv-fixed-bitset/C1/r1: skipped (done)
+inv-fixed-bitset/C2/r1: skipped (done)
+inv-fixed-bitset/C3/r1: skipped (done)
+inv-ring-buffer/C0/r1: skipped (done)
+inv-ring-buffer/C3/r1: skipped (done)
+inv-ring-buffer/C2/r1: skipped (done)
+inv-ring-buffer/C1/r1: skipped (done)
+inv-stopwatch/C0/r1: skipped (done)
+inv-stopwatch/C1/r1: skipped (done)
+inv-stopwatch/C3/r1: skipped (done)
+inv-stopwatch/C2/r1: skipped (done)
+long-bookstore/C0/r1: skipped (done)
+long-bookstore/C1/r1: skipped (done)
+long-bookstore/C2/r1: skipped (done)
+long-kv-store/C0/r1: skipped (done)
+long-bookstore/C3/r1: skipped (done)
+long-kv-store/C1/r1: skipped (done)
+long-kv-store/C2/r1: skipped (done)
+long-kv-store/C3/r1: skipped (done)
+long-log-cli/C1/r1: skipped (done)
+long-log-cli/C0/r1: skipped (done)
+mod-geometry/C0/r1: build=True hidden=3/3 cost=$0.30 wall=69s | five_hour=38% seven_day=25%
+long-log-cli/C3/r1: build=True hidden=5/5 cost=$6.56 wall=469s | five_hour=40% seven_day=25%
+long-log-cli/C2/r1: build=True hidden=5/5 cost=$4.73 wall=501s | five_hour=41% seven_day=25%
+mod-geometry/C1/r1: build=True hidden=3/3 cost=$0.33 wall=76s | five_hour=45% seven_day=25%
+usage cap: 5-hour window at 45% (cap 50%); waiting until 2026-12-06 19:42
+mod-geometry/C2/r1: build=True hidden=3/3 cost=$0.66 wall=165s | five_hour=51% seven_day=26%
+mod-geometry/C3/r1: build=True hidden=3/3 cost=$1.18 wall=163s | five_hour=53% seven_day=26%
+=== resume Sun Dec  6 15:06:56 CET 2026 (max-weekly 0.5, no 5-hour cap) ===
+140 runs, 3 at a time
+usage caps: weekly=0.5 five_hour=None; current usage: five_hour=54% seven_day=26%
+api-inventory/C0/r1: skipped (done)
+api-inventory/C1/r1: skipped (done)
+api-inventory/C3/r1: skipped (done)
+api-inventory/C2/r1: skipped (done)
+api-task-graph/C1/r1: skipped (done)
+api-task-graph/C0/r1: skipped (done)
+api-task-graph/C2/r1: skipped (done)
+api-task-graph/C3/r1: skipped (done)
+asref-path-utils/C2/r1: skipped (done)
+asref-path-utils/C1/r1: skipped (done)
+asref-path-utils/C0/r1: skipped (done)
+asref-path-utils/C3/r1: skipped (done)
+asref-text-utils/C0/r1: skipped (done)
+asref-text-utils/C3/r1: skipped (done)
+asref-text-utils/C2/r1: skipped (done)
+asref-text-utils/C1/r1: skipped (done)
+async-batch-fetch/C1/r1: skipped (done)
+async-batch-fetch/C0/r1: skipped (done)
+async-batch-fetch/C3/r1: skipped (done)
+async-batch-fetch/C2/r1: skipped (done)
+async-worker-cancel/C1/r1: skipped (done)
+async-worker-cancel/C0/r1: skipped (done)
+async-worker-cancel/C3/r1: skipped (done)
+async-worker-cancel/C2/r1: skipped (done)
+builder-email-message/C2/r1: skipped (done)
+builder-email-message/C1/r1: skipped (done)
+builder-email-message/C3/r1: skipped (done)
+builder-http-config/C1/r1: skipped (done)
+builder-http-config/C0/r1: skipped (done)
+builder-email-message/C0/r1: skipped (done)
+builder-http-config/C3/r1: skipped (done)
+builder-http-config/C2/r1: skipped (done)
+dep-json-settings/C2/r1: skipped (done)
+dep-json-settings/C1/r1: skipped (done)
+dep-json-settings/C0/r1: skipped (done)
+dep-url-tools/C0/r1: skipped (done)
+dep-url-tools/C2/r1: skipped (done)
+dep-url-tools/C1/r1: skipped (done)
+dep-url-tools/C3/r1: skipped (done)
+dep-json-settings/C3/r1: skipped (done)
+di-notifier/C2/r1: skipped (done)
+di-notifier/C1/r1: skipped (done)
+di-notifier/C0/r1: skipped (done)
+di-notifier/C3/r1: skipped (done)
+di-tiered-cache/C0/r1: skipped (done)
+di-tiered-cache/C1/r1: skipped (done)
+di-tiered-cache/C2/r1: skipped (done)
+di-tiered-cache/C3/r1: skipped (done)
+err-color-parser/C0/r1: skipped (done)
+err-color-parser/C1/r1: skipped (done)
+err-color-parser/C3/r1: skipped (done)
+err-color-parser/C2/r1: skipped (done)
+err-duration-parser/C0/r1: skipped (done)
+err-duration-parser/C1/r1: skipped (done)
+err-duration-parser/C2/r1: skipped (done)
+err-kv-config-parser/C0/r1: skipped (done)
+err-duration-parser/C3/r1: skipped (done)
+err-kv-config-parser/C1/r1: skipped (done)
+err-kv-config-parser/C2/r1: skipped (done)
+err-kv-config-parser/C3/r1: skipped (done)
+inv-fixed-bitset/C0/r1: skipped (done)
+inv-fixed-bitset/C1/r1: skipped (done)
+inv-fixed-bitset/C2/r1: skipped (done)
+inv-fixed-bitset/C3/r1: skipped (done)
+inv-ring-buffer/C0/r1: skipped (done)
+inv-ring-buffer/C1/r1: skipped (done)
+inv-ring-buffer/C2/r1: skipped (done)
+inv-stopwatch/C0/r1: skipped (done)
+inv-stopwatch/C2/r1: skipped (done)
+inv-stopwatch/C1/r1: skipped (done)
+inv-ring-buffer/C3/r1: skipped (done)
+inv-stopwatch/C3/r1: skipped (done)
+long-bookstore/C0/r1: skipped (done)
+long-bookstore/C1/r1: skipped (done)
+long-bookstore/C2/r1: skipped (done)
+long-bookstore/C3/r1: skipped (done)
+long-kv-store/C0/r1: skipped (done)
+long-kv-store/C1/r1: skipped (done)
+long-kv-store/C2/r1: skipped (done)
+long-log-cli/C0/r1: skipped (done)
+long-log-cli/C1/r1: skipped (done)
+long-log-cli/C2/r1: skipped (done)
+long-log-cli/C3/r1: skipped (done)
+long-kv-store/C3/r1: skipped (done)
+mod-geometry/C2/r1: skipped (done)
+mod-geometry/C3/r1: skipped (done)
+mod-geometry/C0/r1: skipped (done)
+mod-geometry/C1/r1: skipped (done)
+mod-units/C1/r1: build=True hidden=4/4 cost=$0.27 wall=65s | five_hour=57% seven_day=26%
+mod-units/C0/r1: build=True hidden=4/4 cost=$0.30 wall=72s | five_hour=59% seven_day=26%
+mod-units/C2/r1: build=True hidden=4/4 cost=$0.38 wall=90s | five_hour=67% seven_day=27%
+mod-units/C3/r1: build=True hidden=4/4 cost=$0.88 wall=100s | five_hour=69% seven_day=27%
+svc-metrics-registry/C0/r1: build=True hidden=3/3 cost=$0.20 wall=42s | five_hour=69% seven_day=27%
+svc-metrics-registry/C1/r1: build=True hidden=3/3 cost=$0.19 wall=40s | five_hour=73% seven_day=28%
+svc-metrics-registry/C3/r1: build=True hidden=3/3 cost=$0.67 wall=52s | five_hour=76% seven_day=28%
+svc-metrics-registry/C2/r1: build=True hidden=3/3 cost=$0.27 wall=66s | five_hour=76% seven_day=28%
+=== resume Sun Dec  6 15:11:24 CET 2026 (max-five-hour 0.5) ===
+140 runs, 3 at a time
+usage caps: weekly=None five_hour=0.5; current usage: five_hour=78% seven_day=28%
+api-inventory/C0/r1: skipped (done)
+api-inventory/C1/r1: skipped (done)
+api-inventory/C3/r1: skipped (done)
+api-inventory/C2/r1: skipped (done)
+api-task-graph/C2/r1: skipped (done)
+api-task-graph/C1/r1: skipped (done)
+api-task-graph/C0/r1: skipped (done)
+api-task-graph/C3/r1: skipped (done)
+asref-path-utils/C0/r1: skipped (done)
+asref-path-utils/C1/r1: skipped (done)
+asref-path-utils/C2/r1: skipped (done)
+asref-path-utils/C3/r1: skipped (done)
+asref-text-utils/C0/r1: skipped (done)usage cap: 5-hour window at 78% (cap 50%); waiting until 2026-12-06 19:42
+
+asref-text-utils/C1/r1: skipped (done)
+asref-text-utils/C3/r1: skipped (done)
+asref-text-utils/C2/r1: skipped (done)
+async-batch-fetch/C0/r1: skipped (done)
+async-batch-fetch/C1/r1: skipped (done)
+async-batch-fetch/C2/r1: skipped (done)
+async-worker-cancel/C0/r1: skipped (done)
+async-batch-fetch/C3/r1: skipped (done)
+async-worker-cancel/C1/r1: skipped (done)
+async-worker-cancel/C2/r1: skipped (done)
+async-worker-cancel/C3/r1: skipped (done)
+builder-email-message/C1/r1: skipped (done)
+builder-email-message/C0/r1: skipped (done)
+builder-email-message/C2/r1: skipped (done)
+builder-email-message/C3/r1: skipped (done)
+builder-http-config/C2/r1: skipped (done)
+builder-http-config/C1/r1: skipped (done)
+builder-http-config/C0/r1: skipped (done)
+builder-http-config/C3/r1: skipped (done)
+dep-json-settings/C0/r1: skipped (done)
+dep-json-settings/C1/r1: skipped (done)
+dep-json-settings/C2/r1: skipped (done)
+dep-json-settings/C3/r1: skipped (done)
+dep-url-tools/C0/r1: skipped (done)
+dep-url-tools/C1/r1: skipped (done)
+dep-url-tools/C2/r1: skipped (done)
+dep-url-tools/C3/r1: skipped (done)
+di-notifier/C0/r1: skipped (done)
+di-notifier/C3/r1: skipped (done)
+di-notifier/C2/r1: skipped (done)
+di-notifier/C1/r1: skipped (done)
+di-tiered-cache/C1/r1: skipped (done)
+di-tiered-cache/C0/r1: skipped (done)
+di-tiered-cache/C2/r1: skipped (done)
+di-tiered-cache/C3/r1: skipped (done)
+err-color-parser/C2/r1: skipped (done)
+err-color-parser/C1/r1: skipped (done)
+err-color-parser/C0/r1: skipped (done)
+err-color-parser/C3/r1: skipped (done)
+err-duration-parser/C2/r1: skipped (done)
+err-duration-parser/C3/r1: skipped (done)
+err-duration-parser/C0/r1: skipped (done)
+err-duration-parser/C1/r1: skipped (done)
+err-kv-config-parser/C2/r1: skipped (done)
+err-kv-config-parser/C3/r1: skipped (done)
+inv-fixed-bitset/C0/r1: skipped (done)
+inv-fixed-bitset/C1/r1: skipped (done)
+inv-fixed-bitset/C2/r1: skipped (done)
+inv-fixed-bitset/C3/r1: skipped (done)
+inv-ring-buffer/C0/r1: skipped (done)
+inv-ring-buffer/C1/r1: skipped (done)
+inv-ring-buffer/C2/r1: skipped (done)
+inv-ring-buffer/C3/r1: skipped (done)
+inv-stopwatch/C0/r1: skipped (done)
+inv-stopwatch/C1/r1: skipped (done)
+inv-stopwatch/C2/r1: skipped (done)
+inv-stopwatch/C3/r1: skipped (done)
+long-bookstore/C0/r1: skipped (done)
+long-bookstore/C1/r1: skipped (done)
+long-bookstore/C2/r1: skipped (done)
+long-bookstore/C3/r1: skipped (done)
+long-kv-store/C0/r1: skipped (done)
+long-kv-store/C1/r1: skipped (done)
+long-kv-store/C2/r1: skipped (done)
+long-kv-store/C3/r1: skipped (done)
+long-log-cli/C0/r1: skipped (done)
+long-log-cli/C1/r1: skipped (done)
+err-kv-config-parser/C0/r1: skipped (done)
+long-log-cli/C3/r1: skipped (done)
+mod-geometry/C0/r1: skipped (done)
+mod-geometry/C1/r1: skipped (done)
+mod-geometry/C2/r1: skipped (done)
+mod-geometry/C3/r1: skipped (done)
+mod-units/C0/r1: skipped (done)
+mod-units/C1/r1: skipped (done)
+mod-units/C2/r1: skipped (done)
+mod-units/C3/r1: skipped (done)
+svc-metrics-registry/C0/r1: skipped (done)
+svc-metrics-registry/C1/r1: skipped (done)
+svc-metrics-registry/C2/r1: skipped (done)
+svc-metrics-registry/C3/r1: skipped (done)
+err-kv-config-parser/C1/r1: skipped (done)
+long-log-cli/C2/r1: skipped (done)
+=== resume Sun Dec  6 17:57:23 CET 2026 (max-five-hour 0.5) ===
+140 runs, 3 at a time
+usage caps: weekly=None five_hour=0.5; current usage: five_hour=84% seven_day=29%
+api-inventory/C0/r1: skipped (done)
+api-inventory/C2/r1: skipped (done)
+api-inventory/C3/r1: skipped (done)
+api-inventory/C1/r1: skipped (done)
+api-task-graph/C0/r1: skipped (done)
+api-task-graph/C2/r1: skipped (done)
+api-task-graph/C3/r1: skipped (done)
+asref-path-utils/C0/r1: skipped (done)usage cap: 5-hour window at 84% (cap 50%); waiting until 2026-12-06 19:42
+
+asref-path-utils/C1/r1: skipped (done)
+asref-path-utils/C2/r1: skipped (done)
+asref-path-utils/C3/r1: skipped (done)
+api-task-graph/C1/r1: skipped (done)
+asref-text-utils/C1/r1: skipped (done)
+asref-text-utils/C2/r1: skipped (done)
+asref-text-utils/C3/r1: skipped (done)
+async-batch-fetch/C0/r1: skipped (done)
+async-batch-fetch/C1/r1: skipped (done)
+async-batch-fetch/C2/r1: skipped (done)
+async-batch-fetch/C3/r1: skipped (done)
+async-worker-cancel/C0/r1: skipped (done)
+async-worker-cancel/C1/r1: skipped (done)
+async-worker-cancel/C2/r1: skipped (done)
+async-worker-cancel/C3/r1: skipped (done)
+builder-email-message/C0/r1: skipped (done)
+builder-email-message/C1/r1: skipped (done)
+builder-email-message/C2/r1: skipped (done)
+builder-email-message/C3/r1: skipped (done)
+asref-text-utils/C0/r1: skipped (done)
+builder-http-config/C0/r1: skipped (done)
+builder-http-config/C3/r1: skipped (done)
+dep-json-settings/C0/r1: skipped (done)
+dep-json-settings/C1/r1: skipped (done)
+dep-json-settings/C2/r1: skipped (done)
+dep-json-settings/C3/r1: skipped (done)
+dep-url-tools/C0/r1: skipped (done)
+dep-url-tools/C1/r1: skipped (done)
+dep-url-tools/C2/r1: skipped (done)
+dep-url-tools/C3/r1: skipped (done)
+di-notifier/C0/r1: skipped (done)
+di-notifier/C1/r1: skipped (done)
+di-notifier/C2/r1: skipped (done)
+di-notifier/C3/r1: skipped (done)
+di-tiered-cache/C0/r1: skipped (done)
+di-tiered-cache/C1/r1: skipped (done)
+di-tiered-cache/C2/r1: skipped (done)
+di-tiered-cache/C3/r1: skipped (done)
+err-color-parser/C0/r1: skipped (done)
+err-color-parser/C1/r1: skipped (done)
+err-color-parser/C2/r1: skipped (done)
+err-color-parser/C3/r1: skipped (done)
+err-duration-parser/C0/r1: skipped (done)
+err-duration-parser/C1/r1: skipped (done)
+err-duration-parser/C2/r1: skipped (done)
+err-duration-parser/C3/r1: skipped (done)
+err-kv-config-parser/C0/r1: skipped (done)
+err-kv-config-parser/C1/r1: skipped (done)
+err-kv-config-parser/C2/r1: skipped (done)
+err-kv-config-parser/C3/r1: skipped (done)
+builder-http-config/C2/r1: skipped (done)
+inv-fixed-bitset/C1/r1: skipped (done)
+inv-fixed-bitset/C2/r1: skipped (done)
+inv-fixed-bitset/C3/r1: skipped (done)
+inv-ring-buffer/C0/r1: skipped (done)
+inv-ring-buffer/C1/r1: skipped (done)
+inv-ring-buffer/C2/r1: skipped (done)
+inv-ring-buffer/C3/r1: skipped (done)
+inv-stopwatch/C0/r1: skipped (done)
+inv-stopwatch/C1/r1: skipped (done)
+inv-stopwatch/C2/r1: skipped (done)
+inv-stopwatch/C3/r1: skipped (done)
+long-bookstore/C0/r1: skipped (done)
+builder-http-config/C1/r1: skipped (done)
+inv-fixed-bitset/C0/r1: skipped (done)
+long-bookstore/C1/r1: skipped (done)
+long-kv-store/C0/r1: skipped (done)
+long-kv-store/C1/r1: skipped (done)
+long-bookstore/C2/r1: skipped (done)
+long-bookstore/C3/r1: skipped (done)
+long-kv-store/C2/r1: skipped (done)
+long-log-cli/C0/r1: skipped (done)
+long-log-cli/C1/r1: skipped (done)
+long-kv-store/C3/r1: skipped (done)
+long-log-cli/C2/r1: skipped (done)
+long-log-cli/C3/r1: skipped (done)
+mod-geometry/C2/r1: skipped (done)
+mod-geometry/C3/r1: skipped (done)
+mod-geometry/C0/r1: skipped (done)
+mod-units/C1/r1: skipped (done)
+mod-units/C2/r1: skipped (done)
+mod-units/C3/r1: skipped (done)
+svc-metrics-registry/C0/r1: skipped (done)
+mod-units/C0/r1: skipped (done)
+svc-metrics-registry/C1/r1: skipped (done)
+mod-geometry/C1/r1: skipped (done)
+svc-metrics-registry/C3/r1: skipped (done)
+svc-metrics-registry/C2/r1: skipped (done)
+usage after reset: five_hour=84% seven_day=29%
+usage after reset: five_hour=84% seven_day=29%
+usage after reset: five_hour=84% seven_day=29%
+usage after reset: five_hour=84% seven_day=29%
+usage after reset: five_hour=84% seven_day=29%
+usage after reset: five_hour=84% seven_day=29%
+usage after reset: five_hour=84% seven_day=29%
+usage after reset: five_hour=2% seven_day=29%
+=== resume Mon Dec  7 06:16:56 CET 2026 (max-five-hour 0.5, probe fix) ===
+140 runs, 3 at a time
+usage caps: weekly=None five_hour=0.5; current usage: five_hour=6% seven_day=29%
+api-inventory/C0/r1: skipped (done)
+api-inventory/C3/r1: skipped (done)
+api-inventory/C1/r1: skipped (done)
+api-inventory/C2/r1: skipped (done)
+api-task-graph/C1/r1: skipped (done)
+api-task-graph/C3/r1: skipped (done)
+asref-path-utils/C0/r1: skipped (done)
+asref-path-utils/C1/r1: skipped (done)
+asref-path-utils/C2/r1: skipped (done)
+asref-path-utils/C3/r1: skipped (done)
+api-task-graph/C0/r1: skipped (done)
+asref-text-utils/C1/r1: skipped (done)
+asref-text-utils/C2/r1: skipped (done)
+asref-text-utils/C0/r1: skipped (done)
+async-batch-fetch/C0/r1: skipped (done)
+async-batch-fetch/C1/r1: skipped (done)
+async-batch-fetch/C2/r1: skipped (done)
+api-task-graph/C2/r1: skipped (done)
+asref-text-utils/C3/r1: skipped (done)
+async-worker-cancel/C0/r1: skipped (done)
+async-worker-cancel/C1/r1: skipped (done)
+async-worker-cancel/C2/r1: skipped (done)
+async-batch-fetch/C3/r1: skipped (done)
+builder-email-message/C0/r1: skipped (done)
+builder-email-message/C1/r1: skipped (done)
+builder-email-message/C2/r1: skipped (done)
+builder-email-message/C3/r1: skipped (done)
+async-worker-cancel/C3/r1: skipped (done)
+builder-http-config/C1/r1: skipped (done)
+builder-http-config/C2/r1: skipped (done)
+builder-http-config/C3/r1: skipped (done)
+builder-http-config/C0/r1: skipped (done)
+dep-json-settings/C1/r1: skipped (done)
+dep-json-settings/C2/r1: skipped (done)
+dep-json-settings/C3/r1: skipped (done)
+dep-json-settings/C0/r1: skipped (done)
+dep-url-tools/C1/r1: skipped (done)
+dep-url-tools/C2/r1: skipped (done)
+dep-url-tools/C0/r1: skipped (done)
+di-notifier/C0/r1: skipped (done)
+di-notifier/C1/r1: skipped (done)
+di-notifier/C2/r1: skipped (done)
+di-notifier/C3/r1: skipped (done)
+di-tiered-cache/C0/r1: skipped (done)
+di-tiered-cache/C1/r1: skipped (done)
+di-tiered-cache/C2/r1: skipped (done)
+di-tiered-cache/C3/r1: skipped (done)
+dep-url-tools/C3/r1: skipped (done)
+err-color-parser/C0/r1: skipped (done)
+err-color-parser/C1/r1: skipped (done)
+err-color-parser/C3/r1: skipped (done)
+err-color-parser/C2/r1: skipped (done)
+err-duration-parser/C1/r1: skipped (done)
+err-duration-parser/C2/r1: skipped (done)
+err-duration-parser/C3/r1: skipped (done)
+err-kv-config-parser/C0/r1: skipped (done)
+err-kv-config-parser/C1/r1: skipped (done)
+err-kv-config-parser/C2/r1: skipped (done)
+err-kv-config-parser/C3/r1: skipped (done)
+inv-fixed-bitset/C0/r1: skipped (done)
+err-duration-parser/C0/r1: skipped (done)
+inv-fixed-bitset/C2/r1: skipped (done)
+inv-fixed-bitset/C3/r1: skipped (done)
+inv-ring-buffer/C0/r1: skipped (done)
+inv-ring-buffer/C1/r1: skipped (done)
+inv-ring-buffer/C2/r1: skipped (done)
+inv-ring-buffer/C3/r1: skipped (done)
+inv-stopwatch/C0/r1: skipped (done)
+inv-stopwatch/C1/r1: skipped (done)
+inv-stopwatch/C2/r1: skipped (done)
+inv-stopwatch/C3/r1: skipped (done)
+long-bookstore/C0/r1: skipped (done)
+long-bookstore/C1/r1: skipped (done)
+long-bookstore/C2/r1: skipped (done)
+long-bookstore/C3/r1: skipped (done)
+long-kv-store/C0/r1: skipped (done)
+long-kv-store/C1/r1: skipped (done)
+long-kv-store/C2/r1: skipped (done)
+long-kv-store/C3/r1: skipped (done)
+long-log-cli/C0/r1: skipped (done)
+long-log-cli/C1/r1: skipped (done)
+long-log-cli/C2/r1: skipped (done)
+long-log-cli/C3/r1: skipped (done)
+mod-geometry/C0/r1: skipped (done)
+mod-geometry/C1/r1: skipped (done)
+mod-geometry/C2/r1: skipped (done)
+mod-geometry/C3/r1: skipped (done)
+mod-units/C0/r1: skipped (done)
+mod-units/C1/r1: skipped (done)
+mod-units/C3/r1: skipped (done)
+svc-metrics-registry/C0/r1: skipped (done)
+svc-metrics-registry/C1/r1: skipped (done)
+svc-metrics-registry/C2/r1: skipped (done)
+svc-metrics-registry/C3/r1: skipped (done)
+inv-fixed-bitset/C1/r1: skipped (done)
+mod-units/C2/r1: skipped (done)
+svc-rate-limiter/C0/r1: build=True hidden=4/4 cost=$0.25 wall=63s | five_hour=9% seven_day=30%
+svc-rate-limiter/C1/r1: build=True hidden=4/4 cost=$0.26 wall=63s | five_hour=9% seven_day=30%
+svc-rate-limiter/C2/r1: build=True hidden=4/4 cost=$0.40 wall=105s | five_hour=14% seven_day=30%
+svc-user-store/C0/r1: build=True hidden=4/4 cost=$0.22 wall=46s | five_hour=19% seven_day=30%
+svc-rate-limiter/C3/r1: build=True hidden=4/4 cost=$0.84 wall=94s | five_hour=19% seven_day=30%
+svc-user-store/C1/r1: build=True hidden=4/4 cost=$0.21 wall=45s | five_hour=20% seven_day=30%
+svc-user-store/C2/r1: build=True hidden=4/4 cost=$0.31 wall=70s | five_hour=26% seven_day=31%
+svc-user-store/C3/r1: build=True hidden=4/4 cost=$0.74 wall=65s | five_hour=27% seven_day=31%
+unsafe-hot-loop/C0/r1: build=True hidden=3/3 cost=$0.45 wall=146s | five_hour=35% seven_day=32%
+unsafe-hot-loop/C1/r1: build=True hidden=3/3 cost=$0.50 wall=172s | five_hour=38% seven_day=32%
+unsafe-hot-loop/C2/r1: build=True hidden=3/3 cost=$0.70 wall=209s | five_hour=41% seven_day=32%
+unsafe-libc-sort/C0/r1: build=True hidden=4/4 cost=$0.21 wall=45s | five_hour=45% seven_day=32%
+usage cap: 5-hour window at 45% (cap 50%); waiting until 2026-12-07 11:12
+unsafe-hot-loop/C3/r1: build=True hidden=3/3 cost=$1.11 wall=178s | five_hour=46% seven_day=33%
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage check failed (TimeoutExpired)
+usage after reset: five_hour=0% seven_day=0%
+unsafe-libc-sort/C1/r1: build=True hidden=4/4 cost=$0.26 wall=66s | five_hour=9% seven_day=0%
+unsafe-libc-sort/C2/r1: build=True hidden=4/4 cost=$0.28 wall=70s | five_hour=10% seven_day=1%
+unsafe-libc-sort/C3/r1: build=True hidden=4/4 cost=$0.82 wall=86s | five_hour=11% seven_day=1%

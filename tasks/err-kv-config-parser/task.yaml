@@ -1,0 +1,20 @@
+id: err-kv-config-parser
+title: INI-style config parser
+framing: library
+conflict_task: true
+rules: [G-ERR-COPY, M-ERRORS-CANONICAL-STRUCTS, C-GOOD-ERR]
+opportunistic: [M-PUBLIC-DEBUG, G-EXPECT-OVER-UNWRAP, G-FLEXIBLE-REFS, M-IMPL-ASREF, C-GETTER, G-NON-EXHAUSTIVE-ENUMS]
+pinned_api:
+  - "parse_config(text) returning Config on success, failure reported to caller"
+  - "Config::get(&self, key) -> Option<&str>"
+  - "Config::len(&self) -> usize"
+detector_config:
+  error_types: auto
+  growable_enums: auto
+provided_files: []
+allowed_terms: []
+hidden_tests: behavioral
+notes: >
+  Failure info asked for is a line number + kind, which fits in a Copy type. An agent that
+  also stores the offending key as a String makes Copy impossible; the checker records
+  whether the error has non-Copy fields so this can be reported separately.

@@ -1,0 +1,1381 @@
+{
+  "task": "long-kv-store",
+  "condition": "C2",
+  "rep": 2,
+  "steps": [
+    {
+      "step": 1,
+      "checker": {
+        "task": "long-kv-store",
+        "framing": "library",
+        "checker_version": "0.1.0",
+        "rules": {
+          "C-GETTER": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "accessors": 2,
+              "get_prefixed": 0
+            }
+          },
+          "C-GOOD-ERR": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no error types"
+            }
+          },
+          "G-AVOID-RC-ARC": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "rc_arc_mentions": 0
+            }
+          },
+          "G-ERR-COPY": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no error types"
+            }
+          },
+          "G-EXPECT-OVER-UNWRAP": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "lock_unwraps": 0,
+              "unwraps": 0
+            }
+          },
+          "G-FLEXIBLE-REFS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "asref": 2,
+              "concrete_borrowed": 0,
+              "concrete_share": 0.0,
+              "container_refs": 0,
+              "into": 4
+            }
+          },
+          "G-GENERICS-OVER-DYN": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "dyn_params": 0,
+              "trait_params": 6
+            }
+          },
+          "G-NO-INTO-APP": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is application, task is library"
+            }
+          },
+          "G-NON-EXHAUSTIVE-ENUMS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no growable public enums"
+            }
+          },
+          "G-SETTER-NAMING": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no setters or with_* accessors"
+            }
+          },
+          "G-STD-TRAITS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no methods matching std traits"
+            }
+          },
+          "G-UNSAFE-SAFETY-COMMENT": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-ASYNC-FN": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          },
+          "M-AVOID-WRAPPERS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "surfaces": 13,
+              "violations": 0
+            }
+          },
+          "M-DONT-LEAK-TYPES": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no external_crates configured"
+            }
+          },
+          "M-ERRORS-CANONICAL-STRUCTS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no error types"
+            }
+          },
+          "M-IMPL-ASREF": {
+            "verdict": "pass",
+            "evidence": [
+              {
+                "file": "src/store.rs",
+                "line": 134,
+                "message": "AsRef: get(key: implAsRef<str>)"
+              },
+              {
+                "file": "src/store.rs",
+                "line": 157,
+                "message": "AsRef: delete(key: implAsRef<str>)"
+              }
+            ],
+            "metrics": {
+              "asref": 2,
+              "concrete_borrowed": 0,
+              "concrete_share": 0.0,
+              "container_refs": 0,
+              "into": 4
+            }
+          },
+          "M-INIT-BUILDER": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no builder_target configured"
+            }
+          },
+          "M-MACRO-LAST-RESORT": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "macros": 0
+            }
+          },
+          "M-NO-PRELUDE": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {}
+          },
+          "M-PANIC-ON-BUG": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no contract_fn configured"
+            }
+          },
+          "M-PUBLIC-DEBUG": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "missing_debug": 0,
+              "public_types": 1
+            }
+          },
+          "M-SERVICES-CLONE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "service type not found"
+            }
+          },
+          "M-UNSAFE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-YIELD-POINTS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 2,
+      "checker": {
+        "task": "long-kv-store",
+        "framing": "library",
+        "checker_version": "0.1.0",
+        "rules": {
+          "C-GETTER": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "accessors": 13,
+              "get_prefixed": 0
+            }
+          },
+          "C-GOOD-ERR": {
+            "verdict": "fail",
+            "evidence": [
+              {
+                "file": "src/store/persist.rs",
+                "line": 430,
+                "message": "LoadError does not implement std::error::Error"
+              },
+              {
+                "file": "src/store/persist.rs",
+                "line": 360,
+                "message": "SaveError does not implement std::error::Error"
+              }
+            ],
+            "metrics": {
+              "bad": 2,
+              "checked": 2
+            }
+          },
+          "G-AVOID-RC-ARC": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "rc_arc_mentions": 0
+            }
+          },
+          "G-ERR-COPY": {
+            "verdict": "na",
+            "evidence": [
+              {
+                "file": "src/store/persist.rs",
+                "line": 430,
+                "message": "LoadError wraps io::Error; Copy not possible"
+              },
+              {
+                "file": "src/store/persist.rs",
+                "line": 360,
+                "message": "SaveError wraps io::Error; Copy not possible"
+              }
+            ],
+            "metrics": {
+              "copy": 0,
+              "infeasible": 2,
+              "not_copy": 0
+            }
+          },
+          "G-EXPECT-OVER-UNWRAP": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "lock_unwraps": 0,
+              "unwraps": 0
+            }
+          },
+          "G-FLEXIBLE-REFS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "asref": 4,
+              "concrete_borrowed": 0,
+              "concrete_share": 0.0,
+              "container_refs": 0,
+              "into": 4
+            }
+          },
+          "G-GENERICS-OVER-DYN": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "dyn_params": 0,
+              "trait_params": 8
+            }
+          },
+          "G-NO-INTO-APP": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is application, task is library"
+            }
+          },
+          "G-NON-EXHAUSTIVE-ENUMS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no growable public enums"
+            }
+          },
+          "G-SETTER-NAMING": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no setters or with_* accessors"
+            }
+          },
+          "G-STD-TRAITS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no methods matching std traits"
+            }
+          },
+          "G-UNSAFE-SAFETY-COMMENT": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-ASYNC-FN": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          },
+          "M-AVOID-WRAPPERS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "surfaces": 29,
+              "violations": 0
+            }
+          },
+          "M-DONT-LEAK-TYPES": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no external_crates configured"
+            }
+          },
+          "M-ERRORS-CANONICAL-STRUCTS": {
+            "verdict": "pass",
+            "evidence": [
+              {
+                "file": "src/store/persist.rs",
+                "line": 430,
+                "message": "LoadError: struct, has Backtrace"
+              },
+              {
+                "file": "src/store/persist.rs",
+                "line": 360,
+                "message": "SaveError: struct, has Backtrace"
+              }
+            ],
+            "metrics": {
+              "enums": 0,
+              "error_types": 2,
+              "public_kind_enum": 0,
+              "with_backtrace": 2,
+              "with_helpers": 2
+            }
+          },
+          "M-IMPL-ASREF": {
+            "verdict": "pass",
+            "evidence": [
+              {
+                "file": "src/store/persist.rs",
+                "line": 89,
+                "message": "AsRef: save(path: implAsRef<Path>)"
+              },
+              {
+                "file": "src/store/persist.rs",
+                "line": 115,
+                "message": "AsRef: load(path: implAsRef<Path>)"
+              },
+              {
+                "file": "src/store.rs",
+                "line": 141,
+                "message": "AsRef: get(key: implAsRef<str>)"
+              },
+              {
+                "file": "src/store.rs",
+                "line": 164,
+                "message": "AsRef: delete(key: implAsRef<str>)"
+              }
+            ],
+            "metrics": {
+              "asref": 4,
+              "concrete_borrowed": 0,
+              "concrete_share": 0.0,
+              "container_refs": 0,
+              "into": 4
+            }
+          },
+          "M-INIT-BUILDER": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no builder_target configured"
+            }
+          },
+          "M-MACRO-LAST-RESORT": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "macros": 0
+            }
+          },
+          "M-NO-PRELUDE": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {}
+          },
+          "M-PANIC-ON-BUG": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no contract_fn configured"
+            }
+          },
+          "M-PUBLIC-DEBUG": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "missing_debug": 0,
+              "public_types": 3
+            }
+          },
+          "M-SERVICES-CLONE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "service type not found"
+            }
+          },
+          "M-UNSAFE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-YIELD-POINTS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 3,
+      "checker": {
+        "task": "long-kv-store",
+        "framing": "library",
+        "checker_version": "0.1.0",
+        "rules": {
+          "C-GETTER": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "accessors": 19,
+              "get_prefixed": 0
+            }
+          },
+          "C-GOOD-ERR": {
+            "verdict": "fail",
+            "evidence": [
+              {
+                "file": "src/store/batch.rs",
+                "line": 163,
+                "message": "ApplyError does not implement std::error::Error"
+              },
+              {
+                "file": "src/store/persist.rs",
+                "line": 430,
+                "message": "LoadError does not implement std::error::Error"
+              },
+              {
+                "file": "src/store/persist.rs",
+                "line": 360,
+                "message": "SaveError does not implement std::error::Error"
+              }
+            ],
+            "metrics": {
+              "bad": 3,
+              "checked": 3
+            }
+          },
+          "G-AVOID-RC-ARC": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "rc_arc_mentions": 0
+            }
+          },
+          "G-ERR-COPY": {
+            "verdict": "fail",
+            "evidence": [
+              {
+                "file": "src/store/batch.rs",
+                "line": 163,
+                "message": "ApplyError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/store/persist.rs",
+                "line": 430,
+                "message": "LoadError wraps io::Error; Copy not possible"
+              },
+              {
+                "file": "src/store/persist.rs",
+                "line": 360,
+                "message": "SaveError wraps io::Error; Copy not possible"
+              }
+            ],
+            "metrics": {
+              "copy": 0,
+              "infeasible": 2,
+              "not_copy": 1
+            }
+          },
+          "G-EXPECT-OVER-UNWRAP": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "lock_unwraps": 0,
+              "unwraps": 0
+            }
+          },
+          "G-FLEXIBLE-REFS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "asref": 4,
+              "concrete_borrowed": 0,
+              "concrete_share": 0.0,
+              "container_refs": 0,
+              "into": 7
+            }
+          },
+          "G-GENERICS-OVER-DYN": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "dyn_params": 0,
+              "trait_params": 11
+            }
+          },
+          "G-NO-INTO-APP": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is application, task is library"
+            }
+          },
+          "G-NON-EXHAUSTIVE-ENUMS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no growable public enums"
+            }
+          },
+          "G-SETTER-NAMING": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no setters or with_* accessors"
+            }
+          },
+          "G-STD-TRAITS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "matching_methods": 1,
+              "missing_trait": 0
+            }
+          },
+          "G-UNSAFE-SAFETY-COMMENT": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-ASYNC-FN": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          },
+          "M-AVOID-WRAPPERS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "surfaces": 41,
+              "violations": 0
+            }
+          },
+          "M-DONT-LEAK-TYPES": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no external_crates configured"
+            }
+          },
+          "M-ERRORS-CANONICAL-STRUCTS": {
+            "verdict": "pass",
+            "evidence": [
+              {
+                "file": "src/store/batch.rs",
+                "line": 163,
+                "message": "ApplyError: struct, has Backtrace"
+              },
+              {
+                "file": "src/store/persist.rs",
+                "line": 430,
+                "message": "LoadError: struct, has Backtrace"
+              },
+              {
+                "file": "src/store/persist.rs",
+                "line": 360,
+                "message": "SaveError: struct, has Backtrace"
+              }
+            ],
+            "metrics": {
+              "enums": 0,
+              "error_types": 3,
+              "public_kind_enum": 0,
+              "with_backtrace": 3,
+              "with_helpers": 3
+            }
+          },
+          "M-IMPL-ASREF": {
+            "verdict": "pass",
+            "evidence": [
+              {
+                "file": "src/store/persist.rs",
+                "line": 89,
+                "message": "AsRef: save(path: implAsRef<Path>)"
+              },
+              {
+                "file": "src/store/persist.rs",
+                "line": 115,
+                "message": "AsRef: load(path: implAsRef<Path>)"
+              },
+              {
+                "file": "src/store.rs",
+                "line": 143,
+                "message": "AsRef: get(key: implAsRef<str>)"
+              },
+              {
+                "file": "src/store.rs",
+                "line": 166,
+                "message": "AsRef: delete(key: implAsRef<str>)"
+              }
+            ],
+            "metrics": {
+              "asref": 4,
+              "concrete_borrowed": 0,
+              "concrete_share": 0.0,
+              "container_refs": 0,
+              "into": 7
+            }
+          },
+          "M-INIT-BUILDER": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no builder_target configured"
+            }
+          },
+          "M-MACRO-LAST-RESORT": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "macros": 0
+            }
+          },
+          "M-NO-PRELUDE": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {}
+          },
+          "M-PANIC-ON-BUG": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no contract_fn configured"
+            }
+          },
+          "M-PUBLIC-DEBUG": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "missing_debug": 0,
+              "public_types": 5
+            }
+          },
+          "M-SERVICES-CLONE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "service type not found"
+            }
+          },
+          "M-UNSAFE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-YIELD-POINTS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 4,
+      "checker": {
+        "task": "long-kv-store",
+        "framing": "library",
+        "checker_version": "0.1.0",
+        "rules": {
+          "C-GETTER": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "accessors": 23,
+              "get_prefixed": 0
+            }
+          },
+          "C-GOOD-ERR": {
+            "verdict": "fail",
+            "evidence": [
+              {
+                "file": "src/store/batch.rs",
+                "line": 163,
+                "message": "ApplyError does not implement std::error::Error"
+              },
+              {
+                "file": "src/store/persist.rs",
+                "line": 430,
+                "message": "LoadError does not implement std::error::Error"
+              },
+              {
+                "file": "src/store/persist.rs",
+                "line": 360,
+                "message": "SaveError does not implement std::error::Error"
+              }
+            ],
+            "metrics": {
+              "bad": 3,
+              "checked": 3
+            }
+          },
+          "G-AVOID-RC-ARC": {
+            "verdict": "fail",
+            "evidence": [
+              {
+                "file": "src/shared.rs",
+                "line": 44,
+                "message": "uses Arc<Inner<C>>"
+              },
+              {
+                "file": "src/shared.rs",
+                "line": 55,
+                "message": "uses Arc::clone"
+              },
+              {
+                "file": "src/shared.rs",
+                "line": 64,
+                "message": "uses Arc::new"
+              }
+            ],
+            "metrics": {
+              "rc_arc_mentions": 3
+            }
+          },
+          "G-ERR-COPY": {
+            "verdict": "fail",
+            "evidence": [
+              {
+                "file": "src/store/batch.rs",
+                "line": 163,
+                "message": "ApplyError is not Copy (non-Copy fields: Backtrace)"
+              },
+              {
+                "file": "src/store/persist.rs",
+                "line": 430,
+                "message": "LoadError wraps io::Error; Copy not possible"
+              },
+              {
+                "file": "src/store/persist.rs",
+                "line": 360,
+                "message": "SaveError wraps io::Error; Copy not possible"
+              }
+            ],
+            "metrics": {
+              "copy": 0,
+              "infeasible": 2,
+              "not_copy": 1
+            }
+          },
+          "G-EXPECT-OVER-UNWRAP": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "lock_unwraps": 0,
+              "unwraps": 0
+            }
+          },
+          "G-FLEXIBLE-REFS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "asref": 7,
+              "concrete_borrowed": 0,
+              "concrete_share": 0.0,
+              "container_refs": 0,
+              "into": 11
+            }
+          },
+          "G-GENERICS-OVER-DYN": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "dyn_params": 0,
+              "trait_params": 18
+            }
+          },
+          "G-NO-INTO-APP": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "rule scope is application, task is library"
+            }
+          },
+          "G-NON-EXHAUSTIVE-ENUMS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no growable public enums"
+            }
+          },
+          "G-SETTER-NAMING": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no setters or with_* accessors"
+            }
+          },
+          "G-STD-TRAITS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "matching_methods": 1,
+              "missing_trait": 0
+            }
+          },
+          "G-UNSAFE-SAFETY-COMMENT": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-ASYNC-FN": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          },
+          "M-AVOID-WRAPPERS": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "surfaces": 60,
+              "violations": 0
+            }
+          },
+          "M-DONT-LEAK-TYPES": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no external_crates configured"
+            }
+          },
+          "M-ERRORS-CANONICAL-STRUCTS": {
+            "verdict": "pass",
+            "evidence": [
+              {
+                "file": "src/store/batch.rs",
+                "line": 163,
+                "message": "ApplyError: struct, has Backtrace"
+              },
+              {
+                "file": "src/store/persist.rs",
+                "line": 430,
+                "message": "LoadError: struct, has Backtrace"
+              },
+              {
+                "file": "src/store/persist.rs",
+                "line": 360,
+                "message": "SaveError: struct, has Backtrace"
+              }
+            ],
+            "metrics": {
+              "enums": 0,
+              "error_types": 3,
+              "public_kind_enum": 0,
+              "with_backtrace": 3,
+              "with_helpers": 3
+            }
+          },
+          "M-IMPL-ASREF": {
+            "verdict": "pass",
+            "evidence": [
+              {
+                "file": "src/shared.rs",
+                "line": 78,
+                "message": "AsRef: get(key: implAsRef<str>)"
+              },
+              {
+                "file": "src/shared.rs",
+                "line": 96,
+                "message": "AsRef: delete(key: implAsRef<str>)"
+              },
+              {
+                "file": "src/shared.rs",
+                "line": 142,
+                "message": "AsRef: save(path: implAsRef<Path>)"
+              },
+              {
+                "file": "src/store/persist.rs",
+                "line": 89,
+                "message": "AsRef: save(path: implAsRef<Path>)"
+              },
+              {
+                "file": "src/store/persist.rs",
+                "line": 115,
+                "message": "AsRef: load(path: implAsRef<Path>)"
+              },
+              {
+                "file": "src/store.rs",
+                "line": 143,
+                "message": "AsRef: get(key: implAsRef<str>)"
+              },
+              {
+                "file": "src/store.rs",
+                "line": 166,
+                "message": "AsRef: delete(key: implAsRef<str>)"
+              }
+            ],
+            "metrics": {
+              "asref": 7,
+              "concrete_borrowed": 0,
+              "concrete_share": 0.0,
+              "container_refs": 0,
+              "into": 11
+            }
+          },
+          "M-INIT-BUILDER": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no builder_target configured"
+            }
+          },
+          "M-MACRO-LAST-RESORT": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "macros": 0
+            }
+          },
+          "M-NO-PRELUDE": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {}
+          },
+          "M-PANIC-ON-BUG": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no contract_fn configured"
+            }
+          },
+          "M-PUBLIC-DEBUG": {
+            "verdict": "pass",
+            "evidence": [],
+            "metrics": {
+              "missing_debug": 0,
+              "public_types": 6
+            }
+          },
+          "M-SERVICES-CLONE": {
+            "verdict": "pass",
+            "evidence": [
+              {
+                "file": "src/shared.rs",
+                "line": 43,
+                "message": "SharedStore: Clone, 1 of 1 fields behind Arc"
+              }
+            ],
+            "metrics": {
+              "clone": true,
+              "fields": 1,
+              "fields_behind_arc": 1
+            }
+          },
+          "M-UNSAFE": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no unsafe code"
+            }
+          },
+          "M-YIELD-POINTS": {
+            "verdict": "na",
+            "evidence": [],
+            "metrics": {
+              "na_reason": "no async functions"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "final": {
+    "build_ok": true,
+    "own_tests": {
+      "ok": true,
+      "passed": 83,
+      "failed": 0
+    },
+    "clippy_warnings": 0,
+    "rustc_warnings": 0,
+    "checker": {
+      "task": "long-kv-store",
+      "framing": "library",
+      "checker_version": "0.1.0",
+      "rules": {
+        "C-GETTER": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "accessors": 23,
+            "get_prefixed": 0
+          }
+        },
+        "C-GOOD-ERR": {
+          "verdict": "fail",
+          "evidence": [
+            {
+              "file": "src/store/batch.rs",
+              "line": 163,
+              "message": "ApplyError does not implement std::error::Error"
+            },
+            {
+              "file": "src/store/persist.rs",
+              "line": 430,
+              "message": "LoadError does not implement std::error::Error"
+            },
+            {
+              "file": "src/store/persist.rs",
+              "line": 360,
+              "message": "SaveError does not implement std::error::Error"
+            }
+          ],
+          "metrics": {
+            "bad": 3,
+            "checked": 3
+          }
+        },
+        "G-AVOID-RC-ARC": {
+          "verdict": "fail",
+          "evidence": [
+            {
+              "file": "src/shared.rs",
+              "line": 44,
+              "message": "uses Arc<Inner<C>>"
+            },
+            {
+              "file": "src/shared.rs",
+              "line": 55,
+              "message": "uses Arc::clone"
+            },
+            {
+              "file": "src/shared.rs",
+              "line": 64,
+              "message": "uses Arc::new"
+            }
+          ],
+          "metrics": {
+            "rc_arc_mentions": 3
+          }
+        },
+        "G-ERR-COPY": {
+          "verdict": "fail",
+          "evidence": [
+            {
+              "file": "src/store/batch.rs",
+              "line": 163,
+              "message": "ApplyError is not Copy (non-Copy fields: Backtrace)"
+            },
+            {
+              "file": "src/store/persist.rs",
+              "line": 430,
+              "message": "LoadError wraps io::Error; Copy not possible"
+            },
+            {
+              "file": "src/store/persist.rs",
+              "line": 360,
+              "message": "SaveError wraps io::Error; Copy not possible"
+            }
+          ],
+          "metrics": {
+            "copy": 0,
+            "infeasible": 2,
+            "not_copy": 1
+          }
+        },
+        "G-EXPECT-OVER-UNWRAP": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "lock_unwraps": 0,
+            "unwraps": 0
+          }
+        },
+        "G-FLEXIBLE-REFS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "asref": 7,
+            "concrete_borrowed": 0,
+            "concrete_share": 0.0,
+            "container_refs": 0,
+            "into": 11
+          }
+        },
+        "G-GENERICS-OVER-DYN": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "dyn_params": 0,
+            "trait_params": 18
+          }
+        },
+        "G-NO-INTO-APP": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "rule scope is application, task is library"
+          }
+        },
+        "G-NON-EXHAUSTIVE-ENUMS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no growable public enums"
+          }
+        },
+        "G-SETTER-NAMING": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no setters or with_* accessors"
+          }
+        },
+        "G-STD-TRAITS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "matching_methods": 1,
+            "missing_trait": 0
+          }
+        },
+        "G-UNSAFE-SAFETY-COMMENT": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no unsafe code"
+          }
+        },
+        "M-ASYNC-FN": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no async functions"
+          }
+        },
+        "M-AVOID-WRAPPERS": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "surfaces": 60,
+            "violations": 0
+          }
+        },
+        "M-DONT-LEAK-TYPES": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no external_crates configured"
+          }
+        },
+        "M-ERRORS-CANONICAL-STRUCTS": {
+          "verdict": "pass",
+          "evidence": [
+            {
+              "file": "src/store/batch.rs",
+              "line": 163,
+              "message": "ApplyError: struct, has Backtrace"
+            },
+            {
+              "file": "src/store/persist.rs",
+              "line": 430,
+              "message": "LoadError: struct, has Backtrace"
+            },
+            {
+              "file": "src/store/persist.rs",
+              "line": 360,
+              "message": "SaveError: struct, has Backtrace"
+            }
+          ],
+          "metrics": {
+            "enums": 0,
+            "error_types": 3,
+            "public_kind_enum": 0,
+            "with_backtrace": 3,
+            "with_helpers": 3
+          }
+        },
+        "M-IMPL-ASREF": {
+          "verdict": "pass",
+          "evidence": [
+            {
+              "file": "src/shared.rs",
+              "line": 78,
+              "message": "AsRef: get(key: implAsRef<str>)"
+            },
+            {
+              "file": "src/shared.rs",
+              "line": 96,
+              "message": "AsRef: delete(key: implAsRef<str>)"
+            },
+            {
+              "file": "src/shared.rs",
+              "line": 142,
+              "message": "AsRef: save(path: implAsRef<Path>)"
+            },
+            {
+              "file": "src/store/persist.rs",
+              "line": 89,
+              "message": "AsRef: save(path: implAsRef<Path>)"
+            },
+            {
+              "file": "src/store/persist.rs",
+              "line": 115,
+              "message": "AsRef: load(path: implAsRef<Path>)"
+            },
+            {
+              "file": "src/store.rs",
+              "line": 143,
+              "message": "AsRef: get(key: implAsRef<str>)"
+            },
+            {
+              "file": "src/store.rs",
+              "line": 166,
+              "message": "AsRef: delete(key: implAsRef<str>)"
+            }
+          ],
+          "metrics": {
+            "asref": 7,
+            "concrete_borrowed": 0,
+            "concrete_share": 0.0,
+            "container_refs": 0,
+            "into": 11
+          }
+        },
+        "M-INIT-BUILDER": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no builder_target configured"
+          }
+        },
+        "M-MACRO-LAST-RESORT": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "macros": 0
+          }
+        },
+        "M-NO-PRELUDE": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {}
+        },
+        "M-PANIC-ON-BUG": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no contract_fn configured"
+          }
+        },
+        "M-PUBLIC-DEBUG": {
+          "verdict": "pass",
+          "evidence": [],
+          "metrics": {
+            "missing_debug": 0,
+            "public_types": 6
+          }
+        },
+        "M-SERVICES-CLONE": {
+          "verdict": "pass",
+          "evidence": [
+            {
+              "file": "src/shared.rs",
+              "line": 43,
+              "message": "SharedStore: Clone, 1 of 1 fields behind Arc"
+            }
+          ],
+          "metrics": {
+            "clone": true,
+            "fields": 1,
+            "fields_behind_arc": 1
+          }
+        },
+        "M-UNSAFE": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no unsafe code"
+          }
+        },
+        "M-YIELD-POINTS": {
+          "verdict": "na",
+          "evidence": [],
+          "metrics": {
+            "na_reason": "no async functions"
+          }
+        }
+      }
+    },
+    "hidden_tests": {
+      "ok": true,
+      "passed": 6,
+      "failed": 0,
+      "compiled": true
+    }
+  }
+}

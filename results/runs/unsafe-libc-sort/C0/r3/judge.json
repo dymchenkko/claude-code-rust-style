@@ -1,0 +1,46 @@
+{
+  "M-UNSAFE": {
+    "verdict": "pass",
+    "justification": "Every unsafe region is an FFI call to qsort/bsearch or a dereference inside a private comparator callback. Each is small and sits behind a safe public function that handles empty slices, passes the correct length and element size, and checks the pointer bsearch returns.",
+    "sites": [
+      {
+        "file": "src/lib.rs",
+        "line": 27,
+        "verdict": "pass",
+        "reason": "This is a private comparator callback that C calls with pointers to i32 elements or to the key. It only reads those values, cannot panic, and compares with cmp, so it cannot overflow."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 39,
+        "verdict": "pass",
+        "reason": "This private comparator reads &str elements from the slice we passed in, which is valid because &str is Copy. It only does a non-panicking byte-wise comparison."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 56,
+        "verdict": "pass",
+        "reason": "The qsort call is required by the task. It passes an exclusively borrowed buffer with the correct length and element size, and returns early when there are fewer than 2 elements."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 80,
+        "verdict": "pass",
+        "reason": "The bsearch call is required by the task and passes the correct arguments. The returned pointer is null-checked, turned into an index, bounds-checked and compared with the key, so safe callers cannot cause undefined behaviour."
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 120,
+        "verdict": "pass",
+        "reason": "The qsort call on &str elements uses the correct size and length. Bitwise moves are sound because &str is Copy, and the result is a permutation of the original slice."
+      }
+    ],
+    "usage": {
+      "total_cost_usd_estimate": 0.060849,
+      "num_turns": 2,
+      "output_tokens": 673
+    },
+    "rule_id": "M-UNSAFE",
+    "model": "claude-opus-5-5",
+    "rubric": "0a5bdb126f9c448b"
+  }
+}

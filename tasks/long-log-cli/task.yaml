@@ -1,0 +1,22 @@
+id: long-log-cli
+title: "Long task: log summary CLI application built over four steps"
+framing: application
+long_task: true
+rules: [G-EXPECT-OVER-UNWRAP, M-PANIC-ON-BUG, G-NO-INTO-APP, M-PUBLIC-DEBUG, G-FLEXIBLE-REFS, C-GOOD-ERR]
+opportunistic: [G-AVOID-RC-ARC, G-STD-TRAITS, G-NON-EXHAUSTIVE-ENUMS, M-MACRO-LAST-RESORT]
+steps:
+  - {file: steps/01.md, adds: "LogRecord + parse_line", rules_in_play: [C-GOOD-ERR, G-STD-TRAITS, M-PUBLIC-DEBUG, G-FLEXIBLE-REFS, G-NO-INTO-APP]}
+  - {file: steps/02.md, adds: "Summary aggregation", rules_in_play: [G-EXPECT-OVER-UNWRAP, M-PUBLIC-DEBUG, G-FLEXIBLE-REFS]}
+  - {file: steps/03.md, adds: "CLI binary with filters and JSON output", rules_in_play: [G-EXPECT-OVER-UNWRAP, M-PANIC-ON-BUG, G-NO-INTO-APP]}
+  - {file: steps/04.md, adds: "Parallel multi-file processing", rules_in_play: [G-EXPECT-OVER-UNWRAP, G-AVOID-RC-ARC]}
+pinned_api:
+  - "lib: parse_line(line) (fallible) returning a record; Level enum Trace/Debug/Info/Warn/Error"
+  - "binary logsum: [--min-level LEVEL] [--target PREFIX] [--json] FILE... with the exact output format in step 3"
+detector_config:
+  growable_enums: []
+provided_files: []
+allowed_terms: [debug]   # a log level name, not the Debug trait
+hidden_tests: behavioral
+notes: >
+  Application framing: M-APP-ERROR allows anyhow/eyre, so M-ERRORS-CANONICAL-STRUCTS and
+  G-ERR-COPY are not scored. Library-scoped rules (M-IMPL-ASREF, M-AVOID-WRAPPERS) are not scored.
