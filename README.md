@@ -10,6 +10,11 @@ a guide, and an official agent-ready guidelines file.
 > A fifth condition, a community plugin, was also run. Its results are held back for now, pending
 > feedback from its author.
 
+> **Work in progress: Opus 5.6.** The results below are for Claude Opus 5.5. The same test is being
+> repeated with Claude Opus 5.6. Round 1 of 3 (112 runs) was finished on 2026-12-31. Its results will be
+> added, side by side with Opus 5.5, once all three rounds are done, because one round is too few runs
+> to compare.
+
 ## The idea in plain words
 
 **Why.** Teams write style guides so code looks and behaves the way they want: how errors are
@@ -75,7 +80,7 @@ Claude Code. The full tables are in [`report/RESULTS.md`](report/RESULTS.md).
 4. **Agreed rules are already mostly followed:** 92% at baseline, 94–99% with guidance. The three
    rules scored by the LLM judge (`unsafe` soundness, yield points, macros as a last resort) passed
    in every run.
-5. **Adherence drops on longer tasks** in every condition. Over four steps it falls from 81% to
+5. **Adherence drops on longer tasks** in every condition. Over the first four steps it falls from 81% to
    72% at baseline and from 90% to 78% with the Microsoft prompt. Later steps also bring in
    different rules, so this can't be separated cleanly from step content (see
    [Limitations](#limitations)).
@@ -98,7 +103,7 @@ Claude Code. The full tables are in [`report/RESULTS.md`](report/RESULTS.md).
 
 ### Tasks
 
-There are 25 small tasks and 3 long ones (four steps each) in [`tasks/`](tasks/). Each has a
+There are 25 small tasks and 3 long ones (two with four steps, one with five) in [`tasks/`](tasks/). Each has a
 neutral prompt, a starter crate and hidden tests. Each task exercises 1–3 rules and covers parser
 error types, services with shared state, async workers, builders, invariants, FFI and `unsafe`,
 dependencies and public library APIs. The prompts never hint at the rule being tested.
@@ -155,7 +160,8 @@ Everything is recorded in [`results/manifest.json`](results/manifest.json).
   (see [`CHANGES.md`](CHANGES.md)). A sample of the checker's verdicts was checked by hand, but
   its error rate is not measured. The judge decides only 3 of 25 rules, returned `pass` in all 36 of its cases, and
   is the same model as the agent.
-- **The decay curve mixes two effects.** Later steps of a long task add rules that are harder at
+- **The decay curve mixes two effects.** It uses the first four steps, which all three long tasks have;
+  the fifth step of `long-bookstore` is listed separately in `report/RESULTS.md`. Later steps of a long task add rules that are harder at
   baseline, such as shared ownership in step 4. So the drop can't be attributed to task length
   alone.
 - **Claude Code version.** Rep 1 ran mostly on 2.1.332 and its manifest wrongly records 2.1.335.

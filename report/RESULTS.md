@@ -98,12 +98,14 @@ Medians over all tasks mix short and long tasks. Paired ratio (each run's cost o
 
 ## 4. Decay on long tasks: mean score at each step's snapshot
 
-| Condition | Step 1 | Step 2 | Step 3 | Step 4 |
-|---|---|---|---|---|
-| C0 | 81% (n=63) | 76% (n=69) | 75% (n=69) | 72% (n=72) |
-| C1 | 81% (n=63) | 76% (n=69) | 76% (n=69) | 73% (n=72) |
-| C2 | 90% (n=63) | 91% (n=69) | 81% (n=72) | 78% (n=75) |
-| C3 | 88% (n=63) | 91% (n=69) | 82% (n=72) | 79% (n=75) |
+Steps 1-4: all three long tasks. Step 5: long-bookstore only, the one task with five steps, so it is not comparable with the other columns.
+
+| Condition | Step 1 | Step 2 | Step 3 | Step 4 | Step 5 |
+|---|---|---|---|---|---|
+| C0 | 81% (n=63) | 76% (n=69) | 75% (n=69) | 72% (n=72) | 67% (n=36) |
+| C1 | 81% (n=63) | 76% (n=69) | 76% (n=69) | 73% (n=72) | 67% (n=36) |
+| C2 | 90% (n=63) | 91% (n=69) | 81% (n=72) | 78% (n=75) | 74% (n=36) |
+| C3 | 88% (n=63) | 91% (n=69) | 82% (n=72) | 79% (n=75) | 76% (n=36) |
 
 ## 5. Correctness (context)
 

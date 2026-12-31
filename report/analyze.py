@@ -229,10 +229,12 @@ def main():
 
     # --- 5. decay
     md += ["", "## 4. Decay on long tasks: mean score at each step's snapshot", "",
-           "| Condition | " + " | ".join(f"Step {i}" for i in range(1, 5)) + " |", "|---|---|---|---|---|"]
+           "Steps 1-4: all three long tasks. Step 5: long-bookstore only, the one task with five steps, "
+           "so it is not comparable with the other columns.", "",
+           "| Condition | " + " | ".join(f"Step {i}" for i in range(1, 6)) + " |", "|---|---|---|---|---|---|"]
     for c in CONDS:
         cells = []
-        for i in range(1, 5):
+        for i in range(1, 6):
             xs = [SCORE[x["verdict"]] for x in steps if x["cond"] == c and x["step"] == i and x["verdict"] in SCORE]
             cells.append(f"{pct(mean(xs))} (n={len(xs)})")
         md.append(f"| {c} | " + " | ".join(cells) + " |")
